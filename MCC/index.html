@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mic Control Center — Voice Training Data Workbench</title>
+<!-- favicons: Twemoji 1f399 (CC-BY 4.0, github.com/twitter/twemoji) via favicon.io — see vendor/favicon_io.zip -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- T-401: single source of the cache version. One edit here bumps every
+     app script/styles tag, the worklet URLs and the contour worker URL. -->
+<script>window.APP_VERSION = 'beta68';</script>
+<!-- © 2026 Mic Control Center. All rights reserved. Proprietary and confidential. -->
+<script>
+  (function () {
+    // Copyright notice + anti-tamper UX (keyboard shortcuts for DevTools)
+    console.log('%c© 2026 Mic Control Center — All rights reserved. Proprietary & confidential. Unauthorized copying, modification, or redistribution is prohibited.',
+      'color:#f4d87a;font-weight:700;font-size:13px;');
+    window.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.code === 'KeyI' || e.code === 'KeyJ')) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.replace('https://www.google.com/');
+      }
+    }, true);
+  })();
+</script>
+<link href="vendor/fonts/fonts.css" rel="stylesheet">
+<script src="vendor/js/tailwind.js"></script>
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { ink:'#0c0d10', rack:'#15171c', panel:'#1b1e25', line:'#2a2e37',
+              gold:'color-mix(in srgb, var(--gold) calc(<alpha-value> * 100%), transparent)', ivory:'#efe9dc', dim:'#8b93a3' },
+    fontFamily: {
+      ui:['Roboto','system-ui','sans-serif'],                 // everything, light, lowercase
+      mono:['Roboto','ui-monospace','monospace'],             // numerals too, per design pass
+      display:['"Racing Sans One"','system-ui','sans-serif'], // major headings
+      doto:['Doto','ui-monospace','monospace'],               // Center Screen LEDs
+    }
+  }}};
+</script>
+<script>document.write('<link rel="stylesheet" href="css/studio.css?v=' + window.APP_VERSION + '">');</script>
+</head>
+<body class="bg-ink text-ivory font-ui min-h-screen antialiased selection:bg-gold/30 tracking-wide pre-launch">
+
+<!-- ══════════ APP TITLE (above the φ columns, 2× size) ══════════ -->
+<div class="mx-auto max-w-[1800px] px-3 sm:px-5 pt-5 pb-2 text-center">
+  <h1 class="font-display text-4xl tracking-wider">MIC CONTROL <span class="text-gold">CENTER</span></h1>
+</div>
+<main class="mx-auto max-w-[1800px] px-3 sm:px-5 py-4 phi-grid">
+
+  <!-- ══════════ LEFT (φ 0.618): script library only ══════════ -->
+  <section class="space-y-4">
+    <div id="panel-library" class="organism"></div>
+  </section>
+
+  <!-- ══════════ CENTER (φ 1.618): Center Screen ══════════ -->
+  <section class="space-y-4">
+    <div id="panel-scope" class="organism phi-center"></div>    <!-- Center Screen -->
+    <div class="panel phi-center px-4 py-2.5 flex items-center gap-3 text-sm text-dim">
+      <span class="text-gold shrink-0 font-display text-base tracking-widest">TIP</span>
+      <p id="tip-ticker" class="truncate"></p>
+    </div>
+    <div id="strip-effects" class="organism phi-center">
+      <!-- T-108: the chain is declared here. DOM order = signal order;
+           data-params JSON overrides defaults per instance. -->
+      <div data-chain data-title="Effects · drag to reorder" class="fx-stack space-y-3">
+        <div class="fx-row" data-effect="input"></div>
+        <div class="fx-row" data-effect="comp"></div>
+        <div class="fx-row" data-effect="filters"></div>
+        <div class="fx-row" data-effect="eq"></div>
+        <div class="fx-row" data-effect="deesser"></div>
+        <div class="fx-row" data-effect="sat"></div>
+        <div class="fx-row" data-effect="reverb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ RIGHT (φ 0.618): feedback + bins (organisms) ══════════ -->
+  <section class="space-y-4">
+    <div id="panel-scores" class="organism"></div>   <!-- Feedback -->
+    <div id="panel-bin" class="organism"></div>
+    <div id="panel-takes" class="organism"></div>
+    <div id="panel-agent" class="organism hidden"></div>
+  </section>
+
+</main>
+
+<!-- ══════════ PROMPTER DRAWER (slides up from the transport bar) ══════════ -->
+<div id="prompter-drawer"></div>
+
+<!-- ══════════ TRANSPORT BAR (now at the bottom) ══════════ -->
+<footer class="sticky bottom-0 z-40 bg-rack/95 backdrop-blur border-t border-line">
+  <div class="relative px-3 py-2.5 flex items-center gap-3">
+    <div class="flex items-center gap-3">
+      <p id="engine-status" class="text-[11px] text-dim">offline — click Start Studio</p>
+      <span id="sr-badge" class="atom-badge hidden">— kHz</span>
+      <button id="btn-monitor" class="atom-btn" title="Hear yourself through headphones (never on speakers — feedback)">Monitor</button>
+      <button id="btn-master" class="atom-btn atom-btn--gold" title="One-click calibration (M)">✦ Master</button>
+    </div>
+    <span id="rec-clock" class="rec-clock absolute hidden" style="right:calc(50% + 58px); top:50%; transform:translateY(-50%);">00:00:00.0000</span>
+    <button id="btn-record" class="rec-big absolute left-1/2 -translate-x-1/2" title="Record a take (R)">
+      <span id="rec-tip" class="rec-tip">Use the Master button to optimize effects for your voice.</span>
+      <span class="rec-dot"></span><span id="rec-label" class="rec-label">Record</span>
+    </button>
+    <button id="btn-pause" class="pause-big absolute hidden" style="left:calc(50% + 58px); top:50%; transform:translateY(-50%);" title="Pause the take — drawer and clock hold"></button>
+  </div>
+</footer>
+
+<!-- ══════════ LAUNCH (paywall-style power-on overlay) ══════════ -->
+<div id="launch-overlay">
+  <button id="btn-launch">LAUNCH</button>
+</div>
+
+<!-- Modals / toasts mount here -->
+<div id="modal-root"></div>
+<div id="toast-root" class="fixed bottom-4 right-4 z-50 space-y-2 w-[min(92vw,360px)]"></div>
+
+<!-- Load order matters: atoms → dsp → effects → organisms → page.
+     T-401: every script tag carries window.APP_VERSION (single source). -->
+<script>
+(function () {
+  var v = "?v=" + window.APP_VERSION;
+  var files = ["js/atoms.js", "js/metrics.js", "js/dsp-lib.js", "js/animate.js", "js/analysis.js", "js/effects-core.js", "js/effects/input.js", "js/effects/filters.js", "js/effects/eq.js", "js/effects/deesser.js", "js/effects/comp.js", "js/effects/sat.js", "js/effects/reverb.js", "js/effects.js", "js/worklet/sabring.js", "js/engine.js", "js/clipbin.js", "js/library.js", "js/teleprompter.js", "js/master.js", "js/organisms.js", "js/agent.js", "js/main.js"];
+  for (var i = 0; i < files.length; i++)
+    document.write('<script src="' + files[i] + v + '"><\/script>');
+})();
+</script></body>
+</html>

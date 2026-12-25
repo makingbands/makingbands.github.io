@@ -1,0 +1,451 @@
+/* © 2026 Mic Control Center. All rights reserved. Proprietary & confidential. */
+/* ═══════════════════════════════════════════════════════════════
+   Mic Control Center — custom layer over Tailwind utilities.
+   Only things Tailwind can't express: knobs, scopes, meters,
+   rack embellishments. Mobile-first; all atoms are fluid.
+   Gold lives in variables so the launch cinematic can flicker it
+   like a vacuum tube powering up.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --meter-green: #52b43e;   /* money green — on target */
+  --meter-red: #e0524a;     /* drifted too far */
+  --wpm-yellow: #f2df3a;    /* true yellow — deliberately NOT gold */
+  --footer-h: 116px;
+}
+
+@property --gold {
+  syntax: '<color>'; inherits: true; initial-value: rgb(201 162 39);
+}
+@property --gold-bright {
+  syntax: '<color>'; inherits: true; initial-value: rgb(244 216 122);
+}
+html.gold-warm { transition: --gold .9s ease-out, --gold-bright .9s ease-out; }
+
+/* ---- launch cinematic (power-on) -------------------------------- */
+/* darken everything EXCEPT the launch overlay — its button must glow
+   in the dark like a doorbell, or the user can't find the door */
+body.pre-launch *:not(#launch-overlay):not(#launch-overlay *) {
+  color: #28292c !important; border-color: #28292c !important;
+  background-color: #28292c !important; background-image: none !important;
+  text-shadow: none !important; box-shadow: none !important;
+}
+body.pre-launch { --gold: #28292c; --gold-bright: #28292c; }
+body.pre-launch #launch-overlay { --gold: rgb(201 162 39); --gold-bright: rgb(244 216 122); }
+body.pre-launch canvas { filter: brightness(.3) saturate(.2); }
+/* (launch cinematic transitions removed — only the overlay slide remains) */
+
+#launch-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  background: rgba(10, 11, 13, .6); backdrop-filter: blur(18px) saturate(.5);
+  -webkit-backdrop-filter: blur(18px) saturate(.5);
+  transition: transform 1.5s cubic-bezier(.65, 0, .35, 1); }
+#launch-overlay.open { transform: translateY(-103%); }
+#btn-launch { font-family: 'Racing Sans One', sans-serif; font-size: 2.2rem; letter-spacing: .2em;
+  padding: 1.1rem 3.4rem; border-radius: 16px; color: var(--gold-bright);
+  background: #16130a; border: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); cursor: pointer;
+  box-shadow: 0 0 34px -8px color-mix(in srgb, var(--gold) 50%, transparent), inset 0 1px 0 #ffffff14;
+  transition: transform .5s cubic-bezier(.34, 1.8, .4, 1), box-shadow .3s ease; }
+#btn-launch:hover { box-shadow: 0 0 44px -6px color-mix(in srgb, var(--gold) 75%, transparent); }
+#btn-launch.pressed { transform: scale(.93) translateY(5px); transition-duration: .08s; }
+
+/* ---- round transport record button ------------------------------ */
+.rec-big { width: 68px; height: 68px; border-radius: 50%; flex-direction: column;
+  gap: 2px; justify-content: center; padding: 0;
+  background: #2a0d0d; border-color: #c0392b; color: #ffb4b4;
+  box-shadow: 0 4px 14px -4px #000d, 0 0 16px -6px #ff3b3b88, inset 0 1px 0 #ffffff12; }
+.rec-big .rec-dot { box-shadow: 0 0 10px #ff5252; }
+
+/* conditional hover coaching: shows only while Master is unused, ≤3×/session */
+.rec-tip { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 250px; padding: 8px 12px; border-radius: 10px;
+  background: #0c0d10; border: 1px solid rgb(var(--gold-rgb, 201 162 39) / .45);
+  color: var(--gold-bright, #f4d87a); font-size: .72rem; line-height: 1.45; text-align: center;
+  text-transform: none; opacity: 0; pointer-events: none; transition: opacity .6s ease; z-index: 50; }
+.rec-tip.show { opacity: 1; }
+/* the Master button flashes its own gold twice — the coaching message
+   points at it, so the eye is sent to the right button */
+@keyframes masterPulse {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  25%, 75% { box-shadow: 0 0 22px -2px rgb(var(--gold-rgb) / .9);
+             border-color: var(--gold-bright); transform: translateY(-1px); }
+}
+.atom-btn.master-pulse { animation: masterPulse 1.2s ease; }
+.rec-big .rec-dot { width: 11px; height: 11px; }
+.rec-big #rec-label { font-size: .62rem; letter-spacing: .08em; }
+
+/* ---- panel (molecule shell) ------------------------------------ */
+.panel {
+  background: linear-gradient(180deg, #1d2027 0%, #171a20 100%);
+  border: 1px solid #2a2e37;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 #ffffff0a, 0 8px 24px -12px #000a;
+}
+/* studio-rack screws, subtle */
+.panel::before, .panel::after {
+  content:''; position:absolute; width:5px; height:5px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #565c68, #16181d);
+  box-shadow:0 0 0 1px #0008;
+}
+.panel { position:relative; }
+.panel::before { top:8px; left:8px; } .panel::after { top:8px; right:8px; }
+.organism > .panel { height:100%; }
+
+/* ---- atoms: buttons, badges ------------------------------------ */
+.atom-btn {
+  --btn-bg:#232732; padding:.45rem .9rem; border-radius:10px; font-size:.85rem;
+  background:var(--btn-bg); border:1px solid #2f3440; color:#efe9dc;
+  display:inline-flex; align-items:center; gap:.5rem; transition:.15s;
+  box-shadow:inset 0 1px 0 #ffffff12, 0 2px 6px -2px #000c;
+}
+.atom-btn:hover { border-color:color-mix(in srgb, var(--gold) 40%, transparent); transform:translateY(-1px); }
+.atom-btn:active { transform:translateY(0); }
+.atom-btn--gold { background:linear-gradient(180deg,#3a3110,#2a240c); border-color:color-mix(in srgb, var(--gold) 33%, transparent); color:var(--gold-bright); }
+.atom-btn--gold:hover { box-shadow:0 0 16px -4px color-mix(in srgb, var(--gold) 53%, transparent); }
+.atom-btn--rec { color:#ffb0b0; border-color:#4a2a2a; }
+.atom-btn--rec.active { background:#3a1414; border-color:#ff5555aa; box-shadow:0 0 14px -3px #ff555599; }
+.rec-dot { width:9px; height:9px; border-radius:50%; background:#ff5252; box-shadow:0 0 8px #ff5252; }
+.atom-btn--rec:not(.active) .rec-dot { background:#5c5f68; box-shadow:none; }
+.atom-badge {
+  font-size:.72rem; color:#8b93a3;
+  border:1px solid #2a2e37; border-radius:999px; padding:.2rem .6rem; background:#14161b;
+}
+.atom-chip {
+  font-size:.68rem; padding:.15rem .5rem; border-radius:999px;
+  border:1px solid #2f3440; background:#14161b; color:#8b93a3;
+}
+.atom-chip--gold { color:var(--gold-bright); border-color:color-mix(in srgb, var(--gold) 33%, transparent); }
+.atom-chip--live { color:#7ef0a0; border-color:#2f6a45; }
+
+/* ---- atom: knob ------------------------------------------------- */
+.knob { width:64px; user-select:none; touch-action:none; cursor:ns-resize; }
+.knob svg { display:block; }
+.knob .k-cap { fill:#232732; stroke:#3a4150; stroke-width:1.2; }
+.knob .k-pointer { stroke:var(--gold); stroke-width:2.4; stroke-linecap:round; }
+.knob .k-track { stroke:#2a2e37; stroke-width:3; fill:none; }
+.knob .k-arc { stroke:var(--gold); stroke-width:3; fill:none; stroke-linecap:round;
+               filter:drop-shadow(0 0 3px color-mix(in srgb, var(--gold) 40%, transparent)); }
+.knob-label { font-size:.62rem; letter-spacing:.08em; text-transform:uppercase;
+              color:#8b93a3; text-align:center; margin-top:2px; }
+.knob-value { font-size:.72rem; color:#efe9dc; text-align:center; }
+.knob:focus-visible .k-cap { stroke:var(--gold); }
+
+/* ---- atom: module panel header ---------------------------------- */
+.module-head { display:flex; align-items:center; gap:.6rem; padding:.7rem .9rem;
+               border-bottom:1px solid #23262e; }
+.module-title { font-family:'Racing Sans One', system-ui, sans-serif;
+                 font-size:.85rem; letter-spacing:.14em; text-transform:uppercase;
+                 color:#aeb6c4; font-weight:400; }
+.module-reload { margin-left:auto; font-size:.8rem; color:#8b93a3; width:1.7rem; height:1.7rem;
+                 border-radius:8px; display:grid; place-items:center; border:1px solid transparent; }
+.module-reload:hover { color:var(--gold-bright); border-color:color-mix(in srgb, var(--gold) 33%, transparent); background:color-mix(in srgb, var(--gold) 5%, transparent); }
+.module-reload.spinning { animation:spin .7s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.module-body { padding:.8rem .9rem 1rem; }
+
+/* ---- atom: level meter ------------------------------------------ */
+.meter-shell { position:relative; height:26px; border-radius:8px; overflow:hidden;
+  border:1px solid #262a33;
+  /* fixed-position color map: green → −12 dB (80%), yellow → −6 dB (90%), red → 0 */
+  background:linear-gradient(90deg,
+    #2f6a45 0%, #57b06e 60%, #57b06e 80%,
+    #e5c95c 80%, #e5c95c 90%,
+    #e06a5a 90%, #c94b3d 100%); }
+.meter-cover { position:absolute; top:0; bottom:0; right:0; background:#101216; }
+.meter-band { position:absolute; top:0; bottom:0; background:color-mix(in srgb, var(--gold) 13%, transparent);
+  border-left:1px solid color-mix(in srgb, var(--gold) 40%, transparent); border-right:1px solid color-mix(in srgb, var(--gold) 40%, transparent); }
+.meter-needle { position:absolute; top:0; bottom:0; width:2px; background:#efe9dc; opacity:.85; }
+.meter-scale { position:relative; height:13px;
+               font-size:.62rem; color:#565c68; margin-top:3px; }
+.meter-scale span { position:absolute; top:0; }
+.meter-scale span.is-edge { color:var(--gold); font-weight:600; }
+.meter-edge { position:absolute; top:0; bottom:0; width:2px; background:color-mix(in srgb, var(--gold) 33%, transparent); }
+.meter-tick { position:absolute; bottom:0; height:25%; width:1px; background:#3a4150; }
+.meter.in-band .meter-edge { background:#7ef0a0; box-shadow:0 0 6px #7ef0a0aa; }
+.meter.in-band .meter-band { background:#7ef0a026;
+  border-left-color:#7ef0a088; border-right-color:#7ef0a088; }
+.meter-state { font-size:.68rem; font-weight:600; }
+.meter-state.ok { color:#7ef0a0; } .meter-state.low { color:#e5c95c; } .meter-state.high { color:#ff8a7a; }
+
+/* ---- organism: performance scope + stereo deck ------------------ */
+.scope-wrap { display:grid; place-items:center; position:relative; }
+.scope-overlay { position:absolute; left:0; right:0; bottom:2px;
+  display:flex; flex-direction:column; align-items:center; gap:4px;   /* = meter caption mt-1 */
+  padding:0; border:none; background:transparent; pointer-events:none;
+  text-shadow:0 1px 3px #000c; }                                       /* legibility, no box */
+.scope-overlay > * { align-self:stretch; }   /* meter keeps its full former width */
+.deck { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.led { display:inline-flex; align-items:center; gap:6px; padding:5px 9px;
+  border:1px solid #2a2e37; border-radius:8px; background:#101216;
+  font-family:'Doto', ui-monospace, monospace; font-weight:700;
+  font-size:.78rem; color:#565c68; cursor:pointer; }
+.led:hover { border-color:color-mix(in srgb, var(--gold) 27%, transparent); }
+.led-dot { width:8px; height:8px; border-radius:2px; background:#2a2e37; }
+.led-segs { display:inline-flex; gap:2px; }
+.led-seg { width:5px; height:11px; background:#23262e; border-radius:1px;   /* GR's unlit look */
+  box-shadow:inset 0 0 0 1px #2a2e37; }
+.led.on .led-seg { background:var(--gold-bright); box-shadow:0 0 6px color-mix(in srgb, var(--gold) 53%, transparent); }
+/* (toggle flicker keyframes removed by design decision — no blinking) */
+
+/* feedback lockout: monitor button goes dark and stays dark until relaunch */
+.atom-btn.feedback-locked { opacity: .35; pointer-events: none; filter: grayscale(.6); }
+.led.on { color:var(--gold-bright); border-color:color-mix(in srgb, var(--gold) 33%, transparent); background:#16130a; }
+.led.on .led-dot { background:var(--gold-bright); box-shadow:0 0 8px var(--gold-bright), 0 0 2px #fff inset; }
+.led-name { letter-spacing:.08em; }
+.led-value { opacity:.85; }
+.gr-canvas { display:block; image-rendering:pixelated; }
+#scope-canvas { width:100%; max-width:640px; aspect-ratio:1; touch-action:none; }
+.note-rail { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin-top:.5rem; }
+.note-chip { font-size:.74rem; padding:.2rem .45rem;
+  border-radius:6px; border:1px solid #2a2e37; color:#5f6674; background:#13161b; transition:.12s; }
+.note-chip.accidental { border-style:dashed; }
+.note-chip.on { color:#0c0d10; background:var(--gold); border-color:var(--gold); font-weight:700;
+  box-shadow:0 0 12px -2px color-mix(in srgb, var(--gold) 67%, transparent); }
+.note-chip.near { color:var(--gold-bright); border-color:color-mix(in srgb, var(--gold) 40%, transparent); }
+
+/* ---- organism: score tiles -------------------------------------- */
+.score-tile { background:#14171d; border:1px solid #23262e; border-radius:10px; padding:.55rem .7rem; }
+.score-name { font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:#8b93a3; }
+.score-bar { height:5px; border-radius:99px; background:#23262e; margin-top:6px; overflow:hidden; }
+.score-fill { height:100%; width:0%; border-radius:99px; transition:width .5s; }
+.score-val { font-size:.78rem; }
+
+/* ---- organism: clip bin ----------------------------------------- */
+.clip-card { position:relative; border:1px solid #262a33; border-radius:10px; background:#14171d;
+  padding:.5rem .6rem; transition:opacity .3s linear, border-color .2s; cursor:pointer; }
+/* self-destruct sweep: thin red border drawing counter-clockwise from the
+   bottom-right corner (conic stops run clockwise, so red at the END of the
+   sweep grows backwards from the 135° corner) */
+.clip-card::before { content:''; position:absolute; inset:0; border-radius:10px; padding:1.5px;
+  background:conic-gradient(from 135deg, transparent calc(100% - var(--sweep, 0%)), #ff3b3b 0);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:var(--sweep-vis, 0); pointer-events:none; }
+.clip-card.selected { border-color:color-mix(in srgb, var(--gold) 67%, transparent); box-shadow:0 0 14px -4px color-mix(in srgb, var(--gold) 40%, transparent); }
+.clip-icon { color:#8b93a3; }
+/* hover interstitial for the playback-captured mark */
+.icon-tip { position: relative; color:#8b93a3; cursor:help; }
+.icon-tip::after { content: attr(data-tip); position: absolute; bottom: 130%; left: 50%;
+  transform: translateX(-50%); padding: 4px 9px; border-radius: 7px;
+  background: #0c0d10; border: 1px solid rgb(var(--gold-rgb, 201 162 39) / .45);
+  color: var(--gold-bright, #f4d87a); font-size: .64rem; letter-spacing: .06em;
+  white-space: nowrap; opacity: 0; pointer-events: none;
+  transition: opacity .15s ease; z-index: 30; }
+.icon-tip:hover::after { opacity: 1; }
+.module-icon { display:inline-flex; margin-right:6px; color:var(--gold); }
+.module-icon svg { display:block; }
+.clip-card .clip-wave { width:100%; height:34px; display:block; }
+.clip-meta { font-size:.66rem; color:#8b93a3;
+  display:flex; justify-content:space-between; margin-top:2px; }
+.clip-actions { display:flex; gap:4px; margin-top:4px; }
+.clip-actions button { font-size:.68rem; padding:.15rem .5rem; border-radius:6px;
+  border:1px solid #2f3440; background:#181b21; color:#aeb6c4; }
+.clip-actions button:hover { border-color:color-mix(in srgb, var(--gold) 40%, transparent); color:var(--gold-bright); }
+
+
+/* ---- organism: teleprompter ------------------------------------- */
+.prompter-stage { background:radial-gradient(1200px 500px at 50% -10%, #20242c, #121419 70%);
+  border-radius:12px; min-height:280px; padding:2.2rem 1rem; overflow:hidden; }
+.prompter-text { text-align:left; line-height:1.5; font-weight:600; letter-spacing:.01em; }
+.prompter-line { font-size:clamp(1.6rem, 4.2vw, 3.1rem); color:#5f6674; transition:color .35s; }
+.prompter-line.current { color:#efe9dc; }
+.drop-hot { outline:2px dashed var(--gold); outline-offset:-10px; border-radius:12px; }
+
+/* ---- modal / toast ---------------------------------------------- */
+.modal-back { position:fixed; inset:0; background:#000a; backdrop-filter:blur(4px); z-50 z-index:60;
+  display:grid; place-items:center; padding:1rem; }
+.modal-card { max-width:560px; width:100%; }
+.toast { background:#1d2027; border:1px solid #2f3440; border-left:3px solid var(--gold);
+  border-radius:10px; padding:.6rem .8rem; font-size:.8rem; box-shadow:0 10px 30px -10px #000c;
+  animation:toast-in .25s ease; }
+.toast--warn { border-left-color:#e5c95c; } .toast--err { border-left-color:#ff8a7a; }
+@keyframes toast-in { from { opacity:0; transform:translateY(6px); } }
+
+/* ---- typography: Roboto Light, lowercase-only for body text ------ */
+body { font-weight: 300; text-transform: lowercase; font-synthesis: none; }
+/* user content keeps its authored case — the lowercase rule is UI chrome only */
+.prompter-line, .lib-title, .tab-label, .drawer-statusrow .atom-chip { text-transform: none; }
+.led, .module-title { text-transform: none; }   /* Doto LED labels + Racing headings keep their case */
+.module-title { text-transform: uppercase; }    /* panel headings stay caps */
+header h1 { text-transform: uppercase; letter-spacing: .12em; }
+
+/* ---- golden-ratio page grid (0.618 · 1.618 · 0.618) -------------- */
+.phi-grid { --phi-gap: 1rem; display: grid; grid-template-columns: 1fr; gap: var(--phi-gap); }
+@media (min-width: 1280px) {
+  .phi-grid { grid-template-columns: 0.618fr 1.618fr 0.618fr; }
+}
+.phi-center { margin-inline: calc(var(--phi-gap) * 1.5); }  /* 1.5× the normal margin */
+.phi-span-all { grid-column: 1 / -1; }
+
+/* ---- script library (left column) -------------------------------- */
+.lib-drop { border:1.5px dashed color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius:14px; padding:18px 10px; text-align:center; cursor:pointer;
+  transition:border-color .25s, background .25s; }
+.lib-drop:hover, .lib-drop.hot { border-color:var(--gold-bright);
+  background:rgb(var(--gold-rgb) / .07); }
+.lib-drop-title { font-family:'Racing Sans One', sans-serif; font-size:15px;
+  color:var(--gold); letter-spacing:.04em; }
+.lib-drop-sub { font-size:11px; color:#6b7280; margin-top:3px; }
+.lib-list { display:flex; flex-direction:column; gap:6px; margin-top:10px;
+  max-height:420px; overflow-y:auto; }
+.lib-card { border:1px solid #23262e; background:#101319; border-radius:10px;
+  padding:8px 10px; cursor:pointer; transition:border-color .2s, box-shadow .2s; }
+.lib-card:hover { border-color:#3a4150; }
+.lib-card.selected { border-color:var(--gold);
+  box-shadow:0 0 14px -4px rgb(var(--gold-rgb) / .65);
+  background:rgb(var(--gold-rgb) / .08); }
+.lib-title { font-size:13px; color:#d7dbe2; outline:none; border-radius:4px; padding:1px 2px; }
+.lib-card.selected .lib-title { color:var(--gold-bright); }
+.lib-title[contenteditable="true"] { background:#0c0d10; border:1px solid var(--gold); }
+.lib-meta { font-size:11px; color:#6b7280; margin-top:3px; }
+.lib-flash { font-size:11px; color:#e0a75a; padding:6px 4px; }
+
+/* ---- effects stack (center column, draggable rows) ---------------- */
+.fx-stack .fx-row { border-radius:14px; }
+.fx-row[draggable="true"] { cursor:grab; }
+.fx-row[draggable="true"]:active { cursor:grabbing; }
+.fx-row.drag-ghost { opacity:.45; }
+.fx-row.drop-before { box-shadow:0 -3px 0 0 var(--gold); }
+
+/* ---- prompter drawer + wpm row (row lives in the left panel) ------- */
+.prompter-wpm-block { margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #1c2027; }
+.prompter-drawer { position:fixed; left:0; right:0;
+  bottom:var(--footer-h); z-index:38;
+  background:radial-gradient(1200px 500px at 50% -10%, #20242c, #121419 70%);
+  border-top:1px solid rgb(var(--gold-rgb, 201 162 39) / .4);
+  box-shadow:0 -14px 34px -18px rgb(0 0 0 / .85);
+  transform:translateY(112%); transition:transform .25s cubic-bezier(.2,.9,.3,1);
+  padding:14px 0 18px; }
+.prompter-drawer.open { transform:translateY(0); }
+.drawer-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.wpm-arrow { padding:2px 10px !important; font-size:14px; }
+.wpm-box { display:flex; flex-direction:column; align-items:center; line-height:1.05;
+  min-width:56px; }
+.wpm-val { font-family:'Doto', monospace; font-size:20px; font-weight:700; color:var(--gold-bright); }
+
+/* ── contour compression logo: small c nested inside a big C ──
+   Raceway first in the stack — drop the font file in and add an @font-face
+   to upgrade; 'Racing Sans One' keeps the identity until then. */
+/* the user's contourCompression.svg inlined in the GR meter: height locked
+   to the VU stages (14 px), width follows the svg's own 47:11 aspect.
+   The meter is the deck control — dim the logo when contour is bypassed. */
+.cf-logo { display:inline-block; height:14px; flex:none; transition:opacity .2s; color:#d9d9d9; }
+.cf-logo svg { display:block; height:100%; width:auto; }
+.gr-led { cursor:pointer; }
+.gr-led:not(.on) .cf-logo { opacity:.35; }
+.gr-led.on .cf-logo { color:var(--gold-bright); }   /* logo follows the deck LED language: gold when on */
+.gr-led.on .cf-logo svg { filter:drop-shadow(0 0 3px color-mix(in srgb, var(--gold) 55%, transparent)); }
+.gr-led.on { border-color:color-mix(in srgb, var(--gold) 33%, transparent); background:#16130a; }   /* identical to .led.on — same gold, no dimming mix */
+
+
+.wpm-label { font-size:10px; letter-spacing:.14em; text-transform:lowercase; color:#6b7280; }
+.wpm-box-cur .wpm-val { color:var(--meter-green); }
+.wpm-box-cur.dimmed { opacity:.55; }
+.drawer-sep { width:1px; height:34px; background:#23262e; }
+/* usability pass: the script block is LEFT-aligned but horizontally
+   centered so its margins line up with the page columns' margins — the
+   same max-width (1800) and side padding (px-3 / sm:px-5) as <main>.
+   Extra breathing room above and below the rows. */
+/* faithful-script mode: flowing paragraphs, CSS wraps the lines, the
+   stage scrolls (hidden) so the current line sits at a steady height */
+.drawer-stage { height:230px; display:block; position:relative; overflow:hidden;
+  padding:18px 0.75rem; text-align:left; scroll-behavior:auto;
+  max-width:1800px; margin:0 auto; width:100%;
+  box-sizing:border-box; }
+.drawer-stage .prompter-line { margin:0 0 10px; }
+@media (min-width:640px) { .drawer-stage { padding-left:1.25rem; padding-right:1.25rem; } }
+.drawer-stage .prompter-line { font-size:clamp(1.05rem, 2.2vw, 1.7rem); color:#c7ccd6; cursor:default; }
+
+/* ── marker-driven visual state: JS moves ONE element, CSS does the rest ── */
+.drawer-stage .cur-marker { display:inline-block; width:0; overflow:hidden; }
+/* paragraph ladder */
+.drawer-stage p.prompter-line { opacity:.49; }
+.drawer-stage p.prompter-line:has(.cur-marker) { opacity:.8; }
+.drawer-stage p.prompter-line:has(+ p .cur-marker) { opacity:.32; }
+.drawer-stage p.prompter-line:has(.cur-marker) ~ p { opacity:.49; }
+.drawer-stage p.prompter-line:has(.cur-marker) ~ p ~ p { opacity:.32; }
+/* words: spoken before the marker, the read word right after it */
+.drawer-stage .prompter-line span { transition:color .18s; }
+.drawer-stage span:has(~ .cur-marker) { color:var(--gold); }
+.drawer-stage p:has(+ p .cur-marker) span { color:var(--gold); }
+.drawer-stage .cur-marker + span { color:var(--gold-bright); opacity:1;
+  text-shadow:0 0 12px rgb(var(--gold-rgb) / .55); }
+/* record countdown: the first word blinks WHITE at the target-WPM tempo
+   (same clamp as the record button's strobe — they pulse together); when
+   the blinks end the class drops and the word transitions white→gold */
+@keyframes vf-word-blink { 0%, 100% { opacity: .22; } 50% { opacity: 1; } }
+.prompter-drawer.countdown .cur-marker + span {
+  color:#fff !important; text-shadow:none;
+  animation: vf-word-blink var(--blink-dur, .5s) ease-in-out var(--blink-n, 8); }
+/* the scrubber lives in the SAME aligned column as the script text */
+.drawer-timeline { margin-top:8px; width:100%; max-width:1800px; margin-left:auto;
+  margin-right:auto; padding:0 0.75rem; box-sizing:border-box; }
+/* the script tabs overlap the drawer's bottom edge (they bridge nav and
+   drawer) — lift the scrubber above the ~20px tab band */
+.prompter-drawer.open .drawer-timeline { margin-bottom:24px; }
+@media (min-width:640px) { .drawer-timeline { padding-left:1.25rem; padding-right:1.25rem; } }
+/* preview button (lives where the status chip sat) + drawer status row */
+.preview-btn { font-family:'Racing Sans One', sans-serif; font-size:11px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--gold-bright);
+  border:1px solid rgb(var(--gold-rgb, 201 162 39) / .5); background:transparent;
+  padding:3px 14px; border-radius:6px; cursor:pointer; transition:background .18s; }
+.preview-btn:hover { background:rgb(var(--gold-rgb, 201 162 39) / .12); }
+.preview-btn.active { background:rgb(var(--gold-rgb, 201 162 39) / .18);
+  box-shadow:0 0 10px rgb(var(--gold-rgb, 201 162 39) / .25); }
+.drawer-statusrow { display:flex; justify-content:flex-end; width:100%;
+  max-width:1800px; margin:0 auto; padding:0 0.75rem; box-sizing:border-box; }
+@media (min-width:640px) { .drawer-statusrow { padding:0 1.25rem; } }
+.drawer-statusrow .atom-chip { opacity:.75; }
+.drawer-close { margin-left:10px; background:transparent; border:1px solid #2a2f39;
+  color:#8b93a3; width:24px; height:24px; border-radius:6px; cursor:pointer;
+  font-size:12px; line-height:1; transition:color .15s, border-color .15s; }
+.drawer-close:hover { color:var(--ivory, #efe9dc); border-color:var(--gold); }
+
+/* ── script tabs on the nav bar ─────────────────────────────────────── */
+/* tabs sit ABOVE the nav bar, flush against its top border — folder tabs
+   hanging off the line; the row is absolutely anchored to the footer so
+   the border line itself stays unbroken across the bar */
+.script-tabs { position:absolute; bottom:100%; left:0; right:0;
+  display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap;
+  padding:0 0.75rem 0; min-height:12px; max-width:1800px; margin:0 auto;
+  box-sizing:border-box; }
+/* the active tab pokes 2px higher, like a tab pulled forward */
+@media (min-width:640px) { .script-tabs { padding-left:1.25rem; padding-right:1.25rem; } }
+.script-tabs.empty { display:none; }
+/* the tab IS the script's color — a FLAT block (the user pointed at the
+   scrubber-fill look: no border, no pill, square corners); the same color
+   sits at the card's title in the left column (3px left border) */
+.script-tab { display:inline-flex; align-items:center; justify-content:center;
+  height:16px; border:none; border-radius:2px; cursor:pointer;
+  position:relative; padding:0; flex:none; filter:brightness(.92);
+  transition:transform .15s, filter .15s; }
+.script-tab:hover { filter:brightness(1.08); }
+.script-tab.active { filter:brightness(1.05); transform:translateY(-2px); z-index:2;
+  box-shadow:0 2px 10px -4px rgb(0 0 0 / .8); }
+.script-tab .tab-arrow { font-size:11px; color:var(--gold-bright, #f0c94a); flex:none; }
+.prompt-scrub { width:100%; height:22px; }
+
+/* ---- transport: live / countdown / clock / pause ------------------- */
+#btn-record .rec-label { font-family:'Roboto Light', 'Roboto', sans-serif; font-weight:300; }
+@keyframes recCount { 0%,100% { box-shadow:0 0 0 0 rgba(192,57,43,.0); }
+  50% { box-shadow:0 0 26px -2px rgba(224,82,74,.85); background:#5a1a14; } }
+#btn-record.counting { animation:recCount 1s ease-in-out infinite; }
+@keyframes recLive { 0%,100% { box-shadow:0 0 12px -2px rgba(224,82,74,.5); }
+  50% { box-shadow:0 0 30px 0 rgba(224,82,74,.95); background:#5a1a14; } }
+#btn-record.live-rec { animation:recLive 1s ease-in-out infinite; }
+.rec-clock { font-family:'Doto', monospace; font-size:17px; font-weight:700;
+  color:var(--gold-bright); letter-spacing:.04em; white-space:nowrap; }
+/* pause: a round sibling of the record button — same transport family,
+   not a tacked-on chip. Bars while pausing, triangle while held. */
+.pause-big { width:54px; height:54px; border-radius:50%;
+  background:#2a0d0d; border:2px solid #c0392b; color:#ffb4b4;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px -4px #000d, inset 0 1px 0 #ffffff12; }
+.pause-big:hover { border-color:#e0524a; color:#ffd9d4; }
+#btn-record.rec-alt .rec-label { font-family:'Racing Sans One', sans-serif;
+  font-size:1.3rem; letter-spacing:.02em; line-height:1; }
+
+/* ---- misc studio embellishments --------------------------------- */
+.vu-glow { box-shadow:0 0 22px -6px color-mix(in srgb, var(--gold) 25%, transparent); }
+::-webkit-scrollbar { width:9px; height:9px; }
+::-webkit-scrollbar-thumb { background:#2a2e37; border-radius:9px; }
+input[type=range] { accent-color:var(--gold); }
