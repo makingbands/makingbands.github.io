@@ -29,18 +29,26 @@
 </head>
 <body>
 <h1>raydeate — KATX radar reports</h1>
-<div class="sub">KATX column at 47.6791685, −122.2614427 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-29 05:26 UTC</div>
+<div class="sub">KATX column at 47.6791685, −122.2614427 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-29 05:31 UTC</div>
 <div class="cards">
   <div class="card"><b>35</b>phenomenon months</div>
   <div class="card"><b>31.5 dBZ</b>max column reflectivity</div>
   <div class="card"><b>15.44 dBZ</b>mean colmax</div>
   <div class="card"><b>2021-12</b>top month</div>
 </div>
-<div class="chips"><button type="button" class="chip" data-sql="SELECT month, colmax_dbz, height_km FROM table ORDER BY colmax_dbz DESC LIMIT 10">Top months</button>
+<div class="chips"><button type="button" class="chip" data-sql="SELECT month, colmax_dbz, report FROM table ORDER BY month">All reports</button>
+<button type="button" class="chip" data-sql="SELECT month, report FROM table ORDER BY month">Report per sample (1 row)</button>
+<button type="button" class="chip" data-sql="SELECT month, colmax_dbz, height_km FROM table ORDER BY colmax_dbz DESC LIMIT 10">Top months</button>
 <button type="button" class="chip" data-sql="SELECT month, colmax_dbz, height_km FROM table WHERE colmax_dbz &gt;= 25 ORDER BY colmax_dbz DESC">Strong ≥ 25 dBZ</button>
 <button type="button" class="chip" data-sql="SELECT month, colmax_dbz FROM table WHERE month LIKE &#x27;%-12&#x27; OR month LIKE &#x27;%-01&#x27; OR month LIKE &#x27;%-02&#x27; ORDER BY month">Winter (DJF)</button>
 <button type="button" class="chip" data-sql="SELECT month, rain_mm_h, ncei_mm FROM table ORDER BY rain_mm_h DESC LIMIT 5">Wettest 5</button>
-<button type="button" class="chip" data-sql="SELECT substr(month, 1, 4) AS year, count(*) AS n, max(colmax_dbz) AS max_dbz FROM table GROUP BY 1 ORDER BY 1">By year</button>
+<button type="button" class="chip" data-sql="SELECT substr(month, 1, 4) AS year, count(*) AS n, max(colmax_dbz) AS max_dbz, round(avg(colmax_dbz), 1) AS mean_dbz FROM table GROUP BY 1 ORDER BY 1">By year</button>
+<button type="button" class="chip" data-sql="SELECT CASE WHEN substr(month, 6, 2) IN (&#x27;12&#x27;,&#x27;01&#x27;,&#x27;02&#x27;) THEN &#x27;DJF&#x27; WHEN substr(month, 6, 2) IN (&#x27;03&#x27;,&#x27;04&#x27;,&#x27;05&#x27;) THEN &#x27;MAM&#x27; WHEN substr(month, 6, 2) IN (&#x27;06&#x27;,&#x27;07&#x27;,&#x27;08&#x27;) THEN &#x27;JJA&#x27; ELSE &#x27;SON&#x27; END AS season, count(*) AS n, round(avg(colmax_dbz), 1) AS mean_dbz, max(colmax_dbz) AS max_dbz FROM table GROUP BY 1 ORDER BY mean_dbz DESC">Season means</button>
+<button type="button" class="chip" data-sql="SELECT sum(CASE WHEN colmax_dbz &gt;= 25 THEN 1 ELSE 0 END) AS gte25, sum(CASE WHEN colmax_dbz &gt;= 15 THEN 1 ELSE 0 END) AS gte15, sum(CASE WHEN colmax_dbz &gt;= 5 THEN 1 ELSE 0 END) AS gte5, count(*) AS total FROM table">Threshold counts</button>
+<button type="button" class="chip" data-sql="SELECT CASE WHEN height_km &lt; 1.5 THEN &#x27;&lt;1.5 km&#x27; WHEN height_km &lt; 2.5 THEN &#x27;1.5-2.5 km&#x27; ELSE &#x27;&gt;=2.5 km&#x27; END AS band, count(*) AS n, round(avg(colmax_dbz), 1) AS mean_dbz FROM table GROUP BY 1 ORDER BY n DESC">Height bands</button>
+<button type="button" class="chip" data-sql="SELECT count(*) AS samples, round(avg(colmax_dbz), 2) AS mean_dbz, max(colmax_dbz) AS max_dbz, round(avg(rain_mm_h), 2) AS mean_rain, sum(alerts) AS alert_sum FROM table">Totals</button>
+<button type="button" class="chip" data-sql="SELECT month, colmax_dbz FROM table WHERE colmax_dbz &gt; (SELECT avg(colmax_dbz) FROM table) ORDER BY colmax_dbz DESC">Above average (subquery)</button>
+<button type="button" class="chip" data-sql="SELECT month, colmax_dbz FROM table t WHERE colmax_dbz &gt; (SELECT avg(colmax_dbz) FROM table y WHERE substr(y.month, 1, 4) = substr(t.month, 1, 4)) ORDER BY colmax_dbz DESC">Above own-year avg (correlated)</button>
 <button type="button" class="chip" data-sql="SELECT month, colmax_dbz, alerts FROM table WHERE alerts &gt; 0 ORDER BY alerts DESC">With alerts</button>
 <button type="button" class="chip" data-sql="SELECT month, glm, mrms FROM table WHERE glm &gt; 0 ORDER BY glm DESC">Active GLM</button></div>
 <div class="hint">Click a query chip to fill the omnibox and run it. Table name is <code>table</code>.</div>
