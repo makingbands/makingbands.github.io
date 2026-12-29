@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>raydeate — column beam shader</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; padding:1.1rem 1.4rem; background:#05070f; color:#dbeafe; }
+  h1 { font-size:1.25rem; margin:0 0 .2rem; }
+  .sub { color:#64748b; font-size:.82rem; margin-bottom:.6rem; }
+  .bar { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-bottom:.6rem; }
+  select { font:inherit; font-size:.88rem; padding:.3rem .5rem; border-radius:6px; border:1px solid #334155; background:#0b1220; color:#dbeafe; }
+  canvas { display:block; width:100%; max-width:1000px; height:560px; background:#03050c; border:1px solid #1e293b; border-radius:10px; }
+  .readout { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.78rem; color:#7dd3fc; margin-top:.5rem; white-space:pre; }
+  .legend { color:#94a3b8; font-size:.78rem; margin-top:.5rem; max-width:1000px; }
+  .foot { color:#475569; font-size:.74rem; margin-top:.6rem; }
+  a { color:#7dd3fc; }
+</style>
+</head>
+<body>
+<h1>KATX column beam — real-time shader view</h1>
+<div class="sub">amplitude = reflectivity dBZ · hue = ZDR · specular core = rhoHV · shimmer = time · live MRMS from live_trace.json</div>
+<div class="bar">
+  <label for="sel">month</label>
+  <select id="sel"></select>
+  <span id="live" style="font-family:ui-monospace,monospace;font-size:.8rem;color:#94a3b8"></span>
+</div>
+<canvas id="c"></canvas>
+<div class="readout" id="out"></div>
+<div class="legend">Beam width/brightness scales with column max dBZ per tilt; the white specular core sharpens as rhoHV→1; hue warms with positive ZDR (rain/ice vs pure liquid).</div>
+<div class="foot">Source: NOAA/NWS NEXRAD Level II (KATX) via gcp-public-data-nexrad-l2. <a href="./index.html">← report index</a> · <a href="./waveform.html">waveform</a></div>
+
+<script>
+const DATA = [{"month": "2019-06", "colmax": 8.5, "pts": [[0.91, 0.0, 1.19, 0.71], [0.91, 4.5, 0.0, 0.0], [1.79, 8.5, -0.56, 0.99], [1.79, 8.5, 0.0, 0.0]]}, {"month": "2019-07", "colmax": 5.0, "pts": [[0.91, 5.0, 3.25, 1.05], [0.91, 3.5, 0.0, 0.0], [1.32, 1.5, 0.0, 0.0], [1.33, 0.5, 0.94, 1.05]]}, {"month": "2019-09", "colmax": 9.5, "pts": [[0.91, -1.0, 0.06, 0.96], [0.91, 0.5, 0.0, 0.0], [0.91, 9.5, 1.19, 1.05], [0.91, 8.5, 0.0, 0.0], [1.33, -3.5, 4.38, 1.05], [1.33, -3.0, 0.0, 0.0], [3.67, 1.5, 3.06, 0.98], [4.6, 5.0, 2.75, 1.0], [5.75, 1.5, 2.31, 1.05]]}, {"month": "2019-10", "colmax": 25.5, "pts": [[1.28, -7.5, 0.0, 0.0], [1.28, -7.5, 0.0, 0.0], [2.89, 7.0, 0.38, 1.01], [3.63, 22.5, 0.94, 1.0], [4.55, 25.5, 0.94, 1.0], [5.7, 11.0, 5.25, 1.0], [7.11, -4.5, -0.06, 0.52]]}, {"month": "2020-01", "colmax": 22.0, "pts": [[0.96, 11.5, 1.0, 1.0], [0.96, 13.0, 0.0, 0.0], [1.0, 15.5, 0.5, 1.0], [1.0, 16.5, 0.0, 0.0], [1.28, 16.5, 0.44, 1.0], [1.28, 17.5, 0.0, 0.0], [1.69, 22.0, 0.56, 1.0], [1.69, 20.0, 0.0, 0.0], [2.15, 19.5, 1.0, 1.0], [2.84, 15.0, 1.19, 1.0], [3.63, 18.0, 1.12, 1.0], [4.55, 12.0, 1.0, 1.05], [5.7, 3.0, 2.62, 1.05]]}, {"month": "2020-06", "colmax": 9.5, "pts": [[0.89, 1.0, 1.12, 1.05], [0.91, 0.5, 0.0, 0.0], [1.33, -4.5, 0.94, 0.68], [1.33, -4.5, 0.0, 0.0], [1.79, 4.5, 6.25, 1.05], [1.79, 5.5, 0.0, 0.0], [2.29, 2.5, 3.62, 1.01], [2.94, 8.0, 1.75, 1.05], [3.66, 9.5, 2.75, 1.03], [4.6, 5.0, 4.0, 1.01]]}, {"month": "2020-08", "colmax": 10.0, "pts": [[0.87, 10.0, 0.0, 0.0], [0.93, 7.5, 7.94, 1.05], [0.96, 8.0, 7.94, 1.05], [0.96, 8.0, 0.0, 0.0], [1.33, 7.5, 7.94, 1.05], [1.33, 7.0, 0.0, 0.0], [1.79, -0.5, 7.94, 1.05], [1.79, 0.0, 0.0, 0.0]]}, {"month": "2020-11", "colmax": 12.5, "pts": [[0.96, 11.0, 3.16, 1.05], [0.96, 12.5, 0.0, 0.0], [0.96, 12.0, 2.38, 1.04], [0.96, 11.0, 0.0, 0.0], [0.99, -7.5, -0.81, 1.05], [1.79, 0.0, 0.22, 1.05], [1.79, -3.5, 0.0, 0.0]]}, {"month": "2021-02", "colmax": 5.5, "pts": [[0.91, -5.5, -1.0, 1.05], [0.91, -6.5, 0.0, 0.0], [0.96, -6.5, 1.28, 1.05], [0.96, -6.0, 0.0, 0.0], [1.33, -5.5, -1.41, 1.05], [1.33, -5.0, 0.0, 0.0], [1.79, 1.5, 9.38, 1.05], [1.79, -2.5, 0.0, 0.0], [2.3, 3.5, 1.53, 1.01], [2.94, 2.0, 0.16, 0.98], [3.67, 4.0, 2.69, 1.05], [4.6, 5.5, 1.69, 1.05], [5.75, -3.0, -1.84, 0.87]]}, {"month": "2021-04", "colmax": 6.5, "pts": [[0.96, 2.0, 14.25, 1.05], [0.96, 2.0, 0.0, 0.0], [0.96, 6.5, 12.31, 1.05], [0.96, 6.5, 0.0, 0.0], [1.33, -8.5, 2.69, 1.05], [1.33, -8.5, 0.0, 0.0]]}, {"month": "2021-08", "colmax": 5.5, "pts": [[0.96, -3.5, 10.16, 1.05], [0.96, -3.5, 0.0, 0.0], [0.96, 2.5, 9.5, 1.05], [0.96, 2.5, 0.0, 0.0], [1.33, 5.5, 9.47, 1.05], [1.33, -1.0, 0.0, 0.0], [1.74, -2.5, -8.84, 0.92], [1.74, -4.0, 0.0, 0.0]]}, {"month": "2021-11", "colmax": 30.0, "pts": [[0.96, 19.0, -1.53, 1.0], [0.96, 19.0, 0.0, 0.0], [0.96, 23.0, -1.16, 1.0], [0.96, 24.0, 0.0, 0.0], [0.96, 25.5, -1.22, 1.0], [0.96, 21.0, 0.0, 0.0], [0.96, 27.5, -0.72, 1.0], [0.96, 29.5, 0.0, 0.0], [1.37, 24.0, -1.19, 1.0], [1.37, 21.5, 0.0, 0.0], [1.79, 27.0, 0.0, 0.0], [1.85, 28.0, 0.34, 1.0], [2.29, 30.0, 1.53, 1.0], [2.94, 22.0, -1.0, 1.0], [3.67, 20.5, -0.84, 1.0], [4.55, 18.0, -0.47, 1.0]]}, {"month": "2021-12", "colmax": 31.5, "pts": [[0.96, 26.0, 0.81, 1.0], [0.96, 27.5, 0.0, 0.0], [1.37, 29.5, 0.91, 1.0], [1.37, 31.5, 0.0, 0.0], [1.83, 28.5, 0.94, 1.0], [1.83, 28.5, 0.0, 0.0], [2.34, 24.0, 0.78, 1.0], [2.94, 22.0, 1.69, 1.0], [3.68, 7.5, 2.0, 0.99]]}, {"month": "2022-05", "colmax": 31.0, "pts": [[0.91, 29.5, 1.28, 1.0], [0.91, 28.0, 0.0, 0.0], [0.96, 25.0, 0.84, 1.0], [0.96, 24.5, 0.0, 0.0], [1.37, 29.0, 1.78, 1.0], [1.37, 28.0, 0.0, 0.0], [1.83, 30.0, 4.12, 1.0], [1.83, 31.0, 0.0, 0.0], [2.34, 30.0, 2.31, 0.99], [2.94, 23.0, 1.78, 1.0], [3.63, 20.0, 3.41, 1.0], [4.59, 18.0, 2.38, 1.0], [5.76, 13.0, 1.97, 1.0], [7.11, 0.0, 2.41, 1.05]]}, {"month": "2022-06", "colmax": 18.0, "pts": [[2.94, 4.0, 2.72, 1.05], [3.68, 16.0, 1.12, 1.0], [4.6, 18.0, 1.25, 1.0], [5.7, 15.0, 1.44, 1.0], [7.12, 9.5, 1.5, 1.01], [8.8, -1.5, 2.34, 1.05]]}, {"month": "2022-08", "colmax": 6.0, "pts": [[0.96, 3.0, 8.53, 1.05], [0.96, 2.5, 0.0, 0.0], [0.96, 5.0, 11.0, 1.05], [0.96, 5.5, 0.0, 0.0], [1.37, 3.0, 10.47, 1.05], [1.37, 6.0, 0.0, 0.0], [1.79, 2.0, 0.0, 0.0], [1.83, 3.5, 20.0, 1.05]]}, {"month": "2023-01", "colmax": 29.5, "pts": [[0.91, 29.5, 1.16, 1.0], [0.96, 29.0, 0.0, 0.0], [1.33, 27.0, 2.41, 1.0], [1.37, 26.0, 0.0, 0.0]]}, {"month": "2023-03", "colmax": 26.5, "pts": [[0.96, 10.0, 2.56, 1.05], [0.96, 11.0, 0.0, 0.0], [1.33, 16.5, 0.0, 0.0], [1.37, 26.5, 2.94, 1.05], [1.79, 23.5, 4.0, 1.04], [1.79, 25.5, 0.0, 0.0], [2.29, 12.5, 0.22, 1.0], [2.94, 3.0, 0.06, 0.99]]}, {"month": "2023-04", "colmax": 16.5, "pts": [[0.96, 7.0, 1.94, 1.05], [0.96, 11.5, 0.0, 0.0], [0.96, 8.5, 4.22, 1.05], [0.96, 2.5, 0.0, 0.0], [1.37, 12.0, 0.91, 1.0], [1.37, 13.0, 0.0, 0.0], [1.79, 15.5, 1.0, 1.0], [1.79, 15.0, 0.0, 0.0], [2.34, 15.0, 0.72, 1.0], [2.94, 16.5, 1.03, 1.0], [3.68, 11.0, 1.16, 1.02], [4.6, 9.5, 2.19, 1.0], [5.7, 7.0, 0.97, 1.03], [7.11, -0.5, 4.0, 1.05]]}, {"month": "2023-05", "colmax": 10.0, "pts": [[0.91, -1.5, 16.84, 1.05], [0.91, 5.0, 0.0, 0.0], [0.96, -1.0, 17.41, 1.05], [0.96, 10.0, 0.0, 0.0], [1.33, 3.5, 20.0, 1.05], [1.33, 4.5, 0.0, 0.0], [1.79, -2.0, 20.0, 1.05], [1.79, -0.5, 0.0, 0.0], [2.33, -2.5, 0.0, 0.0], [4.6, -5.5, 0.0, 0.0]]}, {"month": "2023-08", "colmax": 9.5, "pts": [[0.91, 6.0, 10.88, 1.05], [0.91, 9.5, 0.0, 0.0], [0.96, 5.5, 11.88, 1.05], [0.96, 5.5, 0.0, 0.0], [1.33, 1.5, 11.81, 1.05], [1.33, 0.5, 0.0, 0.0], [1.79, -1.5, 18.34, 1.05], [1.79, -1.5, 0.0, 0.0]]}, {"month": "2023-09", "colmax": 8.5, "pts": [[0.96, 5.5, 12.09, 1.05], [0.96, 4.0, 0.0, 0.0], [0.96, 8.5, 14.69, 1.05], [0.96, 7.0, 0.0, 0.0], [1.37, -1.5, 15.69, 1.05], [1.37, -2.0, 0.0, 0.0], [1.83, -4.0, 14.97, 1.05], [1.83, -4.5, 0.0, 0.0]]}, {"month": "2023-10", "colmax": 20.0, "pts": [[0.91, -5.5, -4.75, 1.05], [0.91, -5.5, 0.0, 0.0], [1.33, -5.0, 8.72, 1.05], [1.33, -3.0, 0.0, 0.0], [1.79, -6.5, 11.66, 1.05], [2.94, 7.5, 1.44, 1.0], [3.63, 20.0, 0.78, 1.0], [4.6, 14.0, 1.56, 1.0], [5.71, 6.0, 1.38, 1.05], [7.11, 0.5, 5.94, 1.05]]}, {"month": "2023-11", "colmax": 9.5, "pts": [[4.6, 9.5, 0.88, 1.0], [5.71, -2.0, -1.22, 1.05]]}, {"month": "2024-02", "colmax": 28.5, "pts": [[0.96, 28.5, 0.5, 1.0], [0.96, 27.5, 0.0, 0.0], [1.33, 22.0, 0.47, 1.0], [1.37, 21.0, 0.0, 0.0], [1.79, 18.5, 0.72, 1.0], [1.79, 18.5, 0.0, 0.0], [2.34, 17.0, 1.16, 1.0], [2.94, 16.5, 1.38, 1.0], [3.68, 13.5, 1.16, 1.05], [4.6, 6.5, 1.59, 1.05]]}, {"month": "2024-07", "colmax": 10.0, "pts": [[0.96, 10.0, 7.47, 1.01], [0.96, 6.0, 0.0, 0.0], [1.37, -0.5, 20.0, 1.05], [1.37, 2.0, 0.0, 0.0], [1.83, -10.5, -3.22, 0.64]]}, {"month": "2024-09", "colmax": 13.5, "pts": [[0.91, 13.5, 5.69, 0.94], [0.91, 13.0, 0.0, 0.0], [1.37, 9.0, 0.0, 0.0], [1.79, 1.0, 19.41, 1.05], [1.79, 0.5, 0.0, 0.0]]}, {"month": "2024-10", "colmax": 22.0, "pts": [[3.68, 17.5, 1.34, 1.0], [4.6, 22.0, 0.94, 1.0], [5.7, 14.5, 0.78, 0.99], [7.15, 6.0, 1.34, 1.05]]}, {"month": "2025-02", "colmax": 14.5, "pts": [[0.91, 7.5, 1.62, 1.03], [0.91, 8.0, 0.0, 0.0], [1.33, 11.0, 0.88, 1.0], [1.33, 10.0, 0.0, 0.0], [1.79, 12.5, 1.03, 1.0], [1.79, 14.5, 0.0, 0.0], [2.29, 13.0, 1.47, 1.0], [2.94, 5.0, 1.09, 1.01], [3.68, 5.5, 2.75, 1.05], [4.6, 0.0, 3.25, 1.05], [5.75, -2.0, 3.12, 1.05], [7.11, -4.5, 0.0, 0.0]]}, {"month": "2025-04", "colmax": 5.0, "pts": [[0.91, -3.0, 6.94, 1.05], [0.91, 2.0, 0.0, 0.0], [0.96, 5.0, 7.38, 1.05], [0.96, 5.0, 0.0, 0.0], [1.37, -5.0, 0.0, 0.0]]}, {"month": "2025-05", "colmax": 17.5, "pts": [[0.96, 11.5, 1.62, 0.99], [0.96, 13.5, 0.0, 0.0], [1.33, 17.0, 2.28, 0.99], [1.33, 17.0, 0.0, 0.0], [1.79, 11.0, 1.69, 0.99], [1.79, 14.5, 0.0, 0.0], [2.29, 12.0, 1.09, 1.0], [2.94, 17.5, 3.12, 1.0], [3.68, 11.0, 2.25, 1.0], [4.55, 6.5, 1.88, 1.01], [5.75, -0.5, 3.09, 1.05], [7.11, -2.5, 2.88, 1.05]]}, {"month": "2025-08", "colmax": 11.0, "pts": [[0.96, 7.0, 2.31, 1.05], [0.96, 6.0, 0.0, 0.0], [0.96, 7.0, 1.38, 1.05], [0.96, 11.0, 0.0, 0.0], [1.33, 8.0, 1.5, 1.05], [1.33, 8.5, 0.0, 0.0], [1.79, 6.5, 2.28, 1.05], [1.79, 7.5, 0.0, 0.0], [2.34, -1.0, 1.34, 1.05], [3.68, -3.5, 0.0, 0.0], [7.11, 0.0, 0.91, 1.05]]}, {"month": "2025-11", "colmax": 13.5, "pts": [[0.91, 12.5, 0.75, 1.01], [0.96, 13.5, 1.59, 1.02], [0.96, 13.0, 0.0, 0.0], [0.96, 13.5, 0.0, 0.0], [1.33, 12.0, 0.56, 1.01], [1.33, 10.5, 0.0, 0.0], [1.79, 10.5, 1.03, 1.01], [1.79, 11.0, 0.0, 0.0], [2.34, 7.5, 2.28, 1.04], [2.94, 4.0, 2.78, 1.01]]}, {"month": "2026-05", "colmax": 14.5, "pts": [[0.96, 0.0, 8.12, 1.05], [0.96, -2.0, 0.0, 0.0], [0.96, -0.5, 2.94, 1.05], [0.96, 0.5, 0.0, 0.0], [1.33, -0.5, 10.31, 1.05], [1.33, -0.5, 0.0, 0.0], [1.79, 2.0, 4.84, 1.05], [1.79, 4.5, 0.0, 0.0], [2.34, 10.5, 1.62, 1.0], [2.95, 14.5, 1.34, 1.0], [3.68, 7.0, 2.44, 1.05], [4.55, -3.0, 1.25, 1.05]]}, {"month": "2026-12", "colmax": 24.0, "pts": [[0.91, 16.0, 2.34, 1.02], [0.91, 15.5, 0.0, 0.0], [0.91, 21.0, 3.53, 0.99], [1.33, 19.5, 4.5, 1.0], [1.33, 24.0, 0.0, 0.0], [2.29, 15.5, 0.81, 1.0], [2.89, 7.5, 1.22, 1.0], [4.53, 5.0, 2.12, 1.02], [7.15, 1.0, 2.28, 1.05]]}];
+const sel = document.getElementById('sel');
+DATA.forEach((d, i) => {
+  const o = document.createElement('option');
+  o.value = i; o.textContent = d.month + ' — ' + d.colmax + ' dBZ';
+  sel.appendChild(o);
+});
+sel.value = DATA.findIndex(d => d.month === DATA[DATA.length - 1].month);
+
+const c = document.getElementById('c');
+const gl = c.getContext('webgl2');
+if (!gl) { document.body.insertAdjacentHTML('beforeend', '<p style="color:#f88">WebGL2 not available</p>'); throw new Error('no webgl2'); }
+
+const VS = `#version 300 es
+in vec2 a_pos;
+void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+out vec4 outColor;
+uniform vec2 u_res;
+uniform float u_time;
+uniform int u_n;
+uniform vec4 u_s[16];
+
+void main(){
+  vec2 uv = gl_FragCoord.xy / u_res;
+  float aspect = u_res.x / u_res.y;
+  float hMax = 5.0;
+  float h = uv.y * hMax;
+
+  float dbz = -99.0, zdr = 0.0, rho = 0.0;
+  if (u_n > 0) {
+    dbz = u_s[0].y; zdr = u_s[0].z; rho = u_s[0].w;
+    for (int i = 0; i < 15; i++) {
+      if (i >= u_n - 1) break;
+      vec4 a = u_s[i]; vec4 b = u_s[i+1];
+      if (h >= a.x && h <= b.x) {
+        float t = (b.x > a.x) ? (h - a.x) / (b.x - a.x) : 0.0;
+        dbz = mix(a.y, b.y, t);
+        zdr = mix(a.z, b.z, t);
+        rho = mix(a.w, b.w, t);
+      } else if (h > b.x) {
+        dbz = b.y; zdr = b.z; rho = b.w;
+      }
+    }
+  }
+
+  float amp = clamp((dbz - 3.0) / 30.0, 0.0, 1.0);
+  float x = (uv.x - 0.5) * aspect;
+  float width = 0.05 + 0.11 * amp;
+  float beam = exp(-(x * x) / (width * width)) * amp;
+
+  // specular core: sharp highlight when rhoHV ~ 1
+  float core = pow(max(0.0, 1.0 - abs(x) / (width * 0.55)), 6.0) * amp * clamp(rho, 0.0, 1.0);
+
+  vec3 cold = vec3(0.25, 0.55, 1.0);
+  vec3 warm = vec3(1.0, 0.55, 0.2);
+  vec3 col = mix(cold, warm, clamp((zdr + 1.0) / 4.0, 0.0, 1.0));
+
+  float flick = 0.9 + 0.1 * sin(u_time * 4.0 + h * 8.0);
+  vec3 outc = col * beam * flick + vec3(1.0) * core * 0.9;
+
+  // subtle scanline background
+  float bg = 0.015 * (0.5 + 0.5 * sin(uv.y * u_res.y * 0.7 + u_time));
+  outc += vec3(0.1, 0.25, 0.5) * bg;
+
+  outColor = vec4(outc, 1.0);
+}`;
+
+function compile(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog = gl.createProgram();
+gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog);
+if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+
+const buf = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+const posLoc = gl.getAttribLocation(prog, 'a_pos');
+gl.enableVertexAttribArray(posLoc);
+gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+const uRes = gl.getUniformLocation(prog, 'u_res');
+const uTime = gl.getUniformLocation(prog, 'u_time');
+const uN = gl.getUniformLocation(prog, 'u_n');
+const uS = gl.getUniformLocation(prog, 'u_s');
+const out = document.getElementById('out');
+let liveDbz = null;
+
+function setCol() {
+  const d = DATA[Number(sel.value)];
+  const pts = d.pts.slice(0, 16);
+  const arr = new Float32Array(16 * 4);
+  pts.forEach((p, i) => { arr.set(p, i * 4); });
+  gl.uniform4fv(uS, arr);
+  gl.uniform1i(uN, pts.length);
+  out.textContent = d.month + '  ' + d.pts.map(p =>
+    'h ' + p[0].toFixed(2) + 'km  ' + p[1].toFixed(1) + 'dBZ  ZDR ' + p[2].toFixed(1) + '  rho ' + p[3].toFixed(2)
+  ).join('\n');
+}
+
+function resize() {
+  const r = c.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+  gl.viewport(0, 0, c.width, c.height);
+  gl.uniform2f(uRes, c.width, c.height);
+}
+window.addEventListener('resize', resize);
+
+function frame(t) {
+  gl.uniform1f(uTime, t * 0.001);
+  if (liveDbz !== null) {
+    // live MRMS readout appended to the DOM (not fed into the shader)
+    document.getElementById('live').textContent = 'live MRMS ' + liveDbz + ' dBZ';
+  }
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  requestAnimationFrame(frame);
+}
+
+sel.addEventListener('change', setCol);
+resize(); setCol(); requestAnimationFrame(frame);
+
+fetch('./live_trace.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+  const s = (d.samples || []).filter(x => typeof x.dbz === 'number');
+  if (s.length) liveDbz = s[s.length - 1].dbz;
+}).catch(() => {});
+</script>
+</body>
+</html>
