@@ -502,6 +502,108 @@ function drawSpectrum(table, result) {
   ctx.fillText('periodogram: detrended + Hann · |X|²/(N·U) · dB · N=' + N, padL + 6, H - padB + 32);
 }
 
+function numericColumnsOf(result) {
+  const out = [];
+  const fields = result.schema.fields;
+  for (let c = 0; c < fields.length; c++) {
+    let isNum = false;
+    for (let r = 0; r < Math.min(result.numRows, 200); r++) {
+      if (typeof result.getChildAt(c)?.get(r) === 'number') { isNum = true; break; }
+    }
+    if (isNum) out.push(c);
+  }
+  return out;
+}
+
+function medianOf(arr) {
+  if (!arr.length) return 0;
+  const a = [...arr].sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+function singlePlotEligible(result) {
+  if (result.numRows === 0 || result.numRows > 5) return false;
+  const cols = numericColumnsOf(result);
+  if (!cols.length) return false;
+  const ceilings = [], medians = [], allVals = [];
+  for (const c of cols) {
+    const vals = [];
+    for (let r = 0; r < result.numRows; r++) {
+      const v = result.getChildAt(c)?.get(r);
+      if (typeof v === 'number' && Number.isFinite(v)) vals.push(v);
+    }
+    if (!vals.length) return false;
+    ceilings.push(Math.max(...vals));
+    medians.push(medianOf(vals));
+    allVals.push(...vals);
+  }
+  const avgCeil = ceilings.reduce((a, b) => a + b, 0) / ceilings.length;
+  const medAll = medianOf(allVals);
+  const threshold = Math.abs(avgCeil - medAll);
+  return ceilings.every((c, i) => Math.abs(c - medians[i]) <= threshold);
+}
+
+function drawSinglePlot(table, result) {
+  const cols = numericColumnsOf(result);
+  const pts = [];
+  for (let r = 0; r < result.numRows; r++) {
+    for (const c of cols) {
+      const v = result.getChildAt(c)?.get(r);
+      if (typeof v === 'number' && Number.isFinite(v)) pts.push({ row: r + 1, v });
+    }
+  }
+  if (pts.length < 2) return;
+  const host = table.parentNode || document.body;
+  let canvas = host.querySelector('canvas.qt-single');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'qt-single';
+    canvas.style.cssText = 'display:block;width:100%;max-width:1100px;height:260px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:.6rem 0;';
+    host.insertBefore(canvas, table.nextSibling);
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const vals = pts.map(p => p.v);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const padL = 54, padR = 16, padT = 16, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  ctx.strokeStyle = '#e5e7eb'; ctx.fillStyle = '#6b7280'; ctx.font = '11px ui-monospace, monospace';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH * (i / 4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText((hi - (hi - lo) * i / 4).toFixed(1), 4, y + 4);
+  }
+  const n = pts.length;
+  for (let i = 0; i <= 4; i++) {
+    const x = padL + plotW * (i / 4);
+    ctx.fillText(String(Math.round(1 + (result.numRows - 1) * i / 4)), x - 4, H - padB + 16);
+  }
+  ctx.fillText('row #', W - 44, H - padB + 16);
+  ctx.beginPath();
+  pts.forEach((p, i) => {
+    const x = padL + plotW * (i / (n - 1));
+    const y = padT + plotH * (1 - (p.v - lo) / (hi - lo));
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  });
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; ctx.stroke();
+  pts.forEach((p, i) => {
+    const x = padL + plotW * (i / (n - 1));
+    const y = padT + plotH * (1 - (p.v - lo) / (hi - lo));
+    ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fillStyle = '#2563eb'; ctx.fill();
+  });
+  ctx.fillStyle = '#6b7280';
+  ctx.fillText('value vs row # (ceiling/median-consistent small result)', padL + 6, H - padB + 32);
+}
+
 export async function attachQueryTable(table) {
   if (table.dataset.qtReady === 'true') return;
   const { db, conn } = await getDuckDB();
@@ -580,8 +682,20 @@ export async function attachQueryTable(table) {
       const result = await conn.query(rewriteSQL(sql, tableName));
       const ms = (performance.now() - start).toFixed(1);
       renderRows(table, result, maxRows);
-      if (table.dataset.chart === 'true') drawChart(table, result);
-      if (table.dataset.chart === 'true') drawSpectrum(table, result);
+      if (table.dataset.chart === 'true') {
+        const single = singlePlotEligible(result);
+        const host = table.parentNode || document.body;
+        host.querySelectorAll('canvas.qt-chart, canvas.qt-spectrum, canvas.qt-single').forEach((c) => {
+          const isSingle = c.classList.contains('qt-single');
+          c.style.display = (single === isSingle) ? 'block' : 'none';
+        });
+        if (single) {
+          drawSinglePlot(table, result);
+        } else {
+          drawChart(table, result);
+          drawSpectrum(table, result);
+        }
+      }
       meta.textContent = `${tableName} · ${result.numRows} rows · ${ms} ms`;
     } catch (err) {
       errorBox.textContent = err instanceof Error ? err.message : String(err);
