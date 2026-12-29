@@ -155,6 +155,15 @@ void main(){
     outc += vec3(0.35, 1.0, 0.55) * band * 0.5;
   }
 
+  // difference waveform: 20 kHz Doppler reference vs the reflectivity signal
+  const float F_REF = 20000.0;
+  float refW  = sin(6.2831853 * (F_REF / 400.0) * uv.x * 20.0 + u_time * 3.0);
+  float sigW  = amp * sin(6.2831853 * uv.x * 25.0 + u_time * 3.0);
+  float diffW = sigW - refW;
+  float yW    = 0.30 + 0.10 * diffW;
+  float wLine = smoothstep(0.0035, 0.0, abs(uv.y - yW));
+  outc += vec3(0.5, 0.85, 1.0) * wLine * 0.9;
+
   // horizon / ground: sea level h=0, antenna height 0.196 km
   float below = step(h, 0.196);
   outc = mix(outc, vec3(0.03, 0.05, 0.09), below * 0.92);
