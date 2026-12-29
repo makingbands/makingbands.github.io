@@ -371,6 +371,122 @@ function drawChart(table, result) {
   });
 }
 
+function fftRadix2(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      const tr = re[i]; re[i] = re[j]; re[j] = tr;
+      const ti = im[i]; im[i] = im[j]; im[j] = ti;
+    }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len;
+    const wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let j = 0; j < len / 2; j++) {
+        const ur = re[i + j], ui = im[i + j];
+        const vr = re[i + j + len / 2] * cr - im[i + j + len / 2] * ci;
+        const vi = re[i + j + len / 2] * ci + im[i + j + len / 2] * cr;
+        re[i + j] = ur + vr; im[i + j] = ui + vi;
+        re[i + j + len / 2] = ur - vr; im[i + j + len / 2] = ui - vi;
+        const ncr = cr * wr - ci * wi;
+        ci = cr * wi + ci * wr; cr = ncr;
+      }
+    }
+  }
+}
+
+function drawSpectrum(table, result) {
+  if (result.numRows < 4) return;
+  const fields = result.schema.fields;
+  const cols = [];
+  for (let c = 0; c < fields.length; c++) {
+    for (let r = 0; r < Math.min(result.numRows, 200); r++) {
+      if (typeof result.getChildAt(c)?.get(r) === 'number') { cols.push({ i: c, name: fields[c].name }); break; }
+    }
+  }
+  if (!cols.length) return;
+
+  const host = table.parentNode || document.body;
+  let canvas = host.querySelector('canvas.qt-spectrum');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'qt-spectrum';
+    canvas.style.cssText = 'display:block;width:100%;max-width:1100px;height:260px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:.6rem 0;';
+    const prev = host.querySelector('canvas.qt-chart') || table;
+    host.insertBefore(canvas, prev.nextSibling);
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const n = result.numRows;
+  let N = 1; while (N < n) N <<= 1;
+  const spectra = cols.map((c, k) => {
+    const raw = [];
+    for (let i = 0; i < n; i++) {
+      const v = result.getChildAt(c.i)?.get(i);
+      raw.push(typeof v === 'number' && Number.isFinite(v) ? v : 0);
+    }
+    const mean = raw.reduce((a, b) => a + b, 0) / raw.length;
+    const re = new Float64Array(N), im = new Float64Array(N);
+    for (let i = 0; i < n; i++) re[i] = raw[i] - mean;
+    fftRadix2(re, im);
+    const half = N >> 1;
+    const mag = new Float64Array(half);
+    for (let i = 0; i < half; i++) mag[i] = Math.hypot(re[i], im[i]);
+    return { name: c.name, mag, color: CHART_COLORS[k % CHART_COLORS.length] };
+  });
+
+  let hi = 0;
+  spectra.forEach(s => { for (let i = 1; i < s.mag.length; i++) if (s.mag[i] > hi) hi = s.mag[i]; });
+  if (!(hi > 0)) return;
+  const padL = 54, padR = 16, padT = 16, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  ctx.strokeStyle = '#e5e7eb'; ctx.fillStyle = '#6b7280'; ctx.font = '11px ui-monospace, monospace';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH * (i / 4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText((hi * (1 - i / 4)).toFixed(0), 4, y + 4);
+  }
+  const half = N >> 1;
+  for (let i = 0; i <= 4; i++) {
+    const x = padL + plotW * (i / 4);
+    ctx.fillText((0.5 * i / 4).toFixed(3), x - 12, H - padB + 16);
+  }
+  ctx.fillText('frequency (cycles/sample)', W - 170, H - padB + 16);
+
+  for (const s of spectra) {
+    ctx.beginPath();
+    for (let i = 1; i < half; i++) {
+      const x = padL + plotW * (i / (half - 1));
+      const y = padT + plotH * (1 - s.mag[i] / hi);
+      i === 1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = s.color; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+  let lx = padL + 6;
+  spectra.forEach((s) => {
+    ctx.fillStyle = s.color;
+    ctx.fillRect(lx, padT + 2, 10, 10);
+    ctx.fillStyle = '#374151';
+    ctx.fillText(s.name, lx + 14, padT + 11);
+    lx += 22 + ctx.measureText(s.name).width;
+  });
+  ctx.fillStyle = '#6b7280';
+  ctx.fillText('spectrum (|FFT|, mean-removed, N=' + N + ')', padL + 6, H - padB + 32);
+}
+
 export async function attachQueryTable(table) {
   if (table.dataset.qtReady === 'true') return;
   const { db, conn } = await getDuckDB();
@@ -450,6 +566,7 @@ export async function attachQueryTable(table) {
       const ms = (performance.now() - start).toFixed(1);
       renderRows(table, result, maxRows);
       if (table.dataset.chart === 'true') drawChart(table, result);
+      if (table.dataset.chart === 'true') drawSpectrum(table, result);
       meta.textContent = `${tableName} · ${result.numRows} rows · ${ms} ms`;
     } catch (err) {
       errorBox.textContent = err instanceof Error ? err.message : String(err);
