@@ -25,6 +25,7 @@
 <div class="bar">
   <label for="sel">month</label>
   <select id="sel"></select>
+  <button id="aud" style="font:inherit;font-size:.85rem;padding:.3rem .6rem;border-radius:6px;border:1px solid #334155;background:#0b1220;color:#dbeafe;cursor:pointer">🔊 audio</button>
   <span id="live" style="font-family:ui-monospace,monospace;font-size:.8rem;color:#94a3b8"></span>
   <span id="cyc" style="font-family:ui-monospace,monospace;font-size:.8rem;color:#4ade80"></span>
 </div>
@@ -214,6 +215,19 @@ let zoom = 1.618, panX = 0.0, panY = 0.0;
 const CYCLE_S = 276;  // VCP 212 volume scan 4.6 min; 12 tilts ≈ 23 s each
 const out = document.getElementById('out');
 let liveDbz = null;
+let actx = null, osc = null, gainNode = null, audioOn = false;
+document.getElementById('aud').addEventListener('click', () => {
+  if (!actx) {
+    actx = new AudioContext();
+    osc = actx.createOscillator(); osc.type = 'sine';
+    gainNode = actx.createGain(); gainNode.gain.value = 0;
+    osc.connect(gainNode).connect(actx.destination);
+    osc.start();
+  }
+  audioOn = !audioOn;
+  if (audioOn) actx.resume(); else actx.suspend();
+  document.getElementById('aud').textContent = audioOn ? '🔇 audio' : '🔊 audio';
+});
 
 function setCol() {
   const d = DATA[Number(sel.value)];
@@ -255,6 +269,14 @@ function frame(t) {
     document.getElementById('cyc').textContent =
       'cycle ' + CYCLE_S + ' s (VCP 212, 12 tilts ≈ ' + (CYCLE_S / Math.max(1, n)).toFixed(0) + ' s each) · ' +
       'active tilt #' + (act + 1) + '/' + n;
+  }
+  if (audioOn && osc && d.pts[act]) {
+    const hh = d.pts[act][0], z = d.pts[act][1];
+    const flux = Math.pow(10, Math.max(0, Math.min(60, z)) / 10);
+    const ampA = Math.min(1, Math.sqrt(flux * flux) * 0.0 + Math.max(0, Math.min(1, Math.sqrt(flux) / 40)));
+    const fAudA = (1 / 276) * Math.pow(2, 15) * (1 + 8 * (hh / 9));
+    osc.frequency.setTargetAtTime(fAudA, actx.currentTime, 0.05);
+    gainNode.gain.setTargetAtTime(0.15 * ampA, actx.currentTime, 0.05);
   }
   if (liveDbz !== null) {
     // live MRMS readout appended to the DOM (not fed into the shader)
