@@ -29,7 +29,7 @@
 </head>
 <body>
 <h1>raydeate — KATX radar reports</h1>
-<div class="sub">KATX column at 47.6791685, −122.2614427 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-29 05:31 UTC</div>
+<div class="sub">KATX column at 47.6791685, −122.2614427 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-29 07:55 UTC</div>
 <div class="cards">
   <div class="card"><b>35</b>phenomenon months</div>
   <div class="card"><b>31.5 dBZ</b>max column reflectivity</div>
@@ -51,7 +51,7 @@
 <button type="button" class="chip" data-sql="SELECT month, colmax_dbz FROM table t WHERE colmax_dbz &gt; (SELECT avg(colmax_dbz) FROM table y WHERE substr(y.month, 1, 4) = substr(t.month, 1, 4)) ORDER BY colmax_dbz DESC">Above own-year avg (correlated)</button>
 <button type="button" class="chip" data-sql="SELECT month, colmax_dbz, alerts FROM table WHERE alerts &gt; 0 ORDER BY alerts DESC">With alerts</button>
 <button type="button" class="chip" data-sql="SELECT month, glm, mrms FROM table WHERE glm &gt; 0 ORDER BY glm DESC">Active GLM</button></div>
-<div class="hint">Click a query chip to fill the omnibox and run it. Table name is <code>table</code>.</div>
+<div class="hint">Click a query chip to fill the omnibox and run it. Table name is <code>table</code>. <a href="waveform.html">→ column waveform view</a></div>
 <table data-action="query-table" data-table-name="radar_reports">
   <thead><tr><th data-column="month">month</th><th data-column="colmax_dbz">colmax dbz</th><th data-column="height_km">peak height km</th><th data-column="sig_sweeps">signal sweeps</th><th data-column="rain_mm_h">max rain mm/h</th><th data-column="alerts">NWS alerts</th><th data-column="quakes">quakes 30d</th><th data-column="glm">GLM flashes 150km</th><th data-column="mrms">MRMS dBZ</th><th data-column="ncei_mm">NCEI PRCP mm</th><th data-column="spc">SPC reports</th><th data-column="report">PDF report</th></tr></thead>
   <tbody>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>raydeate — column waveform (reflectivity flux)</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin:0; padding:1.1rem 1.4rem; background:#0b1020; color:#e2e8f0; }
+  h1 { font-size:1.25rem; margin:0 0 .2rem; }
+  .sub { color:#94a3b8; font-size:.82rem; margin-bottom:.7rem; }
+  .bar { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin-bottom:.5rem; }
+  select { font:inherit; font-size:.88rem; padding:.3rem .5rem; border-radius:6px; border:1px solid #334155; background:#111827; color:#e2e8f0; }
+  canvas { display:block; width:100%; max-width:1100px; height:560px; background:#0f172a; border:1px solid #1e293b; border-radius:10px; }
+  .readout { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.8rem; color:#93c5fd; margin-top:.5rem; }
+  .foot { color:#64748b; font-size:.76rem; margin-top:.6rem; max-width:1100px; }
+  a { color:#7dd3fc; }
+</style>
+</head>
+<body>
+<h1>KATX column waveform — reflectivity flux by height</h1>
+<div class="sub">each phenomenon month's per-tilt column max dBZ → linear reflectivity flux Z = 10^(dBZ/10), normalised to a symmetric waveform against height MSL</div>
+<div class="bar">
+  <label for="sel">month</label>
+  <select id="sel"></select>
+  <button id="play" style="font:inherit;font-size:.85rem;padding:.3rem .6rem;border-radius:6px;border:1px solid #334155;background:#111827;color:#e2e8f0;cursor:pointer">animate</button>
+</div>
+<canvas id="c"></canvas>
+<div class="readout" id="out"></div>
+<div class="foot">Source: NOAA/NWS NEXRAD Level II (KATX) via gcp-public-data-nexrad-l2. One volume per month at ~20:15 UTC. <a href="./index.html">← report index</a></div>
+
+<script>
+const DATA = [{"month": "2019-06", "colmax": 8.5, "height": 1.79, "pts": [{"h": 0.91, "dbz": 0.0, "flux": 1.0, "elev": 0.48}, {"h": 0.91, "dbz": 4.5, "flux": 2.8, "elev": 0.48}, {"h": 1.79, "dbz": 8.5, "flux": 7.1, "elev": 1.32}, {"h": 1.79, "dbz": 8.5, "flux": 7.1, "elev": 1.32}]}, {"month": "2019-07", "colmax": 5.0, "height": 0.91, "pts": [{"h": 0.91, "dbz": 5.0, "flux": 3.2, "elev": 0.48}, {"h": 0.91, "dbz": 3.5, "flux": 2.2, "elev": 0.48}, {"h": 1.32, "dbz": 1.5, "flux": 1.4, "elev": 0.88}, {"h": 1.33, "dbz": 0.5, "flux": 1.1, "elev": 0.88}]}, {"month": "2019-09", "colmax": 9.5, "height": 0.91, "pts": [{"h": 0.91, "dbz": -1.0, "flux": 0.8, "elev": 0.48}, {"h": 0.91, "dbz": 0.5, "flux": 1.1, "elev": 0.48}, {"h": 0.91, "dbz": 9.5, "flux": 8.9, "elev": 0.48}, {"h": 0.91, "dbz": 8.5, "flux": 7.1, "elev": 0.48}, {"h": 1.33, "dbz": -3.5, "flux": 0.4, "elev": 0.88}, {"h": 1.33, "dbz": -3.0, "flux": 0.5, "elev": 0.88}, {"h": 3.67, "dbz": 1.5, "flux": 1.4, "elev": 3.12}, {"h": 4.6, "dbz": 5.0, "flux": 3.2, "elev": 4.0}, {"h": 5.75, "dbz": 1.5, "flux": 1.4, "elev": 5.1}]}, {"month": "2019-10", "colmax": 25.5, "height": 4.55, "pts": [{"h": 1.28, "dbz": -7.5, "flux": 0.2, "elev": 0.88}, {"h": 1.28, "dbz": -7.5, "flux": 0.2, "elev": 0.88}, {"h": 2.89, "dbz": 7.0, "flux": 5.0, "elev": 2.42}, {"h": 3.63, "dbz": 22.5, "flux": 177.8, "elev": 3.12}, {"h": 4.55, "dbz": 25.5, "flux": 354.8, "elev": 4.0}, {"h": 5.7, "dbz": 11.0, "flux": 12.6, "elev": 5.1}, {"h": 7.11, "dbz": -4.5, "flux": 0.4, "elev": 6.42}]}, {"month": "2020-01", "colmax": 22.0, "height": 1.69, "pts": [{"h": 0.96, "dbz": 11.5, "flux": 14.1, "elev": 0.48}, {"h": 0.96, "dbz": 13.0, "flux": 20.0, "elev": 0.48}, {"h": 1.0, "dbz": 15.5, "flux": 35.5, "elev": 0.48}, {"h": 1.0, "dbz": 16.5, "flux": 44.7, "elev": 0.48}, {"h": 1.28, "dbz": 16.5, "flux": 44.7, "elev": 0.88}, {"h": 1.28, "dbz": 17.5, "flux": 56.2, "elev": 0.88}, {"h": 1.69, "dbz": 22.0, "flux": 158.5, "elev": 1.32}, {"h": 1.69, "dbz": 20.0, "flux": 100.0, "elev": 1.32}, {"h": 2.15, "dbz": 19.5, "flux": 89.1, "elev": 1.8}, {"h": 2.84, "dbz": 15.0, "flux": 31.6, "elev": 2.42}, {"h": 3.63, "dbz": 18.0, "flux": 63.1, "elev": 3.12}, {"h": 4.55, "dbz": 12.0, "flux": 15.8, "elev": 4.0}, {"h": 5.7, "dbz": 3.0, "flux": 2.0, "elev": 5.1}]}, {"month": "2020-06", "colmax": 9.5, "height": 3.66, "pts": [{"h": 0.89, "dbz": 1.0, "flux": 1.3, "elev": 0.48}, {"h": 0.91, "dbz": 0.5, "flux": 1.1, "elev": 0.48}, {"h": 1.33, "dbz": -4.5, "flux": 0.4, "elev": 0.88}, {"h": 1.33, "dbz": -4.5, "flux": 0.4, "elev": 0.88}, {"h": 1.79, "dbz": 4.5, "flux": 2.8, "elev": 1.32}, {"h": 1.79, "dbz": 5.5, "flux": 3.5, "elev": 1.32}, {"h": 2.29, "dbz": 2.5, "flux": 1.8, "elev": 1.8}, {"h": 2.94, "dbz": 8.0, "flux": 6.3, "elev": 2.42}, {"h": 3.66, "dbz": 9.5, "flux": 8.9, "elev": 3.12}, {"h": 4.6, "dbz": 5.0, "flux": 3.2, "elev": 4.0}]}, {"month": "2020-08", "colmax": 10.0, "height": 0.87, "pts": [{"h": 0.87, "dbz": 10.0, "flux": 10.0, "elev": 0.48}, {"h": 0.93, "dbz": 7.5, "flux": 5.6, "elev": 0.48}, {"h": 0.96, "dbz": 8.0, "flux": 6.3, "elev": 0.48}, {"h": 0.96, "dbz": 8.0, "flux": 6.3, "elev": 0.48}, {"h": 1.33, "dbz": 7.5, "flux": 5.6, "elev": 0.88}, {"h": 1.33, "dbz": 7.0, "flux": 5.0, "elev": 0.88}, {"h": 1.79, "dbz": -0.5, "flux": 0.9, "elev": 1.32}, {"h": 1.79, "dbz": 0.0, "flux": 1.0, "elev": 1.32}]}, {"month": "2020-11", "colmax": 12.5, "height": 0.96, "pts": [{"h": 0.96, "dbz": 11.0, "flux": 12.6, "elev": 0.48}, {"h": 0.96, "dbz": 12.5, "flux": 17.8, "elev": 0.48}, {"h": 0.96, "dbz": 12.0, "flux": 15.8, "elev": 0.48}, {"h": 0.96, "dbz": 11.0, "flux": 12.6, "elev": 0.48}, {"h": 0.99, "dbz": -7.5, "flux": 0.2, "elev": 0.48}, {"h": 1.79, "dbz": 0.0, "flux": 1.0, "elev": 1.32}, {"h": 1.79, "dbz": -3.5, "flux": 0.4, "elev": 1.32}]}, {"month": "2021-02", "colmax": 5.5, "height": 4.6, "pts": [{"h": 0.91, "dbz": -5.5, "flux": 0.3, "elev": 0.48}, {"h": 0.91, "dbz": -6.5, "flux": 0.2, "elev": 0.48}, {"h": 0.96, "dbz": -6.5, "flux": 0.2, "elev": 0.48}, {"h": 0.96, "dbz": -6.0, "flux": 0.3, "elev": 0.48}, {"h": 1.33, "dbz": -5.5, "flux": 0.3, "elev": 0.88}, {"h": 1.33, "dbz": -5.0, "flux": 0.3, "elev": 0.88}, {"h": 1.79, "dbz": 1.5, "flux": 1.4, "elev": 1.32}, {"h": 1.79, "dbz": -2.5, "flux": 0.6, "elev": 1.32}, {"h": 2.3, "dbz": 3.5, "flux": 2.2, "elev": 1.8}, {"h": 2.94, "dbz": 2.0, "flux": 1.6, "elev": 2.42}, {"h": 3.67, "dbz": 4.0, "flux": 2.5, "elev": 3.12}, {"h": 4.6, "dbz": 5.5, "flux": 3.5, "elev": 4.0}, {"h": 5.75, "dbz": -3.0, "flux": 0.5, "elev": 5.1}]}, {"month": "2021-04", "colmax": 6.5, "height": 0.96, "pts": [{"h": 0.96, "dbz": 2.0, "flux": 1.6, "elev": 0.48}, {"h": 0.96, "dbz": 2.0, "flux": 1.6, "elev": 0.48}, {"h": 0.96, "dbz": 6.5, "flux": 4.5, "elev": 0.48}, {"h": 0.96, "dbz": 6.5, "flux": 4.5, "elev": 0.48}, {"h": 1.33, "dbz": -8.5, "flux": 0.1, "elev": 0.88}, {"h": 1.33, "dbz": -8.5, "flux": 0.1, "elev": 0.88}]}, {"month": "2021-08", "colmax": 5.5, "height": 1.33, "pts": [{"h": 0.96, "dbz": -3.5, "flux": 0.4, "elev": 0.48}, {"h": 0.96, "dbz": -3.5, "flux": 0.4, "elev": 0.48}, {"h": 0.96, "dbz": 2.5, "flux": 1.8, "elev": 0.48}, {"h": 0.96, "dbz": 2.5, "flux": 1.8, "elev": 0.48}, {"h": 1.33, "dbz": 5.5, "flux": 3.5, "elev": 0.88}, {"h": 1.33, "dbz": -1.0, "flux": 0.8, "elev": 0.88}, {"h": 1.74, "dbz": -2.5, "flux": 0.6, "elev": 1.32}, {"h": 1.74, "dbz": -4.0, "flux": 0.4, "elev": 1.32}]}, {"month": "2021-11", "colmax": 30.0, "height": 2.29, "pts": [{"h": 0.96, "dbz": 19.0, "flux": 79.4, "elev": 0.48}, {"h": 0.96, "dbz": 19.0, "flux": 79.4, "elev": 0.48}, {"h": 0.96, "dbz": 23.0, "flux": 199.5, "elev": 0.48}, {"h": 0.96, "dbz": 24.0, "flux": 251.2, "elev": 0.48}, {"h": 0.96, "dbz": 25.5, "flux": 354.8, "elev": 0.48}, {"h": 0.96, "dbz": 21.0, "flux": 125.9, "elev": 0.48}, {"h": 0.96, "dbz": 27.5, "flux": 562.3, "elev": 0.48}, {"h": 0.96, "dbz": 29.5, "flux": 891.3, "elev": 0.48}, {"h": 1.37, "dbz": 24.0, "flux": 251.2, "elev": 0.88}, {"h": 1.37, "dbz": 21.5, "flux": 141.3, "elev": 0.88}, {"h": 1.79, "dbz": 27.0, "flux": 501.2, "elev": 1.32}, {"h": 1.85, "dbz": 28.0, "flux": 631.0, "elev": 1.32}, {"h": 2.29, "dbz": 30.0, "flux": 1000.0, "elev": 1.8}, {"h": 2.94, "dbz": 22.0, "flux": 158.5, "elev": 2.42}, {"h": 3.67, "dbz": 20.5, "flux": 112.2, "elev": 3.12}, {"h": 4.55, "dbz": 18.0, "flux": 63.1, "elev": 4.0}]}, {"month": "2021-12", "colmax": 31.5, "height": 1.37, "pts": [{"h": 0.96, "dbz": 26.0, "flux": 398.1, "elev": 0.48}, {"h": 0.96, "dbz": 27.5, "flux": 562.3, "elev": 0.48}, {"h": 1.37, "dbz": 29.5, "flux": 891.3, "elev": 0.88}, {"h": 1.37, "dbz": 31.5, "flux": 1412.5, "elev": 0.88}, {"h": 1.83, "dbz": 28.5, "flux": 707.9, "elev": 1.32}, {"h": 1.83, "dbz": 28.5, "flux": 707.9, "elev": 1.32}, {"h": 2.34, "dbz": 24.0, "flux": 251.2, "elev": 1.8}, {"h": 2.94, "dbz": 22.0, "flux": 158.5, "elev": 2.42}, {"h": 3.68, "dbz": 7.5, "flux": 5.6, "elev": 3.12}]}, {"month": "2022-05", "colmax": 31.0, "height": 1.83, "pts": [{"h": 0.91, "dbz": 29.5, "flux": 891.3, "elev": 0.48}, {"h": 0.91, "dbz": 28.0, "flux": 631.0, "elev": 0.48}, {"h": 0.96, "dbz": 25.0, "flux": 316.2, "elev": 0.48}, {"h": 0.96, "dbz": 24.5, "flux": 281.8, "elev": 0.48}, {"h": 1.37, "dbz": 29.0, "flux": 794.3, "elev": 0.88}, {"h": 1.37, "dbz": 28.0, "flux": 631.0, "elev": 0.88}, {"h": 1.83, "dbz": 30.0, "flux": 1000.0, "elev": 1.32}, {"h": 1.83, "dbz": 31.0, "flux": 1258.9, "elev": 1.32}, {"h": 2.34, "dbz": 30.0, "flux": 1000.0, "elev": 1.8}, {"h": 2.94, "dbz": 23.0, "flux": 199.5, "elev": 2.42}, {"h": 3.63, "dbz": 20.0, "flux": 100.0, "elev": 3.12}, {"h": 4.59, "dbz": 18.0, "flux": 63.1, "elev": 4.0}, {"h": 5.76, "dbz": 13.0, "flux": 20.0, "elev": 5.1}, {"h": 7.11, "dbz": 0.0, "flux": 1.0, "elev": 6.42}]}, {"month": "2022-06", "colmax": 18.0, "height": 4.6, "pts": [{"h": 2.94, "dbz": 4.0, "flux": 2.5, "elev": 2.42}, {"h": 3.68, "dbz": 16.0, "flux": 39.8, "elev": 3.12}, {"h": 4.6, "dbz": 18.0, "flux": 63.1, "elev": 4.0}, {"h": 5.7, "dbz": 15.0, "flux": 31.6, "elev": 5.1}, {"h": 7.12, "dbz": 9.5, "flux": 8.9, "elev": 6.42}, {"h": 8.8, "dbz": -1.5, "flux": 0.7, "elev": 8.0}]}, {"month": "2022-08", "colmax": 6.0, "height": 1.37, "pts": [{"h": 0.96, "dbz": 3.0, "flux": 2.0, "elev": 0.48}, {"h": 0.96, "dbz": 2.5, "flux": 1.8, "elev": 0.48}, {"h": 0.96, "dbz": 5.0, "flux": 3.2, "elev": 0.48}, {"h": 0.96, "dbz": 5.5, "flux": 3.5, "elev": 0.48}, {"h": 1.37, "dbz": 3.0, "flux": 2.0, "elev": 0.88}, {"h": 1.37, "dbz": 6.0, "flux": 4.0, "elev": 0.88}, {"h": 1.79, "dbz": 2.0, "flux": 1.6, "elev": 1.32}, {"h": 1.83, "dbz": 3.5, "flux": 2.2, "elev": 1.32}]}, {"month": "2023-01", "colmax": 29.5, "height": 0.91, "pts": [{"h": 0.91, "dbz": 29.5, "flux": 891.3, "elev": 0.48}, {"h": 0.96, "dbz": 29.0, "flux": 794.3, "elev": 0.48}, {"h": 1.33, "dbz": 27.0, "flux": 501.2, "elev": 0.88}, {"h": 1.37, "dbz": 26.0, "flux": 398.1, "elev": 0.88}]}, {"month": "2023-03", "colmax": 26.5, "height": 1.37, "pts": [{"h": 0.96, "dbz": 10.0, "flux": 10.0, "elev": 0.48}, {"h": 0.96, "dbz": 11.0, "flux": 12.6, "elev": 0.48}, {"h": 1.33, "dbz": 16.5, "flux": 44.7, "elev": 0.88}, {"h": 1.37, "dbz": 26.5, "flux": 446.7, "elev": 0.88}, {"h": 1.79, "dbz": 23.5, "flux": 223.9, "elev": 1.32}, {"h": 1.79, "dbz": 25.5, "flux": 354.8, "elev": 1.32}, {"h": 2.29, "dbz": 12.5, "flux": 17.8, "elev": 1.8}, {"h": 2.94, "dbz": 3.0, "flux": 2.0, "elev": 2.42}]}, {"month": "2023-04", "colmax": 16.5, "height": 2.94, "pts": [{"h": 0.96, "dbz": 7.0, "flux": 5.0, "elev": 0.48}, {"h": 0.96, "dbz": 11.5, "flux": 14.1, "elev": 0.48}, {"h": 0.96, "dbz": 8.5, "flux": 7.1, "elev": 0.48}, {"h": 0.96, "dbz": 2.5, "flux": 1.8, "elev": 0.48}, {"h": 1.37, "dbz": 12.0, "flux": 15.8, "elev": 0.88}, {"h": 1.37, "dbz": 13.0, "flux": 20.0, "elev": 0.88}, {"h": 1.79, "dbz": 15.5, "flux": 35.5, "elev": 1.32}, {"h": 1.79, "dbz": 15.0, "flux": 31.6, "elev": 1.32}, {"h": 2.34, "dbz": 15.0, "flux": 31.6, "elev": 1.8}, {"h": 2.94, "dbz": 16.5, "flux": 44.7, "elev": 2.42}, {"h": 3.68, "dbz": 11.0, "flux": 12.6, "elev": 3.12}, {"h": 4.6, "dbz": 9.5, "flux": 8.9, "elev": 4.0}, {"h": 5.7, "dbz": 7.0, "flux": 5.0, "elev": 5.1}, {"h": 7.11, "dbz": -0.5, "flux": 0.9, "elev": 6.42}]}, {"month": "2023-05", "colmax": 10.0, "height": 0.96, "pts": [{"h": 0.91, "dbz": -1.5, "flux": 0.7, "elev": 0.48}, {"h": 0.91, "dbz": 5.0, "flux": 3.2, "elev": 0.48}, {"h": 0.96, "dbz": -1.0, "flux": 0.8, "elev": 0.48}, {"h": 0.96, "dbz": 10.0, "flux": 10.0, "elev": 0.48}, {"h": 1.33, "dbz": 3.5, "flux": 2.2, "elev": 0.88}, {"h": 1.33, "dbz": 4.5, "flux": 2.8, "elev": 0.88}, {"h": 1.79, "dbz": -2.0, "flux": 0.6, "elev": 1.32}, {"h": 1.79, "dbz": -0.5, "flux": 0.9, "elev": 1.32}, {"h": 2.33, "dbz": -2.5, "flux": 0.6, "elev": 1.8}, {"h": 4.6, "dbz": -5.5, "flux": 0.3, "elev": 4.0}]}, {"month": "2023-08", "colmax": 9.5, "height": 0.91, "pts": [{"h": 0.91, "dbz": 6.0, "flux": 4.0, "elev": 0.48}, {"h": 0.91, "dbz": 9.5, "flux": 8.9, "elev": 0.48}, {"h": 0.96, "dbz": 5.5, "flux": 3.5, "elev": 0.48}, {"h": 0.96, "dbz": 5.5, "flux": 3.5, "elev": 0.48}, {"h": 1.33, "dbz": 1.5, "flux": 1.4, "elev": 0.88}, {"h": 1.33, "dbz": 0.5, "flux": 1.1, "elev": 0.88}, {"h": 1.79, "dbz": -1.5, "flux": 0.7, "elev": 1.32}, {"h": 1.79, "dbz": -1.5, "flux": 0.7, "elev": 1.32}]}, {"month": "2023-09", "colmax": 8.5, "height": 0.96, "pts": [{"h": 0.96, "dbz": 5.5, "flux": 3.5, "elev": 0.48}, {"h": 0.96, "dbz": 4.0, "flux": 2.5, "elev": 0.48}, {"h": 0.96, "dbz": 8.5, "flux": 7.1, "elev": 0.48}, {"h": 0.96, "dbz": 7.0, "flux": 5.0, "elev": 0.48}, {"h": 1.37, "dbz": -1.5, "flux": 0.7, "elev": 0.88}, {"h": 1.37, "dbz": -2.0, "flux": 0.6, "elev": 0.88}, {"h": 1.83, "dbz": -4.0, "flux": 0.4, "elev": 1.32}, {"h": 1.83, "dbz": -4.5, "flux": 0.4, "elev": 1.32}]}, {"month": "2023-10", "colmax": 20.0, "height": 3.63, "pts": [{"h": 0.91, "dbz": -5.5, "flux": 0.3, "elev": 0.48}, {"h": 0.91, "dbz": -5.5, "flux": 0.3, "elev": 0.48}, {"h": 1.33, "dbz": -5.0, "flux": 0.3, "elev": 0.88}, {"h": 1.33, "dbz": -3.0, "flux": 0.5, "elev": 0.88}, {"h": 1.79, "dbz": -6.5, "flux": 0.2, "elev": 1.32}, {"h": 2.94, "dbz": 7.5, "flux": 5.6, "elev": 2.42}, {"h": 3.63, "dbz": 20.0, "flux": 100.0, "elev": 3.12}, {"h": 4.6, "dbz": 14.0, "flux": 25.1, "elev": 4.0}, {"h": 5.71, "dbz": 6.0, "flux": 4.0, "elev": 5.1}, {"h": 7.11, "dbz": 0.5, "flux": 1.1, "elev": 6.42}]}, {"month": "2023-11", "colmax": 9.5, "height": 4.6, "pts": [{"h": 4.6, "dbz": 9.5, "flux": 8.9, "elev": 4.0}, {"h": 5.71, "dbz": -2.0, "flux": 0.6, "elev": 5.1}]}, {"month": "2024-02", "colmax": 28.5, "height": 0.96, "pts": [{"h": 0.96, "dbz": 28.5, "flux": 707.9, "elev": 0.48}, {"h": 0.96, "dbz": 27.5, "flux": 562.3, "elev": 0.48}, {"h": 1.33, "dbz": 22.0, "flux": 158.5, "elev": 0.88}, {"h": 1.37, "dbz": 21.0, "flux": 125.9, "elev": 0.88}, {"h": 1.79, "dbz": 18.5, "flux": 70.8, "elev": 1.32}, {"h": 1.79, "dbz": 18.5, "flux": 70.8, "elev": 1.32}, {"h": 2.34, "dbz": 17.0, "flux": 50.1, "elev": 1.8}, {"h": 2.94, "dbz": 16.5, "flux": 44.7, "elev": 2.42}, {"h": 3.68, "dbz": 13.5, "flux": 22.4, "elev": 3.12}, {"h": 4.6, "dbz": 6.5, "flux": 4.5, "elev": 4.0}]}, {"month": "2024-07", "colmax": 10.0, "height": 0.96, "pts": [{"h": 0.96, "dbz": 10.0, "flux": 10.0, "elev": 0.48}, {"h": 0.96, "dbz": 6.0, "flux": 4.0, "elev": 0.48}, {"h": 1.37, "dbz": -0.5, "flux": 0.9, "elev": 0.88}, {"h": 1.37, "dbz": 2.0, "flux": 1.6, "elev": 0.88}, {"h": 1.83, "dbz": -10.5, "flux": 0.1, "elev": 1.32}]}, {"month": "2024-09", "colmax": 13.5, "height": 0.91, "pts": [{"h": 0.91, "dbz": 13.5, "flux": 22.4, "elev": 0.48}, {"h": 0.91, "dbz": 13.0, "flux": 20.0, "elev": 0.48}, {"h": 1.37, "dbz": 9.0, "flux": 7.9, "elev": 0.88}, {"h": 1.79, "dbz": 1.0, "flux": 1.3, "elev": 1.32}, {"h": 1.79, "dbz": 0.5, "flux": 1.1, "elev": 1.32}]}, {"month": "2024-10", "colmax": 22.0, "height": 4.6, "pts": [{"h": 3.68, "dbz": 17.5, "flux": 56.2, "elev": 3.12}, {"h": 4.6, "dbz": 22.0, "flux": 158.5, "elev": 4.0}, {"h": 5.7, "dbz": 14.5, "flux": 28.2, "elev": 5.1}, {"h": 7.15, "dbz": 6.0, "flux": 4.0, "elev": 6.42}]}, {"month": "2025-02", "colmax": 14.5, "height": 1.79, "pts": [{"h": 0.91, "dbz": 7.5, "flux": 5.6, "elev": 0.48}, {"h": 0.91, "dbz": 8.0, "flux": 6.3, "elev": 0.48}, {"h": 1.33, "dbz": 11.0, "flux": 12.6, "elev": 0.88}, {"h": 1.33, "dbz": 10.0, "flux": 10.0, "elev": 0.88}, {"h": 1.79, "dbz": 12.5, "flux": 17.8, "elev": 1.32}, {"h": 1.79, "dbz": 14.5, "flux": 28.2, "elev": 1.32}, {"h": 2.29, "dbz": 13.0, "flux": 20.0, "elev": 1.8}, {"h": 2.94, "dbz": 5.0, "flux": 3.2, "elev": 2.42}, {"h": 3.68, "dbz": 5.5, "flux": 3.5, "elev": 3.12}, {"h": 4.6, "dbz": 0.0, "flux": 1.0, "elev": 4.0}, {"h": 5.75, "dbz": -2.0, "flux": 0.6, "elev": 5.1}, {"h": 7.11, "dbz": -4.5, "flux": 0.4, "elev": 6.42}]}, {"month": "2025-04", "colmax": 5.0, "height": 0.96, "pts": [{"h": 0.91, "dbz": -3.0, "flux": 0.5, "elev": 0.48}, {"h": 0.91, "dbz": 2.0, "flux": 1.6, "elev": 0.48}, {"h": 0.96, "dbz": 5.0, "flux": 3.2, "elev": 1.32}, {"h": 0.96, "dbz": 5.0, "flux": 3.2, "elev": 0.48}, {"h": 1.37, "dbz": -5.0, "flux": 0.3, "elev": 0.88}]}, {"month": "2025-05", "colmax": 17.5, "height": 2.94, "pts": [{"h": 0.96, "dbz": 11.5, "flux": 14.1, "elev": 0.48}, {"h": 0.96, "dbz": 13.5, "flux": 22.4, "elev": 0.48}, {"h": 1.33, "dbz": 17.0, "flux": 50.1, "elev": 0.88}, {"h": 1.33, "dbz": 17.0, "flux": 50.1, "elev": 0.88}, {"h": 1.79, "dbz": 11.0, "flux": 12.6, "elev": 1.32}, {"h": 1.79, "dbz": 14.5, "flux": 28.2, "elev": 1.32}, {"h": 2.29, "dbz": 12.0, "flux": 15.8, "elev": 1.8}, {"h": 2.94, "dbz": 17.5, "flux": 56.2, "elev": 2.42}, {"h": 3.68, "dbz": 11.0, "flux": 12.6, "elev": 3.12}, {"h": 4.55, "dbz": 6.5, "flux": 4.5, "elev": 4.0}, {"h": 5.75, "dbz": -0.5, "flux": 0.9, "elev": 5.1}, {"h": 7.11, "dbz": -2.5, "flux": 0.6, "elev": 6.42}]}, {"month": "2025-08", "colmax": 11.0, "height": 0.96, "pts": [{"h": 0.96, "dbz": 7.0, "flux": 5.0, "elev": 0.48}, {"h": 0.96, "dbz": 6.0, "flux": 4.0, "elev": 0.48}, {"h": 0.96, "dbz": 7.0, "flux": 5.0, "elev": 0.48}, {"h": 0.96, "dbz": 11.0, "flux": 12.6, "elev": 0.48}, {"h": 1.33, "dbz": 8.0, "flux": 6.3, "elev": 0.88}, {"h": 1.33, "dbz": 8.5, "flux": 7.1, "elev": 0.88}, {"h": 1.79, "dbz": 6.5, "flux": 4.5, "elev": 1.32}, {"h": 1.79, "dbz": 7.5, "flux": 5.6, "elev": 1.32}, {"h": 2.34, "dbz": -1.0, "flux": 0.8, "elev": 1.8}, {"h": 3.68, "dbz": -3.5, "flux": 0.4, "elev": 3.12}, {"h": 7.11, "dbz": 0.0, "flux": 1.0, "elev": 6.42}]}, {"month": "2025-11", "colmax": 13.5, "height": 0.96, "pts": [{"h": 0.91, "dbz": 12.5, "flux": 17.8, "elev": 0.48}, {"h": 0.96, "dbz": 13.5, "flux": 22.4, "elev": 0.48}, {"h": 0.96, "dbz": 13.0, "flux": 20.0, "elev": 0.48}, {"h": 0.96, "dbz": 13.5, "flux": 22.4, "elev": 0.48}, {"h": 1.33, "dbz": 12.0, "flux": 15.8, "elev": 0.88}, {"h": 1.33, "dbz": 10.5, "flux": 11.2, "elev": 0.88}, {"h": 1.79, "dbz": 10.5, "flux": 11.2, "elev": 1.32}, {"h": 1.79, "dbz": 11.0, "flux": 12.6, "elev": 1.32}, {"h": 2.34, "dbz": 7.5, "flux": 5.6, "elev": 1.8}, {"h": 2.94, "dbz": 4.0, "flux": 2.5, "elev": 2.42}]}, {"month": "2026-05", "colmax": 14.5, "height": 2.95, "pts": [{"h": 0.96, "dbz": 0.0, "flux": 1.0, "elev": 0.48}, {"h": 0.96, "dbz": -2.0, "flux": 0.6, "elev": 0.48}, {"h": 0.96, "dbz": -0.5, "flux": 0.9, "elev": 0.48}, {"h": 0.96, "dbz": 0.5, "flux": 1.1, "elev": 0.48}, {"h": 1.33, "dbz": -0.5, "flux": 0.9, "elev": 0.88}, {"h": 1.33, "dbz": -0.5, "flux": 0.9, "elev": 0.88}, {"h": 1.79, "dbz": 2.0, "flux": 1.6, "elev": 1.32}, {"h": 1.79, "dbz": 4.5, "flux": 2.8, "elev": 1.32}, {"h": 2.34, "dbz": 10.5, "flux": 11.2, "elev": 1.8}, {"h": 2.95, "dbz": 14.5, "flux": 28.2, "elev": 2.42}, {"h": 3.68, "dbz": 7.0, "flux": 5.0, "elev": 3.12}, {"h": 4.55, "dbz": -3.0, "flux": 0.5, "elev": 4.0}]}, {"month": "2026-12", "colmax": 24.0, "height": 1.33, "pts": [{"h": 0.91, "dbz": 16.0, "flux": 39.8, "elev": 0.48}, {"h": 0.91, "dbz": 15.5, "flux": 35.5, "elev": 0.48}, {"h": 0.91, "dbz": 21.0, "flux": 125.9, "elev": 0.48}, {"h": 1.33, "dbz": 19.5, "flux": 89.1, "elev": 0.88}, {"h": 1.33, "dbz": 24.0, "flux": 251.2, "elev": 0.88}, {"h": 2.29, "dbz": 15.5, "flux": 35.5, "elev": 1.8}, {"h": 2.89, "dbz": 7.5, "flux": 5.6, "elev": 2.42}, {"h": 4.53, "dbz": 5.0, "flux": 3.2, "elev": 4.0}, {"h": 7.15, "dbz": 1.0, "flux": 1.3, "elev": 6.42}]}];
+const MONTHS = DATA.map(d => d.month);
+const sel = document.getElementById('sel');
+MONTHS.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m + ' — ' + (DATA.find(d=>d.month===m).colmax) + ' dBZ'; sel.appendChild(o); });
+sel.value = MONTHS[MONTHS.length - 1];
+
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const out = document.getElementById('out');
+let phase = 0, animating = false, raf = null;
+
+function resize() {
+  const r = c.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(r.width * dpr);
+  c.height = Math.round(r.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+window.addEventListener('resize', resize);
+
+function interp(pts, h) {
+  if (h <= pts[0].h) return pts[0].flux;
+  if (h >= pts[pts.length - 1].h) return pts[pts.length - 1].flux;
+  for (let i = 1; i < pts.length; i++) {
+    if (h <= pts[i].h) {
+      const a = pts[i - 1], b = pts[i];
+      const t = (h - a.h) / (b.h - a.h || 1);
+      return a.flux + (b.flux - a.flux) * t;
+    }
+  }
+  return pts[pts.length - 1].flux;
+}
+
+function draw() {
+  const d = DATA.find(x => x.month === sel.value);
+  if (!d) return;
+  const W = c.clientWidth, H = c.clientHeight;
+  ctx.clearRect(0, 0, W, H);
+
+  const hMin = 0.5, hMax = Math.max(4.8, ...d.pts.map(p => p.h));
+  const maxFlux = Math.max(...d.pts.map(p => p.flux), 1);
+  const padTop = 26, padBot = 34, padL = 70, padR = 20;
+  const plotH = H - padTop - padBot, plotW = W - padL - padR;
+  const cx = padL + plotW / 2;
+
+  // grid
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  ctx.fillStyle = '#64748b'; ctx.font = '11px ui-monospace, monospace';
+  for (let km = Math.ceil(hMin); km <= hMax; km += 1) {
+    const y = padTop + plotH * (1 - (km - hMin) / (hMax - hMin));
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+    ctx.fillText(km + ' km', padL - 34, y + 4);
+  }
+  ctx.strokeStyle = '#334155';
+  ctx.beginPath(); ctx.moveTo(cx, padTop); ctx.lineTo(cx, padTop + plotH); ctx.stroke();
+
+  // waveform envelope (mirrored around the centre line)
+  const steps = 420;
+  const left = [], right = [];
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    const h = hMin + (hMax - hMin) * f;
+    const flux = interp(d.pts, h);
+    const norm = Math.pow(flux / maxFlux, 0.5);
+    const wob = 1 + 0.08 * Math.sin(h * 12 + phase);
+    const amp = norm * wob * (plotW * 0.42);
+    const y = padTop + plotH * (1 - f);
+    left.push([cx - amp, y]);
+    right.push([cx + amp, y]);
+  }
+
+  ctx.beginPath();
+  left.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i][0], right[i][1]);
+  ctx.closePath();
+  const g = ctx.createLinearGradient(cx - plotW / 2, 0, cx + plotW / 2, 0);
+  g.addColorStop(0, 'rgba(56,189,248,0.10)');
+  g.addColorStop(0.5, 'rgba(56,189,248,0.55)');
+  g.addColorStop(1, 'rgba(56,189,248,0.10)');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.stroke();
+
+  // tick mark for the peak
+  const pk = d.pts.reduce((a, b) => (b.dbz > a.dbz ? b : a), d.pts[0]);
+  const py = padTop + plotH * (1 - (pk.h - hMin) / (hMax - hMin));
+  ctx.strokeStyle = '#f472b6'; ctx.beginPath(); ctx.moveTo(cx - 10, py); ctx.lineTo(cx + 10, py); ctx.stroke();
+  ctx.fillStyle = '#f472b6'; ctx.fillText('peak ' + pk.dbz + ' dBZ', cx + 16, py + 4);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('height MSL (km) — amplitude = normalised reflectivity flux', padL, H - 12);
+  out.textContent = d.month + ' · points ' + d.pts.length + ' · max ' + maxFlux.toFixed(1) + ' flux units (Z) · peak at ' + pk.h + ' km';
+}
+
+function tick() {
+  phase += 0.05;
+  draw();
+  if (animating) raf = requestAnimationFrame(tick);
+}
+
+sel.addEventListener('change', draw);
+document.getElementById('play').addEventListener('click', () => {
+  animating = !animating;
+  if (animating) tick(); else cancelAnimationFrame(raf);
+});
+resize();
+</script>
+</body>
+</html>
