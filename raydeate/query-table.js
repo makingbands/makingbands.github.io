@@ -155,6 +155,92 @@ function renderRows(table, arrowTable, maxRows = 500) {
   tbody.appendChild(frag);
 }
 
+function attachAutocomplete(input, columns) {
+  const box = document.createElement('div');
+  box.className = 'qt-suggest';
+  box.hidden = true;
+  Object.assign(box.style, {
+    position: 'absolute', zIndex: '50', background: '#fff', border: '1px solid #cbd5e1',
+    borderRadius: '6px', boxShadow: '0 4px 12px rgba(0,0,0,.15)', fontSize: '12px',
+    fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', maxHeight: '220px',
+    overflowY: 'auto', padding: '2px 0',
+  });
+  document.body.appendChild(box);
+
+  const keywords = ['SELECT', 'FROM', 'WHERE', 'GROUP BY', 'ORDER BY', 'HAVING', 'LIMIT',
+    'AND', 'OR', 'IS NULL', 'IS NOT NULL', 'LIKE', 'ILIKE', 'COUNT(*)', 'AVG(', 'SUM(',
+    'MIN(', 'MAX(', 'ASC', 'DESC'];
+  const colNames = columns.map((c) => c.name);
+  let items = [];
+  let active = -1;
+
+  const close = () => { box.hidden = true; items = []; active = -1; };
+  const choose = (idx) => {
+    const it = items[idx];
+    if (!it) return;
+    const pos = input.selectionStart ?? input.value.length;
+    const before = input.value.slice(0, pos);
+    const m = before.match(/[A-Za-z0-9_]+$/);
+    const start = m ? pos - m[0].length : pos;
+    const after = input.value.slice(pos);
+    const tail = (/^[A-Za-z0-9_]*/.exec(after) || [''])[0];
+    input.value = before.slice(0, start) + it.value + after.slice(tail.length);
+    const np = start + it.value.length;
+    input.setSelectionRange(np, np);
+    close();
+    input.focus();
+  };
+  const render = () => {
+    box.textContent = '';
+    items.forEach((it, i) => {
+      const d = document.createElement('div');
+      d.textContent = it.value + (it.kind === 'col' ? '   column' : '   keyword');
+      d.style.padding = '3px 8px';
+      d.style.cursor = 'pointer';
+      d.style.whiteSpace = 'pre';
+      d.style.color = it.kind === 'col' ? '#1e3a8a' : '#475569';
+      if (i === active) d.style.background = '#dbeafe';
+      d.addEventListener('mousedown', (e) => { e.preventDefault(); choose(i); });
+      box.appendChild(d);
+    });
+    box.hidden = false;
+  };
+  const refresh = () => {
+    const pos = input.selectionStart ?? input.value.length;
+    const before = input.value.slice(0, pos);
+    if (((before.match(/'/g) || []).length % 2) === 1) return close();
+    const tm = before.match(/[A-Za-z0-9_]+$/);
+    if (!tm) return close();
+    const needle = tm[0].toLowerCase();
+    const seen = new Set();
+    const out = [];
+    for (const c of colNames) {
+      if (c.toLowerCase().startsWith(needle) && !seen.has(c)) { seen.add(c); out.push({ value: c, kind: 'col' }); }
+    }
+    for (const k of keywords) {
+      if (k.toLowerCase().startsWith(needle) && !seen.has(k.toLowerCase())) { seen.add(k.toLowerCase()); out.push({ value: k, kind: 'kw' }); }
+    }
+    items = out.slice(0, 8);
+    active = -1;
+    if (!items.length) return close();
+    const r = input.getBoundingClientRect();
+    box.style.left = (window.scrollX + r.left) + 'px';
+    box.style.top = (window.scrollY + r.bottom + 2) + 'px';
+    box.style.width = r.width + 'px';
+    render();
+  };
+
+  input.addEventListener('input', refresh);
+  input.addEventListener('keydown', (e) => {
+    if (box.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % items.length; render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + items.length) % items.length; render(); }
+    else if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); choose(active >= 0 ? active : 0); }
+    else if (e.key === 'Escape') { close(); }
+  });
+  input.addEventListener('blur', () => setTimeout(close, 150));
+}
+
 export async function attachQueryTable(table) {
   if (table.dataset.qtReady === 'true') return;
   const { db, conn } = await getDuckDB();
@@ -203,6 +289,7 @@ export async function attachQueryTable(table) {
   form.append(input, runBtn, resetBtn);
   wrapper.append(form, meta, errorBox);
   table.parentNode?.insertBefore(wrapper, table);
+  attachAutocomplete(input, columns);
 
   const run = async (sql) => {
     errorBox.hidden = true;

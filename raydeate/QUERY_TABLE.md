@@ -83,6 +83,13 @@ LIMIT 10
 Anything else is passed through as SQL (aggregates, `GROUP BY`, subqueries,
 joins, `CASE`, etc.).
 
+## Autocomplete
+
+The standalone module adds a small autocomplete to the omnibox: typing a word
+pops a dropdown of matching column names (blue) and SQL keywords/aggregates
+(grey). `ArrowUp`/`ArrowDown` move, `Enter`/`Tab` inserts, `Escape` closes.
+Inside single quotes it stays quiet so string literals aren't disturbed.
+
 ## Programmatic API
 
 ```js
