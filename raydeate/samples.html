@@ -26,8 +26,9 @@
 </head>
 <body>
 <h1>raydeate — every sweep × every month (one unified table)</h1>
-<div class="sub">1346 rows · one per radar sweep of all sampled months, joined with the month-level metrics · blanks = no data · generated 2026-12-29 12:07 UTC · <a href="./index.html">← report index</a> · <a href="./waveform.html">waveform view</a></div>
-<div class="chips"><button type="button" class="chip" data-sql="SELECT round(corr(height_km, dbz), 3) AS r FROM table WHERE dbz IS NOT NULL">Correlate height vs dBZ</button>
+<div class="sub">1346 rows · one per radar sweep of all sampled months, joined with the month-level metrics · blanks = no data · generated 2026-12-29 12:50 UTC · <a href="./index.html">← report index</a> · <a href="./waveform.html">waveform view</a></div>
+<div class="chips"><button type="button" class="chip" data-sql="SELECT n_signal, dbz FROM table WHERE n_signal IS NOT NULL AND dbz IS NOT NULL ORDER BY (dbz*n_signal)^0.5 DESC">Plot n_signal × dBZ</button>
+<button type="button" class="chip" data-sql="SELECT round(corr(height_km, dbz), 3) AS r FROM table WHERE dbz IS NOT NULL">Correlate height vs dBZ</button>
 <button type="button" class="chip" data-sql="SELECT round(corr(height_km, flux), 3) AS r FROM table WHERE flux IS NOT NULL">Correlate height vs flux</button>
 <button type="button" class="chip" data-sql="SELECT round(corr(dbz, rain), 3) AS r FROM table WHERE rain IS NOT NULL AND dbz IS NOT NULL">Correlate dBZ vs rain</button>
 <button type="button" class="chip" data-sql="SELECT round(corr(colmax_dbz, mrms), 3) AS r FROM table WHERE mrms IS NOT NULL">Correlate colmax vs MRMS</button>
@@ -37,7 +38,7 @@
 <button type="button" class="chip" data-sql="SELECT month, elev_deg, height_km, dbz FROM table WHERE dbz &gt;= 20 ORDER BY dbz DESC">Above 20 dBZ sweeps</button>
 <button type="button" class="chip" data-sql="SELECT CASE WHEN height_km &lt; 1.5 THEN &#x27;&lt;1.5 km&#x27; WHEN height_km &lt; 2.5 THEN &#x27;1.5-2.5 km&#x27; ELSE &#x27;&gt;=2.5 km&#x27; END AS band, count(*) AS n, round(avg(dbz),1) AS mean_dbz, round(avg(flux),1) AS mean_flux FROM table WHERE dbz IS NOT NULL GROUP BY 1 ORDER BY mean_dbz DESC">Flux by height band</button></div>
 <div class="hint">SQL over this table (name <code>table</code>). Blank cells are SQL NULL — use <code>coalesce(col, -1)</code> if you prefer -1.</div>
-<table data-action="query-table" data-table-name="all_samples">
+<table data-action="query-table" data-table-name="all_samples" data-chart="true">
   <thead><tr><th data-column="month">month</th><th data-column="colmax_dbz">colmax dBZ</th><th data-column="colmax_height_km">colmax height km</th><th data-column="n_signal">signal sweeps</th><th data-column="elev_deg">elev deg</th><th data-column="height_km">height km</th><th data-column="dbz">dBZ</th><th data-column="flux">flux Z</th><th data-column="rain">rain mm/h</th><th data-column="vel">vel m/s</th><th data-column="zdr">ZDR dB</th><th data-column="rhohv">rhoHV</th><th data-column="alerts">NWS alerts</th><th data-column="quakes">quakes 30d</th><th data-column="glm">GLM flashes</th><th data-column="mrms">MRMS dBZ</th><th data-column="ncei_mm">NCEI PRCP mm</th><th data-column="spc">SPC reports</th><th data-column="report">PDF report</th></tr></thead>
   <tbody>
 <tr><td data-value="2018-10">2018-10</td><td data-value="0.5">0.5</td><td data-value="0.91">0.91</td><td data-value="0">0</td><td data-value="0.48">0.48</td><td data-value="0.91">0.91</td><td data-value="0.5">0.5</td><td data-value="1.1">1.1</td><td data-value="0.04">0.04</td><td data-value=""></td><td data-value="6.19">6.19</td><td data-value="0.58">0.58</td><td data-value=""></td><td data-value=""></td><td data-value=""></td><td data-value=""></td><td data-value=""></td><td data-value=""></td><td data-value=""></td></tr>

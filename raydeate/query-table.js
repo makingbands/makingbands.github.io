@@ -287,6 +287,90 @@ function attachAutocomplete(input, columns) {
   input.addEventListener('blur', () => setTimeout(close, 150));
 }
 
+const CHART_COLORS = ['#2563eb', '#d62728', '#2ca02c', '#9467bd', '#ff7f0e', '#17becf'];
+
+function drawChart(table, result) {
+  if (result.numRows === 0) return;
+  const fields = result.schema.fields;
+  const cols = [];
+  for (let c = 0; c < fields.length; c++) {
+    let isNum = false;
+    for (let r = 0; r < Math.min(result.numRows, 200); r++) {
+      if (typeof result.getChildAt(c)?.get(r) === 'number') { isNum = true; break; }
+    }
+    if (isNum) cols.push({ i: c, name: fields[c].name });
+  }
+  if (!cols.length) return;
+
+  const host = table.parentNode || document.body;
+  let canvas = host.querySelector('canvas.qt-chart');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'qt-chart';
+    canvas.style.cssText = 'display:block;width:100%;max-width:1100px;height:300px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:.6rem 0;';
+    host.insertBefore(canvas, table.nextSibling);
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const series = cols.map((c, k) => {
+    const vals = [];
+    for (let i = 0; i < result.numRows; i++) {
+      const v = result.getChildAt(c.i)?.get(i);
+      vals.push(typeof v === 'number' && Number.isFinite(v) ? v : null);
+    }
+    return { name: c.name, vals, color: CHART_COLORS[k % CHART_COLORS.length] };
+  });
+
+  const all = series.flatMap(s => s.vals).filter(v => v !== null);
+  if (!all.length) return;
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (hi === lo) { hi += 1; lo -= 1; }
+  const padL = 54, padR = 16, padT = 16, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  ctx.strokeStyle = '#e5e7eb'; ctx.fillStyle = '#6b7280';
+  ctx.font = '11px ui-monospace, monospace';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH * (i / 4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText((hi - (hi - lo) * i / 4).toFixed(1), 4, y + 4);
+  }
+  const n = result.numRows;
+  for (let i = 0; i <= 4; i++) {
+    const x = padL + plotW * (i / 4);
+    ctx.fillText(String(Math.round((n - 1) * i / 4)), x - 6, H - padB + 16);
+  }
+  ctx.fillText('row #', W - 44, H - padB + 16);
+
+  for (const s of series) {
+    ctx.beginPath();
+    let started = false;
+    s.vals.forEach((v, i) => {
+      if (v === null) { started = false; return; }
+      const x = padL + plotW * (n > 1 ? i / (n - 1) : 0.5);
+      const y = padT + plotH * (1 - (v - lo) / (hi - lo));
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = s.color; ctx.lineWidth = 1.8; ctx.stroke();
+  }
+
+  let lx = padL + 6;
+  series.forEach((s) => {
+    ctx.fillStyle = s.color;
+    ctx.fillRect(lx, padT + 2, 10, 10);
+    ctx.fillStyle = '#374151';
+    ctx.fillText(s.name, lx + 14, padT + 11);
+    lx += 22 + ctx.measureText(s.name).width;
+  });
+}
+
 export async function attachQueryTable(table) {
   if (table.dataset.qtReady === 'true') return;
   const { db, conn } = await getDuckDB();
@@ -365,6 +449,7 @@ export async function attachQueryTable(table) {
       const result = await conn.query(rewriteSQL(sql, tableName));
       const ms = (performance.now() - start).toFixed(1);
       renderRows(table, result, maxRows);
+      if (table.dataset.chart === 'true') drawChart(table, result);
       meta.textContent = `${tableName} · ${result.numRows} rows · ${ms} ms`;
     } catch (err) {
       errorBox.textContent = err instanceof Error ? err.message : String(err);
