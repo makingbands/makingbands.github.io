@@ -1,5 +1,9 @@
 /**
  * query-table.js — Drop-in HTML table SQL engine powered by DuckDB-Wasm
+ *
+ * Copyright (c) 2026 makingbands. All rights reserved.
+ * Licensed under the MIT License — see the project LICENSE for details.
+ *
  * Usage:
  *   <table data-action="query-table" data-table-name="sensors">...</table>
  *   <script type="module" src="./query-table.js"></script>
