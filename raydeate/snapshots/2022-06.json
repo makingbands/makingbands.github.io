@@ -4,64 +4,64 @@
   "colmax_height_km": 4.6,
   "scan_time": "2022-06-15 20:44:25 UTC",
   "member": "KATX20220615_204425_V06.ar2v",
-  "generated_utc": "2026-12-29 07:58 UTC",
-  "corroboration_sampled_utc": "2026-12-29T02:46:36.966452+00:00",
+  "generated_utc": "2026-12-29 11:38 UTC",
+  "corroboration_sampled_utc": "2026-12-29T11:36:53.053511+00:00",
   "corroboration": {
     "metar": [
       {
         "station": "KAWO",
-        "time": "2026-12-29T02:00:00.000Z",
-        "temp_c": 10.6,
-        "dewp_c": 3.3,
-        "wind_dir": 200,
-        "wind_kt": 8,
-        "visibility": "10+",
-        "precip_1h_in": null,
-        "raw": "METAR KAWO 290156Z AUTO 20008KT 10SM OVC070 11/03 A2956 RMK AO2 SLP016 T01060033 $"
-      },
-      {
-        "station": "KBFI",
-        "time": "2026-12-29T02:00:00.000Z",
-        "temp_c": 10,
-        "dewp_c": 4.4,
+        "time": "2026-12-29T11:00:00.000Z",
+        "temp_c": 6.7,
+        "dewp_c": 3.9,
         "wind_dir": "VRB",
         "wind_kt": 3,
         "visibility": "10+",
-        "precip_1h_in": null,
-        "raw": "METAR KBFI 290153Z VRB03KT 10SM OVC060 10/04 A2956 RMK AO2 SLP010 T01000044 $"
+        "precip_1h_in": 0.005,
+        "raw": "METAR KAWO 291056Z AUTO VRB03KT 10SM -RA FEW034 BKN044 OVC055 07/04 A2948 RMK AO2 RAB06 SLP989 P0000 T00670039 $"
       },
       {
-        "station": "KPAE",
-        "time": "2026-12-29T02:00:00.000Z",
-        "temp_c": 8.9,
+        "station": "KBFI",
+        "time": "2026-12-29T11:00:00.000Z",
+        "temp_c": 6.1,
         "dewp_c": 4.4,
-        "wind_dir": 210,
-        "wind_kt": 11,
-        "visibility": "10+",
-        "precip_1h_in": null,
-        "raw": "METAR KPAE 290153Z 21011KT 10SM BKN065 OVC080 09/04 A2956 RMK AO2 SLP009 T00890044"
-      },
-      {
-        "station": "KSEA",
-        "time": "2026-12-29T02:00:00.000Z",
-        "temp_c": 8.3,
-        "dewp_c": 4.4,
-        "wind_dir": 280,
+        "wind_dir": 160,
         "wind_kt": 5,
         "visibility": "10+",
         "precip_1h_in": 0.005,
-        "raw": "METAR KSEA 290153Z 28005KT 10SM -RA BKN060 OVC075 08/04 A2956 RMK AO2 SLP016 P0000 T00830044 $"
+        "raw": "METAR KBFI 291053Z 16005KT 10SM OVC044 06/04 A2947 RMK AO2 RAE44 SLP980 P0000 T00610044 $"
+      },
+      {
+        "station": "KPAE",
+        "time": "2026-12-29T11:00:00.000Z",
+        "temp_c": 5.6,
+        "dewp_c": 3.9,
+        "wind_dir": "VRB",
+        "wind_kt": 5,
+        "visibility": "10+",
+        "precip_1h_in": 0.005,
+        "raw": "METAR KPAE 291053Z VRB05KT 10SM BKN065 OVC085 06/04 A2947 RMK AO2 RAE18 SLP979 P0000 T00560039"
+      },
+      {
+        "station": "KSEA",
+        "time": "2026-12-29T11:00:00.000Z",
+        "temp_c": 6.1,
+        "dewp_c": 3.3,
+        "wind_dir": 100,
+        "wind_kt": 9,
+        "visibility": "10+",
+        "precip_1h_in": 0.005,
+        "raw": "METAR KSEA 291053Z 10009KT 10SM BKN035 OVC050 06/03 A2947 RMK AO2 RAE51 SLP985 P0000 T00610033 $"
       },
       {
         "station": "KTIW",
-        "time": "2026-12-29T02:00:00.000Z",
-        "temp_c": 7.8,
-        "dewp_c": 6.7,
-        "wind_dir": 240,
-        "wind_kt": 6,
-        "visibility": 9,
-        "precip_1h_in": 0.07,
-        "raw": "METAR KTIW 290153Z 24006KT 9SM -RA FEW039 OVC047 08/07 A2956 RMK AO2 RAB0057 SLP011 P0007 T00780067"
+        "time": "2026-12-29T11:22:00.000Z",
+        "temp_c": 6.7,
+        "dewp_c": 5.6,
+        "wind_dir": 120,
+        "wind_kt": 3,
+        "visibility": "10+",
+        "precip_1h_in": null,
+        "raw": "SPECI KTIW 291122Z AUTO 12003KT 10SM BKN030 OVC036 07/06 A2945 RMK AO2 T00670056"
       }
     ],
     "nws_alerts": [
@@ -69,10 +69,16 @@
         "title": "Coastal Flood Warning",
         "severity": "Severe",
         "ends": "2026-12-29T12:00:00-08:00",
-        "headline": "Coastal Flood Warning issued December 28 at 2:23PM PST until December 29 at 12:00PM PST by NWS Seattle WA"
+        "headline": "Coastal Flood Warning issued December 28 at 11:57PM PST until December 29 at 12:00PM PST by NWS Seattle WA"
       }
     ],
     "quakes_30d": [
+      {
+        "mag": 2.18638217449188,
+        "place": "0 km NW of Boulevard Park, Washington",
+        "time": "2026-12-29T08:21:30.740000+00:00",
+        "depth_km": 24.0900001525879
+      },
       {
         "mag": 1.35,
         "place": "27 km WSW of Skokomish, Washington",
@@ -982,265 +988,22 @@
     ],
     "opensky_aircraft": [
       {
-        "icao24": "c07e33",
-        "callsign": "ACA567",
-        "lat": 47.6484,
-        "lon": -122.2766,
-        "alt_m": 9083.04,
-        "velocity_ms": 274.2,
-        "dist_km": 3.6
+        "icao24": "a59f22",
+        "callsign": "UPS990",
+        "lat": 47.9122,
+        "lon": -122.035,
+        "alt_m": 2583.18,
+        "velocity_ms": 116.84,
+        "dist_km": 30.9
       },
       {
-        "icao24": "a40cfc",
-        "callsign": "ASA941",
-        "lat": 47.4631,
-        "lon": -122.3061,
-        "alt_m": null,
-        "velocity_ms": 6.94,
-        "dist_km": 24.3
-      },
-      {
-        "icao24": "a379d3",
-        "callsign": "DAL2572",
-        "lat": 47.438,
-        "lon": -122.3064,
-        "alt_m": null,
-        "velocity_ms": 7.46,
-        "dist_km": 27.0
-      },
-      {
-        "icao24": "a3a509",
-        "callsign": "DAL2449",
-        "lat": 47.4417,
-        "lon": -122.3032,
-        "alt_m": null,
-        "velocity_ms": 0.51,
-        "dist_km": 26.6
-      },
-      {
-        "icao24": "a4b5b6",
-        "callsign": "SKW3435",
-        "lat": 47.7084,
-        "lon": -122.3157,
-        "alt_m": 1524,
-        "velocity_ms": 74.08,
-        "dist_km": 5.2
-      },
-      {
-        "icao24": "a26f6f",
-        "callsign": "SKW3832",
-        "lat": 47.4413,
-        "lon": -122.3031,
-        "alt_m": null,
-        "velocity_ms": 0.64,
-        "dist_km": 26.6
-      },
-      {
-        "icao24": "a5d570",
-        "callsign": "UAL1269",
-        "lat": 47.8526,
-        "lon": -122.3142,
-        "alt_m": 1783.08,
-        "velocity_ms": 75.12,
-        "dist_km": 19.7
-      },
-      {
-        "icao24": "acb824",
-        "callsign": "ASA594",
-        "lat": 47.4466,
-        "lon": -122.3023,
-        "alt_m": null,
-        "velocity_ms": 3.6,
-        "dist_km": 26.0
-      },
-      {
-        "icao24": "a06bb6",
-        "callsign": "N126TS",
-        "lat": 47.4505,
-        "lon": -122.1922,
-        "alt_m": 685.8,
-        "velocity_ms": 69.49,
-        "dist_km": 26.0
-      },
-      {
-        "icao24": "ad727a",
-        "callsign": "ASA9717",
-        "lat": 47.4489,
-        "lon": -122.3003,
-        "alt_m": null,
-        "velocity_ms": 8.75,
-        "dist_km": 25.8
-      },
-      {
-        "icao24": "a89d0a",
-        "callsign": "QXE2222",
-        "lat": 47.5812,
-        "lon": -122.3167,
-        "alt_m": 800.1,
-        "velocity_ms": 73.57,
-        "dist_km": 11.7
-      },
-      {
-        "icao24": "a2b919",
-        "callsign": "ASA612",
-        "lat": 47.4401,
-        "lon": -122.3098,
-        "alt_m": null,
-        "velocity_ms": 13.89,
-        "dist_km": 26.8
-      },
-      {
-        "icao24": "a48307",
-        "callsign": "ABX414",
-        "lat": 47.4482,
-        "lon": -122.455,
-        "alt_m": 1927.86,
-        "velocity_ms": 135.82,
-        "dist_km": 29.5
-      },
-      {
-        "icao24": "a0b846",
-        "callsign": "UAL1801",
-        "lat": 47.6394,
-        "lon": -122.3161,
-        "alt_m": 1150.62,
-        "velocity_ms": 75.11,
-        "dist_km": 6.0
-      },
-      {
-        "icao24": "a891e5",
-        "callsign": "QXE2254",
-        "lat": 47.4469,
-        "lon": -122.3054,
-        "alt_m": null,
-        "velocity_ms": 1.03,
-        "dist_km": 26.0
-      },
-      {
-        "icao24": "a7d68b",
-        "callsign": "N604EM",
-        "lat": 47.865,
-        "lon": -122.1108,
-        "alt_m": 1341.12,
-        "velocity_ms": 110.4,
-        "dist_km": 23.5
-      },
-      {
-        "icao24": "a28812",
-        "callsign": "SKW4124",
-        "lat": 47.4393,
-        "lon": -122.2995,
-        "alt_m": null,
-        "velocity_ms": 4.37,
-        "dist_km": 26.8
-      },
-      {
-        "icao24": "a21ed4",
-        "callsign": "ASA678",
-        "lat": 47.4499,
-        "lon": -122.3063,
-        "alt_m": null,
-        "velocity_ms": 7.2,
-        "dist_km": 25.7
-      },
-      {
-        "icao24": "ac0d21",
-        "callsign": "FDX1223",
-        "lat": 47.4617,
-        "lon": -122.3011,
-        "alt_m": null,
-        "velocity_ms": 0.9,
-        "dist_km": 24.4
-      },
-      {
-        "icao24": "a38141",
-        "callsign": "DAL2880",
-        "lat": 47.4422,
-        "lon": -122.3022,
-        "alt_m": null,
+        "icao24": "ab6876",
+        "callsign": "BOE123",
+        "lat": 47.4885,
+        "lon": -122.2131,
+        "alt_m": -7.62,
         "velocity_ms": 0,
-        "dist_km": 26.5
-      },
-      {
-        "icao24": "ad2aea",
-        "callsign": "ASA202",
-        "lat": 47.4552,
-        "lon": -122.3062,
-        "alt_m": null,
-        "velocity_ms": 5.66,
-        "dist_km": 25.1
-      },
-      {
-        "icao24": "a5a11a",
-        "callsign": "ASA1578",
-        "lat": 47.4603,
-        "lon": -122.3179,
-        "alt_m": 106.68,
-        "velocity_ms": 74.08,
-        "dist_km": 24.7
-      },
-      {
-        "icao24": "a6f9b3",
-        "callsign": "DAL2606",
-        "lat": 47.441,
-        "lon": -122.3002,
-        "alt_m": null,
-        "velocity_ms": 0,
-        "dist_km": 26.6
-      },
-      {
-        "icao24": "a12d67",
-        "callsign": "SKW3148",
-        "lat": 47.7748,
-        "lon": -122.3161,
-        "alt_m": 1607.82,
-        "velocity_ms": 74.59,
-        "dist_km": 11.4
-      },
-      {
-        "icao24": "a4b7d7",
-        "callsign": "ASA366",
-        "lat": 47.9229,
-        "lon": -122.288,
-        "alt_m": 2072.64,
-        "velocity_ms": 79.84,
-        "dist_km": 27.2
-      },
-      {
-        "icao24": "a8cfae",
-        "callsign": "QXE2365",
-        "lat": 47.4576,
-        "lon": -122.3062,
-        "alt_m": null,
-        "velocity_ms": 9.26,
-        "dist_km": 24.9
-      },
-      {
-        "icao24": "a817b1",
-        "callsign": "QXE2029",
-        "lat": 47.5209,
-        "lon": -122.3171,
-        "alt_m": 434.34,
-        "velocity_ms": 61.22,
-        "dist_km": 18.1
-      },
-      {
-        "icao24": "a34ae6",
-        "callsign": "DAL2768",
-        "lat": 47.4434,
-        "lon": -122.3056,
-        "alt_m": null,
-        "velocity_ms": 3.6,
-        "dist_km": 26.4
-      },
-      {
-        "icao24": "adbdc1",
-        "callsign": "ASA69",
-        "lat": 47.5875,
-        "lon": -122.729,
-        "alt_m": 4221.48,
-        "velocity_ms": 189.64,
-        "dist_km": 36.5
+        "dist_km": 21.5
       }
     ],
     "spc_reports": {
@@ -1249,69 +1012,6 @@
       "torn": []
     },
     "iem_asos_sea": [
-      {
-        "valid": "2026-12-28 02:53",
-        "tmpf": "48.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "SCT"
-      },
-      {
-        "valid": "2026-12-28 03:53",
-        "tmpf": "48.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "SCT"
-      },
-      {
-        "valid": "2026-12-28 04:53",
-        "tmpf": "49.00",
-        "precip_in": "0.00",
-        "gust": "20.00",
-        "sky": "FEW"
-      },
-      {
-        "valid": "2026-12-28 05:53",
-        "tmpf": "49.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "FEW"
-      },
-      {
-        "valid": "2026-12-28 06:53",
-        "tmpf": "50.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "FEW"
-      },
-      {
-        "valid": "2026-12-28 07:53",
-        "tmpf": "50.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "OVC"
-      },
-      {
-        "valid": "2026-12-28 08:53",
-        "tmpf": "49.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "OVC"
-      },
-      {
-        "valid": "2026-12-28 09:53",
-        "tmpf": "50.00",
-        "precip_in": "0.00",
-        "gust": "21.00",
-        "sky": "OVC"
-      },
-      {
-        "valid": "2026-12-28 10:53",
-        "tmpf": "50.00",
-        "precip_in": "0.00",
-        "gust": "M",
-        "sky": "OVC"
-      },
       {
         "valid": "2026-12-28 11:53",
         "tmpf": "50.00",
@@ -1416,6 +1116,69 @@
         "precip_in": "T",
         "gust": "M",
         "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-29 02:53",
+        "tmpf": "46.00",
+        "precip_in": "0.01",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-29 03:53",
+        "tmpf": "47.00",
+        "precip_in": "0.01",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-29 04:53",
+        "tmpf": "46.00",
+        "precip_in": "T",
+        "gust": "M",
+        "sky": "SCT"
+      },
+      {
+        "valid": "2026-12-29 05:53",
+        "tmpf": "46.00",
+        "precip_in": "0.04",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-29 06:53",
+        "tmpf": "46.00",
+        "precip_in": "0.03",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-29 07:53",
+        "tmpf": "44.00",
+        "precip_in": "0.01",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-29 08:53",
+        "tmpf": "43.00",
+        "precip_in": "0.01",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-29 09:53",
+        "tmpf": "43.00",
+        "precip_in": "0.03",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-29 10:53",
+        "tmpf": "43.00",
+        "precip_in": "T",
+        "gust": "M",
+        "sky": "BKN"
       }
     ],
     "airnow": {
@@ -1428,29 +1191,29 @@
         "measurements": [
           {
             "param": null,
-            "value": 0.3,
+            "value": 0.1,
             "unit": null,
             "time": {
-              "utc": "2026-12-29T02:00:00Z",
-              "local": "2026-12-28T18:00:00-08:00"
+              "utc": "2026-12-29T11:00:00Z",
+              "local": "2026-12-29T03:00:00-08:00"
             }
           },
           {
             "param": null,
-            "value": 0.0238,
+            "value": 0.0048,
             "unit": null,
             "time": {
-              "utc": "2026-12-29T02:00:00Z",
-              "local": "2026-12-28T18:00:00-08:00"
+              "utc": "2026-12-29T11:00:00Z",
+              "local": "2026-12-29T03:00:00-08:00"
             }
           },
           {
             "param": null,
-            "value": 6.2,
+            "value": 44.4,
             "unit": null,
             "time": {
-              "utc": "2026-12-29T02:00:00Z",
-              "local": "2026-12-28T18:00:00-08:00"
+              "utc": "2026-12-29T10:00:00Z",
+              "local": "2026-12-29T02:00:00-08:00"
             }
           },
           {
@@ -1507,13 +1270,13 @@
     "purpleair": [
       {
         "name": "Ballard",
-        "pm25": 2.7,
+        "pm25": 1.4,
         "lat": 47.666977,
         "lon": -122.39336
       },
       {
         "name": "Enatai",
-        "pm25": 3.8,
+        "pm25": 1.8,
         "lat": 47.588516,
         "lon": -122.19914
       },
@@ -1525,103 +1288,103 @@
       },
       {
         "name": "Brier",
-        "pm25": 2.6,
+        "pm25": 0.6,
         "lat": 47.78032,
         "lon": -122.27999
       },
       {
         "name": "Zeckendorff",
-        "pm25": 1.8,
+        "pm25": 0.0,
         "lat": 47.62796,
         "lon": -122.32161
       },
       {
         "name": "Queen Anne",
-        "pm25": 1.5,
+        "pm25": 0.0,
         "lat": 47.630653,
         "lon": -122.35243
       },
       {
         "name": "2nd Floor Apartment",
-        "pm25": 3.8,
+        "pm25": 0.1,
         "lat": 47.558445,
         "lon": -122.38739
       },
       {
         "name": "Tralfamador",
-        "pm25": 3.2,
+        "pm25": 0.0,
         "lat": 47.78342,
         "lon": -122.12237
       },
       {
         "name": "N Green Lake",
-        "pm25": 9.8,
+        "pm25": 4.3,
         "lat": 47.691574,
         "lon": -122.33744
       },
       {
         "name": "Aviation Heights",
-        "pm25": 3.0,
+        "pm25": 2.4,
         "lat": 47.686047,
         "lon": -122.26751
       },
       {
         "name": "UWCEER Lab 2",
-        "pm25": 3.1,
+        "pm25": 0.7,
         "lat": 47.687256,
         "lon": -122.192505
       },
       {
         "name": "Isenguard",
-        "pm25": 1.0,
+        "pm25": 1.9,
         "lat": 47.60599,
         "lon": -122.05197
       },
       {
         "name": "Phinney Ridge Pea Patch",
-        "pm25": 4.0,
+        "pm25": 2.7,
         "lat": 47.672394,
         "lon": -122.36018
       },
       {
         "name": "Kitchen",
-        "pm25": 0.0,
+        "pm25": 0.1,
         "lat": 47.546772,
         "lon": -122.20998
       },
       {
         "name": "Bryant Air - Wally!!!!!",
-        "pm25": 2.1,
+        "pm25": 2.2,
         "lat": 47.67582,
         "lon": -122.29023
       },
       {
         "name": "Woodridge",
-        "pm25": 3.1,
+        "pm25": 0.9,
         "lat": 47.59245,
         "lon": -122.174736
       },
       {
         "name": "Sprague's Addition",
-        "pm25": 2.7,
+        "pm25": 0.0,
         "lat": 47.823856,
         "lon": -122.223495
       },
       {
         "name": "Patrick",
-        "pm25": 2.9,
+        "pm25": 0.7,
         "lat": 47.58253,
         "lon": -122.399605
       },
       {
         "name": "Shilshole Vista",
-        "pm25": 3.6,
+        "pm25": 3.0,
         "lat": 47.678375,
         "lon": -122.403595
       },
       {
         "name": "Capitol Hill",
-        "pm25": 2.6,
+        "pm25": 0.8,
         "lat": 47.63501,
         "lon": -122.31903
       }
@@ -1648,19 +1411,19 @@
     "glm_lightning": {
       "files": 3,
       "window_utc": [
-        "s20263630245200",
-        "s20263630246000"
+        "s20263631135400",
+        "s20263631136200"
       ],
       "flashes_within_150km": 0,
       "nearest_km": null,
-      "flash_energy_max": 1.8552776502589463e-12
+      "flash_energy_max": 1.9172775346520954e-12
     },
     "mrms_reflectivity": {
       "product": "MergedReflectivityQCComposite_00.50",
-      "file": "MRMS_MergedReflectivityQCComposite_00.50_20261229-024437.grib2.gz",
-      "value": 27.0,
+      "file": "MRMS_MergedReflectivityQCComposite_00.50_20261229-113433.grib2.gz",
+      "value": -99.0,
       "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-      "valid_utc": "2026-12-29T02:44:00"
+      "valid_utc": "2026-12-29T11:34:00"
     },
     "opensky_auth_token": "ok"
   }
