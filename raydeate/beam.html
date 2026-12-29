@@ -149,6 +149,14 @@ void main(){
     outc += vec3(0.35, 1.0, 0.55) * band * 0.5;
   }
 
+  // horizon / ground: sea level h=0, antenna height 0.196 km
+  float below = step(h, 0.196);
+  outc = mix(outc, vec3(0.03, 0.05, 0.09), below * 0.92);
+  float hSea = smoothstep(0.010, 0.0, abs(h - 0.0));
+  float hAnt = smoothstep(0.008, 0.0, abs(h - 0.196));
+  outc += vec3(0.55, 0.75, 1.0) * hSea * 0.9;
+  outc += vec3(1.0, 0.85, 0.3) * hAnt * 0.7;
+
   outColor = vec4(clamp(outc, 0.0, 1.0), 1.0);
 }`;
 
