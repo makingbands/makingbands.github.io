@@ -431,25 +431,40 @@ function drawSpectrum(table, result) {
 
   const n = result.numRows;
   let N = 1; while (N < n) N <<= 1;
+
+  // periodogram: detrend (linear) -> Hann window -> |X|^2/(N*U) -> dB
   const spectra = cols.map((c, k) => {
     const raw = [];
     for (let i = 0; i < n; i++) {
       const v = result.getChildAt(c.i)?.get(i);
       raw.push(typeof v === 'number' && Number.isFinite(v) ? v : 0);
     }
-    const mean = raw.reduce((a, b) => a + b, 0) / raw.length;
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (let i = 0; i < n; i++) { sx += i; sy += raw[i]; sxx += i * i; sxy += i * raw[i]; }
+    const den = n * sxx - sx * sx;
+    const slope = den ? (n * sxy - sx * sy) / den : 0;
+    const icept = (sy - slope * sx) / n;
+    let U = 0;
     const re = new Float64Array(N), im = new Float64Array(N);
-    for (let i = 0; i < n; i++) re[i] = raw[i] - mean;
+    for (let i = 0; i < n; i++) {
+      const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1));
+      U += w * w;
+      re[i] = (raw[i] - (slope * i + icept)) * w;
+    }
     fftRadix2(re, im);
     const half = N >> 1;
-    const mag = new Float64Array(half);
-    for (let i = 0; i < half; i++) mag[i] = Math.hypot(re[i], im[i]);
-    return { name: c.name, mag, color: CHART_COLORS[k % CHART_COLORS.length] };
+    const p = new Float64Array(half);
+    let pMax = -Infinity;
+    for (let i = 1; i < half; i++) {
+      const mag2 = re[i] * re[i] + im[i] * im[i];
+      const db = 10 * Math.log10(mag2 / (N * U) + 1e-20);
+      p[i] = db;
+      if (db > pMax) pMax = db;
+    }
+    return { name: c.name, p, pMax, color: CHART_COLORS[k % CHART_COLORS.length] };
   });
 
-  let hi = 0;
-  spectra.forEach(s => { for (let i = 1; i < s.mag.length; i++) if (s.mag[i] > hi) hi = s.mag[i]; });
-  if (!(hi > 0)) return;
+  const floor = -90;
   const padL = 54, padR = 16, padT = 16, padB = 40;
   const plotW = W - padL - padR, plotH = H - padT - padB;
 
@@ -457,7 +472,7 @@ function drawSpectrum(table, result) {
   for (let i = 0; i <= 4; i++) {
     const y = padT + plotH * (i / 4);
     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-    ctx.fillText((hi * (1 - i / 4)).toFixed(0), 4, y + 4);
+    ctx.fillText((0 + (i / 4) * floor).toFixed(0) + ' dB', 2, y + 4);
   }
   const half = N >> 1;
   for (let i = 0; i <= 4; i++) {
@@ -470,7 +485,7 @@ function drawSpectrum(table, result) {
     ctx.beginPath();
     for (let i = 1; i < half; i++) {
       const x = padL + plotW * (i / (half - 1));
-      const y = padT + plotH * (1 - s.mag[i] / hi);
+      const y = padT + plotH * (1 - Math.min(1, Math.max(0, (s.p[i] - floor) / (0 - floor))));
       i === 1 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
     ctx.strokeStyle = s.color; ctx.lineWidth = 1.5; ctx.stroke();
@@ -484,7 +499,7 @@ function drawSpectrum(table, result) {
     lx += 22 + ctx.measureText(s.name).width;
   });
   ctx.fillStyle = '#6b7280';
-  ctx.fillText('spectrum (|FFT|, mean-removed, N=' + N + ')', padL + 6, H - padB + 32);
+  ctx.fillText('periodogram: detrended + Hann · |X|²/(N·U) · dB · N=' + N, padL + 6, H - padB + 32);
 }
 
 export async function attachQueryTable(table) {
