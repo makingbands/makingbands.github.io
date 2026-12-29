@@ -604,6 +604,81 @@ function drawSinglePlot(table, result) {
   ctx.fillText('value vs row # (ceiling/median-consistent small result)', padL + 6, H - padB + 32);
 }
 
+const QT_ROW_H = 22;
+
+function renderRowsDiv(table, arrowTable) {
+  const fields = arrowTable.schema.fields;
+  const host = table.parentNode || document.body;
+  let grid = host.querySelector('.qt-grid');
+  if (!grid) {
+    grid = document.createElement('div');
+    grid.className = 'qt-grid';
+    grid.style.cssText = 'display:block;border:1px solid #e5e7eb;border-radius:6px;overflow:hidden;font-size:.8rem;background:#fff;';
+    table.style.display = 'none';
+    host.insertBefore(grid, table.nextSibling);
+  }
+  grid.textContent = '';
+  const ncol = Math.max(1, fields.length);
+  const tpl = `repeat(${ncol}, minmax(60px, 1fr))`;
+  const cellCss = 'padding:.2rem .45rem;border-right:1px solid #eef2f7;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;';
+
+  const head = document.createElement('div');
+  head.style.cssText = `display:grid;grid-template-columns:${tpl};background:#f1f5f9;font-weight:600;`;
+  fields.forEach((f) => {
+    const c = document.createElement('div');
+    c.textContent = f.name;
+    c.style.cssText = cellCss + 'border-bottom:1px solid #e5e7eb;';
+    head.appendChild(c);
+  });
+  grid.appendChild(head);
+
+  const body = document.createElement('div');
+  body.className = 'qt-vbody';
+  body.style.cssText = 'overflow:auto;max-height:70vh;position:relative;';
+  const canvas = document.createElement('div');
+  canvas.style.cssText = `position:relative;height:${Math.max(1, arrowTable.numRows) * QT_ROW_H}px;`;
+  body.appendChild(canvas);
+  grid.appendChild(body);
+
+  if (arrowTable.numRows === 0) {
+    const empty = document.createElement('div');
+    empty.textContent = 'No rows matched your SQL query.';
+    empty.style.cssText = 'padding:.5rem .6rem;color:#6b7280;';
+    canvas.style.height = '0px';
+    body.appendChild(empty);
+    return grid;
+  }
+
+  let lastStart = -1;
+  const renderWindow = () => {
+    const start = Math.max(0, Math.floor(body.scrollTop / QT_ROW_H) - 2);
+    if (start === lastStart) return;
+    lastStart = start;
+    const visible = Math.ceil((body.clientHeight || 500) / QT_ROW_H) + 6;
+    const end = Math.min(arrowTable.numRows, start + visible);
+    canvas.textContent = '';
+    for (let r = start; r < end; r++) {
+      const row = document.createElement('div');
+      row.style.cssText = `position:absolute;top:${r * QT_ROW_H}px;left:0;right:0;height:${QT_ROW_H}px;display:grid;grid-template-columns:${tpl};line-height:${QT_ROW_H}px;border-bottom:1px solid #f1f5f9;`;
+      for (let c = 0; c < fields.length; c++) {
+        const v = arrowTable.getChildAt(c)?.get(r);
+        const cell = document.createElement('div');
+        if (v === null || v === undefined) {
+          cell.textContent = 'null';
+          cell.style.color = '#94a3b8';
+          cell.style.fontStyle = 'italic';
+        } else cell.textContent = String(v);
+        cell.style.cssText += cellCss;
+        row.appendChild(cell);
+      }
+      canvas.appendChild(row);
+    }
+  };
+  body.addEventListener('scroll', renderWindow);
+  requestAnimationFrame(renderWindow);
+  return grid;
+}
+
 export async function attachQueryTable(table) {
   if (table.dataset.qtReady === 'true') return;
   const { db, conn } = await getDuckDB();
@@ -681,7 +756,7 @@ export async function attachQueryTable(table) {
       const start = performance.now();
       const result = await conn.query(rewriteSQL(sql, tableName));
       const ms = (performance.now() - start).toFixed(1);
-      renderRows(table, result, maxRows);
+      renderRowsDiv(table, result);
       if (table.dataset.chart === 'true') {
         const single = singlePlotEligible(result);
         const host = table.parentNode || document.body;
