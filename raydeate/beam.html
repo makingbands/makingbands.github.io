@@ -64,7 +64,7 @@ uniform int u_act;
 
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
-  uv = (uv - 0.5) / 20.0 + 0.5;   // 20x zoom on the column centre
+  uv = (uv - 0.5) / 5.0 + 0.5;   // 5x zoom on the column centre
   float aspect = u_res.x / u_res.y;
   float hMax = 9.0;
   float h = uv.y * hMax;
