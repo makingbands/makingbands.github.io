@@ -1,0 +1,1667 @@
+{
+  "month": "2019-09",
+  "colmax_dbz": 9.5,
+  "colmax_height_km": 0.91,
+  "scan_time": "2019-09-15 20:01:48 UTC",
+  "member": "KATX20190915_200148_V06.ar2v",
+  "generated_utc": "2026-12-29 03:02 UTC",
+  "corroboration_sampled_utc": "2026-12-29T02:46:36.966452+00:00",
+  "corroboration": {
+    "metar": [
+      {
+        "station": "KAWO",
+        "time": "2026-12-29T02:00:00.000Z",
+        "temp_c": 10.6,
+        "dewp_c": 3.3,
+        "wind_dir": 200,
+        "wind_kt": 8,
+        "visibility": "10+",
+        "precip_1h_in": null,
+        "raw": "METAR KAWO 290156Z AUTO 20008KT 10SM OVC070 11/03 A2956 RMK AO2 SLP016 T01060033 $"
+      },
+      {
+        "station": "KBFI",
+        "time": "2026-12-29T02:00:00.000Z",
+        "temp_c": 10,
+        "dewp_c": 4.4,
+        "wind_dir": "VRB",
+        "wind_kt": 3,
+        "visibility": "10+",
+        "precip_1h_in": null,
+        "raw": "METAR KBFI 290153Z VRB03KT 10SM OVC060 10/04 A2956 RMK AO2 SLP010 T01000044 $"
+      },
+      {
+        "station": "KPAE",
+        "time": "2026-12-29T02:00:00.000Z",
+        "temp_c": 8.9,
+        "dewp_c": 4.4,
+        "wind_dir": 210,
+        "wind_kt": 11,
+        "visibility": "10+",
+        "precip_1h_in": null,
+        "raw": "METAR KPAE 290153Z 21011KT 10SM BKN065 OVC080 09/04 A2956 RMK AO2 SLP009 T00890044"
+      },
+      {
+        "station": "KSEA",
+        "time": "2026-12-29T02:00:00.000Z",
+        "temp_c": 8.3,
+        "dewp_c": 4.4,
+        "wind_dir": 280,
+        "wind_kt": 5,
+        "visibility": "10+",
+        "precip_1h_in": 0.005,
+        "raw": "METAR KSEA 290153Z 28005KT 10SM -RA BKN060 OVC075 08/04 A2956 RMK AO2 SLP016 P0000 T00830044 $"
+      },
+      {
+        "station": "KTIW",
+        "time": "2026-12-29T02:00:00.000Z",
+        "temp_c": 7.8,
+        "dewp_c": 6.7,
+        "wind_dir": 240,
+        "wind_kt": 6,
+        "visibility": 9,
+        "precip_1h_in": 0.07,
+        "raw": "METAR KTIW 290153Z 24006KT 9SM -RA FEW039 OVC047 08/07 A2956 RMK AO2 RAB0057 SLP011 P0007 T00780067"
+      }
+    ],
+    "nws_alerts": [
+      {
+        "title": "Coastal Flood Warning",
+        "severity": "Severe",
+        "ends": "2026-12-29T12:00:00-08:00",
+        "headline": "Coastal Flood Warning issued December 28 at 2:23PM PST until December 29 at 12:00PM PST by NWS Seattle WA"
+      }
+    ],
+    "quakes_30d": [
+      {
+        "mag": 1.35,
+        "place": "27 km WSW of Skokomish, Washington",
+        "time": "2026-12-28T00:39:39.100000+00:00",
+        "depth_km": 6.92
+      },
+      {
+        "mag": 1.91,
+        "place": "14 km S of Princeton, Canada",
+        "time": "2026-12-27T21:34:43.250000+00:00",
+        "depth_km": -0.01
+      },
+      {
+        "mag": 1.24,
+        "place": "25 km N of Packwood, Washington",
+        "time": "2026-12-27T11:22:33.370000+00:00",
+        "depth_km": 10.86
+      },
+      {
+        "mag": 2.8,
+        "place": "46 km WNW of Queets, Washington",
+        "time": "2026-12-27T03:22:04.166000+00:00",
+        "depth_km": 35.502
+      },
+      {
+        "mag": 0.88,
+        "place": "22 km N of Trout Lake, Washington",
+        "time": "2026-12-27T02:00:26.900000+00:00",
+        "depth_km": 0.4
+      },
+      {
+        "mag": 0.92,
+        "place": "11 km E of Ocean City, Washington",
+        "time": "2026-12-26T23:42:04.700000+00:00",
+        "depth_km": 0.18
+      },
+      {
+        "mag": 1.38,
+        "place": "17 km SE of Carbonado, Washington",
+        "time": "2026-12-26T13:28:44.770000+00:00",
+        "depth_km": 10.13
+      },
+      {
+        "mag": 1.71,
+        "place": "17 km SE of Carbonado, Washington",
+        "time": "2026-12-26T12:06:38.340000+00:00",
+        "depth_km": 9.92
+      },
+      {
+        "mag": 1.25,
+        "place": "8 km NNW of Friday Harbor, Washington",
+        "time": "2026-12-26T11:12:25.820000+00:00",
+        "depth_km": 10.7
+      },
+      {
+        "mag": 0.76,
+        "place": "12 km NE of Ashford, Washington",
+        "time": "2026-12-26T08:23:40.020000+00:00",
+        "depth_km": 7.46
+      },
+      {
+        "mag": 1.23,
+        "place": "6 km WSW of Chico, Washington",
+        "time": "2026-12-26T02:50:58.770000+00:00",
+        "depth_km": 14.69
+      },
+      {
+        "mag": 2.1,
+        "place": "12 km ESE of Carbonado, Washington",
+        "time": "2026-12-25T15:19:36.560000+00:00",
+        "depth_km": 15.29
+      },
+      {
+        "mag": 0.89,
+        "place": "32 km NNE of Amboy, Washington",
+        "time": "2026-12-25T06:30:32.200000+00:00",
+        "depth_km": 11.3
+      },
+      {
+        "mag": 1.45,
+        "place": "31 km N of Amboy, Washington",
+        "time": "2026-12-24T15:59:17.050000+00:00",
+        "depth_km": 7.44
+      },
+      {
+        "mag": 1.55,
+        "place": "2 km WSW of Packwood, Washington",
+        "time": "2026-12-24T15:06:07.520000+00:00",
+        "depth_km": 6.36
+      },
+      {
+        "mag": 2.02,
+        "place": "22 km WSW of Neah Bay, Washington",
+        "time": "2026-12-24T07:25:59.040000+00:00",
+        "depth_km": -0.4
+      },
+      {
+        "mag": 1.53,
+        "place": "6 km N of Waterville, Washington",
+        "time": "2026-12-24T05:27:08.150000+00:00",
+        "depth_km": 4.08
+      },
+      {
+        "mag": 1.58,
+        "place": "1 km NNE of Oakville, Washington",
+        "time": "2026-12-23T18:47:54.540000+00:00",
+        "depth_km": -0.32
+      },
+      {
+        "mag": 2.04,
+        "place": "6 km WNW of Wauna, Washington",
+        "time": "2026-12-23T13:15:07.080000+00:00",
+        "depth_km": 31.82
+      },
+      {
+        "mag": 1.03,
+        "place": "3 km SW of Packwood, Washington",
+        "time": "2026-12-23T03:00:54.320000+00:00",
+        "depth_km": 5.89
+      },
+      {
+        "mag": 0.48,
+        "place": "38 km NNE of Amboy, Washington",
+        "time": "2026-12-23T01:57:46.150000+00:00",
+        "depth_km": 5.88
+      },
+      {
+        "mag": 1.09,
+        "place": "6 km SSE of Swede Heaven, Washington",
+        "time": "2026-12-22T19:57:51.950000+00:00",
+        "depth_km": 9.6
+      },
+      {
+        "mag": 2.18,
+        "place": "3 km N of Kingston, Washington",
+        "time": "2026-12-22T12:54:19.870000+00:00",
+        "depth_km": 23.61
+      },
+      {
+        "mag": 0.94,
+        "place": "7 km NNE of Waterville, Washington",
+        "time": "2026-12-22T11:42:25.750000+00:00",
+        "depth_km": 5.55
+      },
+      {
+        "mag": 1.76,
+        "place": "33 km ESE of Princeton, Canada",
+        "time": "2026-12-22T08:47:03.820000+00:00",
+        "depth_km": 8.31
+      },
+      {
+        "mag": 2.18,
+        "place": "5 km WSW of Darrington, Washington",
+        "time": "2026-12-22T02:18:10.280000+00:00",
+        "depth_km": 10.12
+      },
+      {
+        "mag": 1.58,
+        "place": "13 km ESE of Ravensdale, Washington",
+        "time": "2026-12-21T06:43:11.830000+00:00",
+        "depth_km": 17.23
+      },
+      {
+        "mag": 2.12,
+        "place": "10 km S of Princeton, Canada",
+        "time": "2026-12-20T22:17:12.090000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 0.91,
+        "place": "47 km WNW of Granite Falls, Washington",
+        "time": "2026-12-20T04:46:23.320000+00:00",
+        "depth_km": 6.27
+      },
+      {
+        "mag": 0.93,
+        "place": "6 km E of Ashford, Washington",
+        "time": "2026-12-19T17:24:15.510000+00:00",
+        "depth_km": 2.63
+      },
+      {
+        "mag": 0.36,
+        "place": "7 km NNE of Brinnon, Washington",
+        "time": "2026-12-19T10:51:22.470000+00:00",
+        "depth_km": 16.15
+      },
+      {
+        "mag": 2.45,
+        "place": "6 km ESE of Quilcene, Washington",
+        "time": "2026-12-19T09:20:29.540000+00:00",
+        "depth_km": 21.92
+      },
+      {
+        "mag": 1.24,
+        "place": "12 km N of Index, Washington",
+        "time": "2026-12-18T14:43:09.210000+00:00",
+        "depth_km": 6.15
+      },
+      {
+        "mag": 0.96,
+        "place": "15 km NNE of Ashford, Washington",
+        "time": "2026-12-18T09:03:02.520000+00:00",
+        "depth_km": 8.54
+      },
+      {
+        "mag": 1.74,
+        "place": "13 km SSW of Princeton, Canada",
+        "time": "2026-12-17T23:23:33.260000+00:00",
+        "depth_km": -0.51
+      },
+      {
+        "mag": 2.11,
+        "place": "3 km WNW of Lynden, Washington",
+        "time": "2026-12-17T17:52:43.280000+00:00",
+        "depth_km": 10.34
+      },
+      {
+        "mag": 0.71,
+        "place": "5 km NW of Packwood, Washington",
+        "time": "2026-12-17T01:05:02.130000+00:00",
+        "depth_km": 9.81
+      },
+      {
+        "mag": 2.22,
+        "place": "9 km S of Princeton, Canada",
+        "time": "2026-12-16T22:57:06.810000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 1.5,
+        "place": "10 km SSW of Shelton, Washington",
+        "time": "2026-12-16T22:23:11.680000+00:00",
+        "depth_km": -0.19
+      },
+      {
+        "mag": 0.75,
+        "place": "13 km W of Entiat, Washington",
+        "time": "2026-12-16T21:17:45.960000+00:00",
+        "depth_km": -0.73
+      },
+      {
+        "mag": 0.79,
+        "place": "22 km ENE of Ashford, Washington",
+        "time": "2026-12-16T12:42:21.680000+00:00",
+        "depth_km": 0.83
+      },
+      {
+        "mag": 1.41,
+        "place": "4 km ESE of Loomis, Washington",
+        "time": "2026-12-16T06:18:55.900000+00:00",
+        "depth_km": 16.09
+      },
+      {
+        "mag": 2.05,
+        "place": "7 km NNW of Belfair, Washington",
+        "time": "2026-12-16T01:21:38.260000+00:00",
+        "depth_km": 20.5
+      },
+      {
+        "mag": 2.08,
+        "place": "4 km SE of Wilderness Rim, Washington",
+        "time": "2026-12-15T23:03:31.380000+00:00",
+        "depth_km": 17.12
+      },
+      {
+        "mag": 1.69,
+        "place": "7 km NNE of White Swan, Washington",
+        "time": "2026-12-15T22:22:21.430000+00:00",
+        "depth_km": 8.6
+      },
+      {
+        "mag": 1.25,
+        "place": "9 km SSW of Skykomish, Washington",
+        "time": "2026-12-15T22:19:00.240000+00:00",
+        "depth_km": 7.41
+      },
+      {
+        "mag": 1.74,
+        "place": "10 km NE of Castle Rock, Washington",
+        "time": "2026-12-15T22:15:15.250000+00:00",
+        "depth_km": -0.43
+      },
+      {
+        "mag": 1.4,
+        "place": "8 km NNE of Lake Marcel-Stillwater, Washington",
+        "time": "2026-12-15T16:44:15.300000+00:00",
+        "depth_km": 7.33
+      },
+      {
+        "mag": 1.61,
+        "place": "9 km WNW of Oliver, Canada",
+        "time": "2026-12-15T11:46:32+00:00",
+        "depth_km": 0.33
+      },
+      {
+        "mag": 1.79,
+        "place": "8 km S of Princeton, Canada",
+        "time": "2026-12-14T23:11:05.510000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 0.53,
+        "place": "28 km SSE of Mossyrock, Washington",
+        "time": "2026-12-14T22:08:07.960000+00:00",
+        "depth_km": 8.92
+      },
+      {
+        "mag": 1.16,
+        "place": "2 km NNW of Oakville, Washington",
+        "time": "2026-12-14T20:04:23.740000+00:00",
+        "depth_km": -0.37
+      },
+      {
+        "mag": 1.1,
+        "place": "14 km W of Skokomish, Washington",
+        "time": "2026-12-14T15:07:57.890000+00:00",
+        "depth_km": 10.93
+      },
+      {
+        "mag": 1.95,
+        "place": "24 km E of Darrington, Washington",
+        "time": "2026-12-14T08:09:56.110000+00:00",
+        "depth_km": 9.04
+      },
+      {
+        "mag": 0.59,
+        "place": "37 km NNE of Amboy, Washington",
+        "time": "2026-12-14T01:05:20.720000+00:00",
+        "depth_km": -1.75
+      },
+      {
+        "mag": 1.75,
+        "place": "14 km S of Princeton, Canada",
+        "time": "2026-12-13T22:51:24.490000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 1.03,
+        "place": "6 km NW of Waterville, Washington",
+        "time": "2026-12-13T22:08:37.900000+00:00",
+        "depth_km": 2.19
+      },
+      {
+        "mag": 1.32,
+        "place": "14 km ENE of Tanner, Washington",
+        "time": "2026-12-13T14:49:15.100000+00:00",
+        "depth_km": 85.23
+      },
+      {
+        "mag": 0.58,
+        "place": "2 km SSW of Erlands Point-Kitsap Lake, Washington",
+        "time": "2026-12-13T11:23:33.950000+00:00",
+        "depth_km": 19.38
+      },
+      {
+        "mag": 1.03,
+        "place": "27 km SSW of Packwood, Washington",
+        "time": "2026-12-13T07:15:31.020000+00:00",
+        "depth_km": 9.2
+      },
+      {
+        "mag": 0.25,
+        "place": "37 km NNE of Amboy, Washington",
+        "time": "2026-12-12T22:19:18.560000+00:00",
+        "depth_km": -1.81
+      },
+      {
+        "mag": 0.13,
+        "place": "38 km NNE of Amboy, Washington",
+        "time": "2026-12-12T20:43:51.810000+00:00",
+        "depth_km": 5.43
+      },
+      {
+        "mag": 1.13,
+        "place": "2 km WSW of Burien, Washington",
+        "time": "2026-12-12T20:25:10.300000+00:00",
+        "depth_km": 25.14
+      },
+      {
+        "mag": 1.01,
+        "place": "3 km E of Oak Harbor, Washington",
+        "time": "2026-12-12T15:31:23.360000+00:00",
+        "depth_km": 23.63
+      },
+      {
+        "mag": 0.44,
+        "place": "26 km ENE of Ashford, Washington",
+        "time": "2026-12-12T13:41:43.030000+00:00",
+        "depth_km": -0.69
+      },
+      {
+        "mag": 0.97,
+        "place": "15 km NE of Ashford, Washington",
+        "time": "2026-12-12T08:42:04.250000+00:00",
+        "depth_km": 9.78
+      },
+      {
+        "mag": 1.9,
+        "place": "7 km NNW of Kingston, Washington",
+        "time": "2026-12-12T05:55:10.040000+00:00",
+        "depth_km": 25.79
+      },
+      {
+        "mag": 0.89,
+        "place": "9 km NE of Snoqualmie, Washington",
+        "time": "2026-12-12T05:50:36.740000+00:00",
+        "depth_km": 7.81
+      },
+      {
+        "mag": 2.16,
+        "place": "5 km ENE of Camano, Washington",
+        "time": "2026-12-11T23:12:56.180000+00:00",
+        "depth_km": 30.48
+      },
+      {
+        "mag": 1.91,
+        "place": "11 km S of Princeton, Canada",
+        "time": "2026-12-11T22:41:00.560000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 1.25,
+        "place": "2 km NE of Duvall, Washington",
+        "time": "2026-12-11T22:20:25.360000+00:00",
+        "depth_km": 9.3
+      },
+      {
+        "mag": 1.53,
+        "place": "13 km WSW of Nile, Washington",
+        "time": "2026-12-11T21:52:07.080000+00:00",
+        "depth_km": 8.65
+      },
+      {
+        "mag": 1.39,
+        "place": "7 km SSW of Cosmopolis, Washington",
+        "time": "2026-12-11T21:30:43.800000+00:00",
+        "depth_km": -0.08
+      },
+      {
+        "mag": 1.54,
+        "place": "1 km ENE of Enetai, Washington",
+        "time": "2026-12-11T14:11:47.200000+00:00",
+        "depth_km": 24.7
+      },
+      {
+        "mag": 1.47,
+        "place": "5 km SE of Kingston, Washington",
+        "time": "2026-12-11T13:40:52.080000+00:00",
+        "depth_km": 25.22
+      },
+      {
+        "mag": 1.73,
+        "place": "7 km N of North Sultan, Washington",
+        "time": "2026-12-11T06:25:42.060000+00:00",
+        "depth_km": 10.16
+      },
+      {
+        "mag": 1.55,
+        "place": "1 km SSW of Navy Yard City, Washington",
+        "time": "2026-12-11T04:43:25.700000+00:00",
+        "depth_km": 21.25
+      },
+      {
+        "mag": 1.32,
+        "place": "2 km SW of Kapowsin, Washington",
+        "time": "2026-12-11T00:02:38.980000+00:00",
+        "depth_km": -0.48
+      },
+      {
+        "mag": 1.94,
+        "place": "13 km S of Princeton, Canada",
+        "time": "2026-12-10T23:20:47.670000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 1.51,
+        "place": "30 km S of Mossyrock, Washington",
+        "time": "2026-12-10T16:36:57.430000+00:00",
+        "depth_km": 11.88
+      },
+      {
+        "mag": 2.33,
+        "place": "6 km NNW of Kingston, Washington",
+        "time": "2026-12-10T02:29:54.660000+00:00",
+        "depth_km": 25.36
+      },
+      {
+        "mag": 1.03,
+        "place": "31 km NNE of Amboy, Washington",
+        "time": "2026-12-10T00:01:15.120000+00:00",
+        "depth_km": 11.41
+      },
+      {
+        "mag": 0.49,
+        "place": "12 km NE of Ashford, Washington",
+        "time": "2026-12-09T22:10:06.620000+00:00",
+        "depth_km": 10.48
+      },
+      {
+        "mag": 1.48,
+        "place": "2 km S of Keyport, Washington",
+        "time": "2026-12-09T22:03:09.060000+00:00",
+        "depth_km": 4.8
+      },
+      {
+        "mag": 1.62,
+        "place": "12 km S of Shelton, Washington",
+        "time": "2026-12-09T20:29:49.470000+00:00",
+        "depth_km": -0.06
+      },
+      {
+        "mag": 2.04,
+        "place": "4 km SSW of Kendall, Washington",
+        "time": "2026-12-09T06:36:20.980000+00:00",
+        "depth_km": 12.25
+      },
+      {
+        "mag": 0.68,
+        "place": "21 km S of Mossyrock, Washington",
+        "time": "2026-12-08T20:53:36.170000+00:00",
+        "depth_km": 6.23
+      },
+      {
+        "mag": 1.25,
+        "place": "5 km N of Anacortes, Washington",
+        "time": "2026-12-08T12:36:49.080000+00:00",
+        "depth_km": 15.62
+      },
+      {
+        "mag": 1.99,
+        "place": "23 km SSE of Mossyrock, Washington",
+        "time": "2026-12-08T08:10:52.310000+00:00",
+        "depth_km": 13.05
+      },
+      {
+        "mag": 1.33,
+        "place": "23 km SSE of Mossyrock, Washington",
+        "time": "2026-12-08T08:10:11.620000+00:00",
+        "depth_km": 13.18
+      },
+      {
+        "mag": 0.83,
+        "place": "23 km ENE of Ashford, Washington",
+        "time": "2026-12-08T01:38:08.230000+00:00",
+        "depth_km": 0.67
+      },
+      {
+        "mag": 1.95,
+        "place": "10 km S of Princeton, Canada",
+        "time": "2026-12-07T22:17:04.270000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 0.23,
+        "place": "39 km NE of Amboy, Washington",
+        "time": "2026-12-07T20:18:14.910000+00:00",
+        "depth_km": 6.14
+      },
+      {
+        "mag": 1.04,
+        "place": "11 km NE of Abbotsford, Canada",
+        "time": "2026-12-07T20:08:50.210000+00:00",
+        "depth_km": -0.42
+      },
+      {
+        "mag": 0.82,
+        "place": "22 km SSE of Mossyrock, Washington",
+        "time": "2026-12-07T19:56:56.460000+00:00",
+        "depth_km": 12.44
+      },
+      {
+        "mag": 2.45,
+        "place": "23 km SSE of Mossyrock, Washington",
+        "time": "2026-12-07T19:40:19.660000+00:00",
+        "depth_km": 12.8
+      },
+      {
+        "mag": 0.42,
+        "place": "24 km SSE of Mossyrock, Washington",
+        "time": "2026-12-07T18:45:56.710000+00:00",
+        "depth_km": 13.09
+      },
+      {
+        "mag": 1.78,
+        "place": "23 km SSE of Mossyrock, Washington",
+        "time": "2026-12-07T18:35:08.780000+00:00",
+        "depth_km": 12.85
+      },
+      {
+        "mag": 0.04,
+        "place": "38 km NNE of Amboy, Washington",
+        "time": "2026-12-07T15:21:10.320000+00:00",
+        "depth_km": 5.85
+      },
+      {
+        "mag": 1.69,
+        "place": "4 km ESE of Carnation, Washington",
+        "time": "2026-12-07T14:40:17.960000+00:00",
+        "depth_km": 18.37
+      },
+      {
+        "mag": 0.06,
+        "place": "38 km NNE of Amboy, Washington",
+        "time": "2026-12-07T12:34:19.360000+00:00",
+        "depth_km": 2.24
+      },
+      {
+        "mag": 1.63,
+        "place": "2 km WNW of Burien, Washington",
+        "time": "2026-12-07T07:52:00.030000+00:00",
+        "depth_km": 27.23
+      },
+      {
+        "mag": 0.28,
+        "place": "3 km SW of Entiat, Washington",
+        "time": "2026-12-07T03:26:22.020000+00:00",
+        "depth_km": 3.58
+      },
+      {
+        "mag": 1.04,
+        "place": "28 km N of Amanda Park, Washington",
+        "time": "2026-12-07T02:40:03.520000+00:00",
+        "depth_km": 3.56
+      },
+      {
+        "mag": 1.49,
+        "place": "3 km SE of Birch Bay, Washington",
+        "time": "2026-12-07T00:16:46.070000+00:00",
+        "depth_km": 19.86
+      },
+      {
+        "mag": 0.76,
+        "place": "28 km N of Amanda Park, Washington",
+        "time": "2026-12-06T23:31:25.210000+00:00",
+        "depth_km": -0.71
+      },
+      {
+        "mag": 2.05,
+        "place": "14 km S of Princeton, Canada",
+        "time": "2026-12-06T22:14:51.360000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 0.4,
+        "place": "16 km NNE of Ashford, Washington",
+        "time": "2026-12-06T21:58:18.940000+00:00",
+        "depth_km": 9.41
+      },
+      {
+        "mag": 1.37,
+        "place": "5 km ESE of Carnation, Washington",
+        "time": "2026-12-06T20:44:57.330000+00:00",
+        "depth_km": 19.73
+      },
+      {
+        "mag": 0.35,
+        "place": "14 km NNE of Ashford, Washington",
+        "time": "2026-12-06T12:03:22.650000+00:00",
+        "depth_km": 3.29
+      },
+      {
+        "mag": 0.4,
+        "place": "16 km NNE of Ashford, Washington",
+        "time": "2026-12-06T00:15:06.610000+00:00",
+        "depth_km": 12.96
+      },
+      {
+        "mag": 0.29,
+        "place": "22 km ENE of Ashford, Washington",
+        "time": "2026-12-05T18:08:55.650000+00:00",
+        "depth_km": 0.99
+      },
+      {
+        "mag": 0.55,
+        "place": "32 km S of Morton, Washington",
+        "time": "2026-12-05T09:49:58.400000+00:00",
+        "depth_km": 2.62
+      },
+      {
+        "mag": 1.16,
+        "place": "5 km SW of Acme, Washington",
+        "time": "2026-12-05T09:10:50.480000+00:00",
+        "depth_km": 12.99
+      },
+      {
+        "mag": 0.73,
+        "place": "7 km WSW of Packwood, Washington",
+        "time": "2026-12-05T08:06:14.830000+00:00",
+        "depth_km": 12.87
+      },
+      {
+        "mag": 1.33,
+        "place": "7 km WSW of Packwood, Washington",
+        "time": "2026-12-05T07:58:39.680000+00:00",
+        "depth_km": 11.13
+      },
+      {
+        "mag": 1.34,
+        "place": "34 km NE of Amboy, Washington",
+        "time": "2026-12-04T22:42:12.950000+00:00",
+        "depth_km": 8.34
+      },
+      {
+        "mag": 1.23,
+        "place": "11 km ENE of Mission, Canada",
+        "time": "2026-12-04T21:59:35.720000+00:00",
+        "depth_km": -0.8
+      },
+      {
+        "mag": 1.52,
+        "place": "15 km SSE of Morton, Washington",
+        "time": "2026-12-04T21:25:21.390000+00:00",
+        "depth_km": -0.8
+      },
+      {
+        "mag": 1.91,
+        "place": "15 km S of Princeton, Canada",
+        "time": "2026-12-04T17:23:29.620000+00:00",
+        "depth_km": -0.49
+      },
+      {
+        "mag": 1.06,
+        "place": "15 km SW of Conconully, Washington",
+        "time": "2026-12-04T16:32:25.610000+00:00",
+        "depth_km": 4.18
+      },
+      {
+        "mag": 1.2,
+        "place": "14 km E of Lake Marcel-Stillwater, Washington",
+        "time": "2026-12-04T16:24:02.370000+00:00",
+        "depth_km": 17.23
+      },
+      {
+        "mag": 1.31,
+        "place": "1 km NW of Algona, Washington",
+        "time": "2026-12-04T08:12:26.580000+00:00",
+        "depth_km": 17.03
+      },
+      {
+        "mag": 1.24,
+        "place": "5 km NNE of Abbotsford, Canada",
+        "time": "2026-12-04T08:02:08.200000+00:00",
+        "depth_km": 3.54
+      },
+      {
+        "mag": 0.78,
+        "place": "1 km NNE of Shoreline, Washington",
+        "time": "2026-12-04T05:40:28.580000+00:00",
+        "depth_km": 24.39
+      },
+      {
+        "mag": 1.1,
+        "place": "7 km SSE of Coupeville, Washington",
+        "time": "2026-12-04T05:14:45.320000+00:00",
+        "depth_km": 27.37
+      },
+      {
+        "mag": 1.54,
+        "place": "8 km SSW of Chilliwack, Canada",
+        "time": "2026-12-04T00:01:29.870000+00:00",
+        "depth_km": -0.71
+      },
+      {
+        "mag": 1.33,
+        "place": "8 km ENE of Duvall, Washington",
+        "time": "2026-12-03T16:23:19.940000+00:00",
+        "depth_km": 12.55
+      },
+      {
+        "mag": 1.14,
+        "place": "24 km N of Trout Lake, Washington",
+        "time": "2026-12-03T14:48:03.280000+00:00",
+        "depth_km": -0.05
+      },
+      {
+        "mag": 1.33,
+        "place": "3 km SW of Quilcene, Washington",
+        "time": "2026-12-03T11:06:49.660000+00:00",
+        "depth_km": 21.62
+      },
+      {
+        "mag": 0.33,
+        "place": "38 km NNE of Amboy, Washington",
+        "time": "2026-12-03T04:19:13.070000+00:00",
+        "depth_km": 6.1
+      },
+      {
+        "mag": -0.07,
+        "place": "15 km NNE of Ashford, Washington",
+        "time": "2026-12-03T03:47:46.340000+00:00",
+        "depth_km": 10.9
+      },
+      {
+        "mag": 0.56,
+        "place": "32 km NNE of Amboy, Washington",
+        "time": "2026-12-02T22:14:53.710000+00:00",
+        "depth_km": 12.09
+      },
+      {
+        "mag": 1.8,
+        "place": "13 km S of Princeton, Canada",
+        "time": "2026-12-02T21:11:27.620000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 1.25,
+        "place": "20 km NNE of Trout Lake, Washington",
+        "time": "2026-12-02T20:36:17.510000+00:00",
+        "depth_km": -1.14
+      },
+      {
+        "mag": 0.66,
+        "place": "12 km NNE of Ashford, Washington",
+        "time": "2026-12-02T08:21:29.700000+00:00",
+        "depth_km": 6.53
+      },
+      {
+        "mag": 0.29,
+        "place": "22 km ENE of Ashford, Washington",
+        "time": "2026-12-02T07:13:32.880000+00:00",
+        "depth_km": 0.22
+      },
+      {
+        "mag": 1.23,
+        "place": "2 km WNW of Silvana, Washington",
+        "time": "2026-12-01T23:03:39.730000+00:00",
+        "depth_km": 16.96
+      },
+      {
+        "mag": 1.29,
+        "place": "6 km NE of Fall City, Washington",
+        "time": "2026-12-01T20:17:44.190000+00:00",
+        "depth_km": 15.48
+      },
+      {
+        "mag": 1.06,
+        "place": "8 km NE of Oak Bay, Canada",
+        "time": "2026-12-01T13:48:36.510000+00:00",
+        "depth_km": 43.2
+      },
+      {
+        "mag": 0.64,
+        "place": "38 km NNE of Amboy, Washington",
+        "time": "2026-12-01T09:29:46.900000+00:00",
+        "depth_km": 5.85
+      },
+      {
+        "mag": 1.08,
+        "place": "4 km E of Mossyrock, Washington",
+        "time": "2026-12-01T07:46:31.090000+00:00",
+        "depth_km": 21
+      },
+      {
+        "mag": 0.04,
+        "place": "4 km NE of Ashford, Washington",
+        "time": "2026-11-30T22:37:57.940000+00:00",
+        "depth_km": 0.08
+      },
+      {
+        "mag": 1.97,
+        "place": "10 km S of Princeton, Canada",
+        "time": "2026-11-30T21:41:26.240000+00:00",
+        "depth_km": -0.36
+      },
+      {
+        "mag": 0.8,
+        "place": "9 km E of Abbotsford, Canada",
+        "time": "2026-11-30T20:37:38.260000+00:00",
+        "depth_km": -0.68
+      },
+      {
+        "mag": 0.86,
+        "place": "37 km NNE of Amboy, Washington",
+        "time": "2026-11-30T12:04:20.920000+00:00",
+        "depth_km": 2.45
+      },
+      {
+        "mag": 1.39,
+        "place": "2 km WSW of Wilderness Rim, Washington",
+        "time": "2026-11-29T21:43:50.290000+00:00",
+        "depth_km": 20.14
+      },
+      {
+        "mag": 0.23,
+        "place": "17 km SSE of Carbonado, Washington",
+        "time": "2026-11-29T13:43:00.530000+00:00",
+        "depth_km": 12.01
+      },
+      {
+        "mag": 0.49,
+        "place": "12 km WSW of Entiat, Washington",
+        "time": "2026-11-29T08:52:39.130000+00:00",
+        "depth_km": 5.84
+      },
+      {
+        "mag": 0.94,
+        "place": "17 km SSW of Nile, Washington",
+        "time": "2026-11-29T06:04:30.010000+00:00",
+        "depth_km": 9.15
+      },
+      {
+        "mag": 0.57,
+        "place": "37 km NNE of Amboy, Washington",
+        "time": "2026-11-29T03:57:49.950000+00:00",
+        "depth_km": 5.21
+      }
+    ],
+    "opensky_aircraft": [
+      {
+        "icao24": "c07e33",
+        "callsign": "ACA567",
+        "lat": 47.6484,
+        "lon": -122.2766,
+        "alt_m": 9083.04,
+        "velocity_ms": 274.2,
+        "dist_km": 3.6
+      },
+      {
+        "icao24": "a40cfc",
+        "callsign": "ASA941",
+        "lat": 47.4631,
+        "lon": -122.3061,
+        "alt_m": null,
+        "velocity_ms": 6.94,
+        "dist_km": 24.3
+      },
+      {
+        "icao24": "a379d3",
+        "callsign": "DAL2572",
+        "lat": 47.438,
+        "lon": -122.3064,
+        "alt_m": null,
+        "velocity_ms": 7.46,
+        "dist_km": 27.0
+      },
+      {
+        "icao24": "a3a509",
+        "callsign": "DAL2449",
+        "lat": 47.4417,
+        "lon": -122.3032,
+        "alt_m": null,
+        "velocity_ms": 0.51,
+        "dist_km": 26.6
+      },
+      {
+        "icao24": "a4b5b6",
+        "callsign": "SKW3435",
+        "lat": 47.7084,
+        "lon": -122.3157,
+        "alt_m": 1524,
+        "velocity_ms": 74.08,
+        "dist_km": 5.2
+      },
+      {
+        "icao24": "a26f6f",
+        "callsign": "SKW3832",
+        "lat": 47.4413,
+        "lon": -122.3031,
+        "alt_m": null,
+        "velocity_ms": 0.64,
+        "dist_km": 26.6
+      },
+      {
+        "icao24": "a5d570",
+        "callsign": "UAL1269",
+        "lat": 47.8526,
+        "lon": -122.3142,
+        "alt_m": 1783.08,
+        "velocity_ms": 75.12,
+        "dist_km": 19.7
+      },
+      {
+        "icao24": "acb824",
+        "callsign": "ASA594",
+        "lat": 47.4466,
+        "lon": -122.3023,
+        "alt_m": null,
+        "velocity_ms": 3.6,
+        "dist_km": 26.0
+      },
+      {
+        "icao24": "a06bb6",
+        "callsign": "N126TS",
+        "lat": 47.4505,
+        "lon": -122.1922,
+        "alt_m": 685.8,
+        "velocity_ms": 69.49,
+        "dist_km": 26.0
+      },
+      {
+        "icao24": "ad727a",
+        "callsign": "ASA9717",
+        "lat": 47.4489,
+        "lon": -122.3003,
+        "alt_m": null,
+        "velocity_ms": 8.75,
+        "dist_km": 25.8
+      },
+      {
+        "icao24": "a89d0a",
+        "callsign": "QXE2222",
+        "lat": 47.5812,
+        "lon": -122.3167,
+        "alt_m": 800.1,
+        "velocity_ms": 73.57,
+        "dist_km": 11.7
+      },
+      {
+        "icao24": "a2b919",
+        "callsign": "ASA612",
+        "lat": 47.4401,
+        "lon": -122.3098,
+        "alt_m": null,
+        "velocity_ms": 13.89,
+        "dist_km": 26.8
+      },
+      {
+        "icao24": "a48307",
+        "callsign": "ABX414",
+        "lat": 47.4482,
+        "lon": -122.455,
+        "alt_m": 1927.86,
+        "velocity_ms": 135.82,
+        "dist_km": 29.5
+      },
+      {
+        "icao24": "a0b846",
+        "callsign": "UAL1801",
+        "lat": 47.6394,
+        "lon": -122.3161,
+        "alt_m": 1150.62,
+        "velocity_ms": 75.11,
+        "dist_km": 6.0
+      },
+      {
+        "icao24": "a891e5",
+        "callsign": "QXE2254",
+        "lat": 47.4469,
+        "lon": -122.3054,
+        "alt_m": null,
+        "velocity_ms": 1.03,
+        "dist_km": 26.0
+      },
+      {
+        "icao24": "a7d68b",
+        "callsign": "N604EM",
+        "lat": 47.865,
+        "lon": -122.1108,
+        "alt_m": 1341.12,
+        "velocity_ms": 110.4,
+        "dist_km": 23.5
+      },
+      {
+        "icao24": "a28812",
+        "callsign": "SKW4124",
+        "lat": 47.4393,
+        "lon": -122.2995,
+        "alt_m": null,
+        "velocity_ms": 4.37,
+        "dist_km": 26.8
+      },
+      {
+        "icao24": "a21ed4",
+        "callsign": "ASA678",
+        "lat": 47.4499,
+        "lon": -122.3063,
+        "alt_m": null,
+        "velocity_ms": 7.2,
+        "dist_km": 25.7
+      },
+      {
+        "icao24": "ac0d21",
+        "callsign": "FDX1223",
+        "lat": 47.4617,
+        "lon": -122.3011,
+        "alt_m": null,
+        "velocity_ms": 0.9,
+        "dist_km": 24.4
+      },
+      {
+        "icao24": "a38141",
+        "callsign": "DAL2880",
+        "lat": 47.4422,
+        "lon": -122.3022,
+        "alt_m": null,
+        "velocity_ms": 0,
+        "dist_km": 26.5
+      },
+      {
+        "icao24": "ad2aea",
+        "callsign": "ASA202",
+        "lat": 47.4552,
+        "lon": -122.3062,
+        "alt_m": null,
+        "velocity_ms": 5.66,
+        "dist_km": 25.1
+      },
+      {
+        "icao24": "a5a11a",
+        "callsign": "ASA1578",
+        "lat": 47.4603,
+        "lon": -122.3179,
+        "alt_m": 106.68,
+        "velocity_ms": 74.08,
+        "dist_km": 24.7
+      },
+      {
+        "icao24": "a6f9b3",
+        "callsign": "DAL2606",
+        "lat": 47.441,
+        "lon": -122.3002,
+        "alt_m": null,
+        "velocity_ms": 0,
+        "dist_km": 26.6
+      },
+      {
+        "icao24": "a12d67",
+        "callsign": "SKW3148",
+        "lat": 47.7748,
+        "lon": -122.3161,
+        "alt_m": 1607.82,
+        "velocity_ms": 74.59,
+        "dist_km": 11.4
+      },
+      {
+        "icao24": "a4b7d7",
+        "callsign": "ASA366",
+        "lat": 47.9229,
+        "lon": -122.288,
+        "alt_m": 2072.64,
+        "velocity_ms": 79.84,
+        "dist_km": 27.2
+      },
+      {
+        "icao24": "a8cfae",
+        "callsign": "QXE2365",
+        "lat": 47.4576,
+        "lon": -122.3062,
+        "alt_m": null,
+        "velocity_ms": 9.26,
+        "dist_km": 24.9
+      },
+      {
+        "icao24": "a817b1",
+        "callsign": "QXE2029",
+        "lat": 47.5209,
+        "lon": -122.3171,
+        "alt_m": 434.34,
+        "velocity_ms": 61.22,
+        "dist_km": 18.1
+      },
+      {
+        "icao24": "a34ae6",
+        "callsign": "DAL2768",
+        "lat": 47.4434,
+        "lon": -122.3056,
+        "alt_m": null,
+        "velocity_ms": 3.6,
+        "dist_km": 26.4
+      },
+      {
+        "icao24": "adbdc1",
+        "callsign": "ASA69",
+        "lat": 47.5875,
+        "lon": -122.729,
+        "alt_m": 4221.48,
+        "velocity_ms": 189.64,
+        "dist_km": 36.5
+      }
+    ],
+    "spc_reports": {
+      "hail": [],
+      "wind": [],
+      "torn": []
+    },
+    "iem_asos_sea": [
+      {
+        "valid": "2026-12-28 02:53",
+        "tmpf": "48.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "SCT"
+      },
+      {
+        "valid": "2026-12-28 03:53",
+        "tmpf": "48.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "SCT"
+      },
+      {
+        "valid": "2026-12-28 04:53",
+        "tmpf": "49.00",
+        "precip_in": "0.00",
+        "gust": "20.00",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 05:53",
+        "tmpf": "49.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 06:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 07:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "OVC"
+      },
+      {
+        "valid": "2026-12-28 08:53",
+        "tmpf": "49.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "OVC"
+      },
+      {
+        "valid": "2026-12-28 09:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "21.00",
+        "sky": "OVC"
+      },
+      {
+        "valid": "2026-12-28 10:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "OVC"
+      },
+      {
+        "valid": "2026-12-28 11:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-28 12:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-28 13:53",
+        "tmpf": "50.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-28 14:53",
+        "tmpf": "51.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-28 15:53",
+        "tmpf": "52.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 16:53",
+        "tmpf": "53.00",
+        "precip_in": "0.00",
+        "gust": "26.00",
+        "sky": "BKN"
+      },
+      {
+        "valid": "2026-12-28 17:53",
+        "tmpf": "54.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "SCT"
+      },
+      {
+        "valid": "2026-12-28 18:53",
+        "tmpf": "53.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 19:53",
+        "tmpf": "54.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 20:53",
+        "tmpf": "53.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 21:53",
+        "tmpf": "51.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 22:53",
+        "tmpf": "51.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "FEW"
+      },
+      {
+        "valid": "2026-12-28 23:53",
+        "tmpf": "51.00",
+        "precip_in": "0.00",
+        "gust": "M",
+        "sky": "SCT"
+      },
+      {
+        "valid": "2026-12-29 00:53",
+        "tmpf": "49.00",
+        "precip_in": "T",
+        "gust": "M",
+        "sky": "OVC"
+      },
+      {
+        "valid": "2026-12-29 01:53",
+        "tmpf": "47.00",
+        "precip_in": "T",
+        "gust": "M",
+        "sky": "BKN"
+      }
+    ],
+    "airnow": {
+      "retired": "AirNow API retired 2026-10-01; AQ covered by openaq + purpleair"
+    },
+    "openaq": [
+      {
+        "name": "Seattle-10th & Welle",
+        "id": 931,
+        "measurements": [
+          {
+            "param": null,
+            "value": 0.3,
+            "unit": null,
+            "time": {
+              "utc": "2026-12-29T02:00:00Z",
+              "local": "2026-12-28T18:00:00-08:00"
+            }
+          },
+          {
+            "param": null,
+            "value": 0.0238,
+            "unit": null,
+            "time": {
+              "utc": "2026-12-29T02:00:00Z",
+              "local": "2026-12-28T18:00:00-08:00"
+            }
+          },
+          {
+            "param": null,
+            "value": 6.2,
+            "unit": null,
+            "time": {
+              "utc": "2026-12-29T02:00:00Z",
+              "local": "2026-12-28T18:00:00-08:00"
+            }
+          },
+          {
+            "param": null,
+            "value": 2.9,
+            "unit": null,
+            "time": {
+              "utc": "2025-09-16T20:00:00Z",
+              "local": "2025-09-16T13:00:00-07:00"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Issaquah-Lake Sammam",
+        "id": 1086,
+        "measurements": [
+          {
+            "param": null,
+            "value": 0.003,
+            "unit": null,
+            "time": {
+              "utc": "2026-10-07T17:00:00Z",
+              "local": "2026-10-07T10:00:00-07:00"
+            }
+          },
+          {
+            "param": null,
+            "value": 0.7,
+            "unit": null,
+            "time": {
+              "utc": "2024-06-26T20:00:00Z",
+              "local": "2024-06-26T13:00:00-07:00"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Bellevue-Bellevue Wa",
+        "id": 1507,
+        "measurements": [
+          {
+            "param": null,
+            "value": 0.2,
+            "unit": null,
+            "time": {
+              "utc": "2017-05-12T23:00:00Z",
+              "local": "2017-05-12T16:00:00-07:00"
+            }
+          }
+        ]
+      }
+    ],
+    "purpleair": [
+      {
+        "name": "Ballard",
+        "pm25": 2.7,
+        "lat": 47.666977,
+        "lon": -122.39336
+      },
+      {
+        "name": "Enatai",
+        "pm25": 3.8,
+        "lat": 47.588516,
+        "lon": -122.19914
+      },
+      {
+        "name": "Capitol Hill",
+        "pm25": 1.7,
+        "lat": 47.622494,
+        "lon": -122.32386
+      },
+      {
+        "name": "Brier",
+        "pm25": 2.6,
+        "lat": 47.78032,
+        "lon": -122.27999
+      },
+      {
+        "name": "Zeckendorff",
+        "pm25": 1.8,
+        "lat": 47.62796,
+        "lon": -122.32161
+      },
+      {
+        "name": "Queen Anne",
+        "pm25": 1.5,
+        "lat": 47.630653,
+        "lon": -122.35243
+      },
+      {
+        "name": "2nd Floor Apartment",
+        "pm25": 3.8,
+        "lat": 47.558445,
+        "lon": -122.38739
+      },
+      {
+        "name": "Tralfamador",
+        "pm25": 3.2,
+        "lat": 47.78342,
+        "lon": -122.12237
+      },
+      {
+        "name": "N Green Lake",
+        "pm25": 9.8,
+        "lat": 47.691574,
+        "lon": -122.33744
+      },
+      {
+        "name": "Aviation Heights",
+        "pm25": 3.0,
+        "lat": 47.686047,
+        "lon": -122.26751
+      },
+      {
+        "name": "UWCEER Lab 2",
+        "pm25": 3.1,
+        "lat": 47.687256,
+        "lon": -122.192505
+      },
+      {
+        "name": "Isenguard",
+        "pm25": 1.0,
+        "lat": 47.60599,
+        "lon": -122.05197
+      },
+      {
+        "name": "Phinney Ridge Pea Patch",
+        "pm25": 4.0,
+        "lat": 47.672394,
+        "lon": -122.36018
+      },
+      {
+        "name": "Kitchen",
+        "pm25": 0.0,
+        "lat": 47.546772,
+        "lon": -122.20998
+      },
+      {
+        "name": "Bryant Air - Wally!!!!!",
+        "pm25": 2.1,
+        "lat": 47.67582,
+        "lon": -122.29023
+      },
+      {
+        "name": "Woodridge",
+        "pm25": 3.1,
+        "lat": 47.59245,
+        "lon": -122.174736
+      },
+      {
+        "name": "Sprague's Addition",
+        "pm25": 2.7,
+        "lat": 47.823856,
+        "lon": -122.223495
+      },
+      {
+        "name": "Patrick",
+        "pm25": 2.9,
+        "lat": 47.58253,
+        "lon": -122.399605
+      },
+      {
+        "name": "Shilshole Vista",
+        "pm25": 3.6,
+        "lat": 47.678375,
+        "lon": -122.403595
+      },
+      {
+        "name": "Capitol Hill",
+        "pm25": 2.6,
+        "lat": 47.63501,
+        "lon": -122.31903
+      }
+    ],
+    "firms_fires": [],
+    "ncei_prcp": [
+      {
+        "date": "2026-12-22",
+        "prcp_mm": 0.0
+      },
+      {
+        "date": "2026-12-23",
+        "prcp_mm": 10.4
+      },
+      {
+        "date": "2026-12-24",
+        "prcp_mm": 18.5
+      },
+      {
+        "date": "2026-12-25",
+        "prcp_mm": 2.5
+      }
+    ],
+    "glm_lightning": {
+      "files": 3,
+      "window_utc": [
+        "s20263630245200",
+        "s20263630246000"
+      ],
+      "flashes_within_150km": 0,
+      "nearest_km": null,
+      "flash_energy_max": 1.8552776502589463e-12
+    },
+    "mrms_reflectivity": {
+      "product": "MergedReflectivityQCComposite_00.50",
+      "file": "MRMS_MergedReflectivityQCComposite_00.50_20261229-024437.grib2.gz",
+      "value": 27.0,
+      "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
+      "valid_utc": "2026-12-29T02:44:00"
+    },
+    "opensky_auth_token": "ok"
+  }
+}
