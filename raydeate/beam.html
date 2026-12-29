@@ -88,9 +88,13 @@ void main(){
     }
   }
 
-  // unsquare the flux: sqrt(flux^2) -> linear Z, normalised (31.5 dBZ -> 1)
+  // square the flux -> infrasound->audible transfer -> sqrt of the result for rendering
   float flux = pow(10.0, clamp(dbz, 0.0, 60.0) / 10.0);
-  float amp = clamp(sqrt(flux * flux) / 1.4e3, 0.0, 1.0);
+  float fluxSq = flux * flux;
+  float fInfra = 1.0 / 276.0;
+  float fAud = fInfra * pow(2.0, 15.0) * (1.0 + 8.0 * (h / hMax));
+  float transferred = fluxSq * (fAud / 1000.0);
+  float amp = clamp(sqrt(transferred) / 1.4e3, 0.0, 1.0);
   float x = (uv.x - 0.5) * aspect;
   float width = 0.05 + 0.11 * amp;
   float beam = exp(-(x * x) / (width * width)) * amp;
