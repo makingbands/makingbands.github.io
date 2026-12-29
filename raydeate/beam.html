@@ -88,8 +88,9 @@ void main(){
     }
   }
 
+  // unsquare the flux: sqrt(flux^2) -> linear Z, normalised (31.5 dBZ -> 1)
   float flux = pow(10.0, clamp(dbz, 0.0, 60.0) / 10.0);
-  float amp = clamp((flux * flux) / 1e5, 0.0, 1.0);   // squared reflectivity flux
+  float amp = clamp(sqrt(flux * flux) / 1.4e3, 0.0, 1.0);
   float x = (uv.x - 0.5) * aspect;
   float width = 0.05 + 0.11 * amp;
   float beam = exp(-(x * x) / (width * width)) * amp;
@@ -101,7 +102,11 @@ void main(){
   vec3 warm = vec3(1.0, 0.55, 0.2);
   vec3 col = mix(cold, warm, clamp((zdr + 1.0) / 4.0, 0.0, 1.0));
 
-  float flick = 0.9 + 0.1 * sin(u_time * 4.0 + h * 8.0);
+  // frequency transfer: infrasound (1/276 Hz scan cycle) lifted into the audible band
+  float fInfra = 1.0 / 276.0;
+  float fAud = fInfra * pow(2.0, 15.0) * (1.0 + 8.0 * (h / hMax));   // ~118 Hz -> ~1 kHz
+  float fVis = fAud / 200.0;
+  float flick = 0.9 + 0.1 * sin(u_time * fVis * 6.2831853 + h * 8.0);
   vec3 outc = col * beam * flick + vec3(1.0) * core * 0.9;
 
   // subtle scanline background
