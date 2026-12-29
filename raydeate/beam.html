@@ -164,6 +164,13 @@ void main(){
   float wLine = smoothstep(0.0035, 0.0, abs(uv.y - yW));
   outc += vec3(0.5, 0.85, 1.0) * wLine * 0.9;
 
+  // FFT view of the difference waveform: the signal chirp fAud(h) vs the 20 kHz reference
+  float fAxis = pow(10.0, 1.0 + 3.3 * uv.x);          // 10 Hz .. ~20 kHz log axis
+  float lSig  = exp(-pow((log(fAxis) - log(fAud)) / 0.12, 2.0));
+  float lRef  = exp(-pow((log(fAxis) - log(20000.0)) / 0.12, 2.0));
+  float strip = smoothstep(0.02, 0.03, uv.y) * smoothstep(0.24, 0.23, uv.y);
+  outc += (vec3(0.5, 0.9, 1.0) * lSig + vec3(1.0, 0.5, 0.9) * lRef) * strip * 0.8;
+
   // horizon / ground: sea level h=0, antenna height 0.196 km
   float below = step(h, 0.196);
   outc = mix(outc, vec3(0.03, 0.05, 0.09), below * 0.92);
