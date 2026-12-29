@@ -3,10 +3,10 @@
  *
  * Copyright (c) 2026 makingbands. All rights reserved.
  *
- * PROPRIETARY — NOT OPEN SOURCE, NOT FREE TO REUSE.
- * No permission is granted to copy, modify, distribute, sublicense, or use
- * this file, in whole or in part, outside makingbands projects without prior
- * written permission. Unauthorised use is prohibited.
+ * PROPRIETARY — NOT OPEN SOURCE. NOT FREE TO REUSE, DOWNLOAD OR REDISTRIBUTE.
+ * No permission is granted to copy, modify, download, distribute, redistribute,
+ * sublicense, or use this file, in whole or in part, outside makingbands
+ * projects without prior written permission. Unauthorised use is prohibited.
  *
  * Usage:
  *   <table data-action="query-table" data-table-name="sensors">...</table>
