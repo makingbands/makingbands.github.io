@@ -179,7 +179,7 @@ const uS2 = gl.getUniformLocation(prog, 'u_s2');
 const uAct = gl.getUniformLocation(prog, 'u_act');
 const uZoom = gl.getUniformLocation(prog, 'u_zoom');
 const uPan = gl.getUniformLocation(prog, 'u_pan');
-let zoom = 5.0, panX = 0.0, panY = 0.0;
+let zoom = 1.618, panX = 0.0, panY = 0.0;
 const CYCLE_S = 276;  // VCP 212 volume scan 4.6 min; 12 tilts ≈ 23 s each
 const out = document.getElementById('out');
 let liveDbz = null;
@@ -252,7 +252,7 @@ c.addEventListener('pointermove', (e) => {
   lastX = e.clientX; lastY = e.clientY;
 });
 c.addEventListener('pointerup', (e) => { dragging = false; c.style.cursor = 'grab'; });
-c.addEventListener('dblclick', () => { zoom = 5.0; panX = 0; panY = 0; });
+c.addEventListener('dblclick', () => { zoom = 1.618; panX = 0; panY = 0; });
 resize(); setCol(); requestAnimationFrame(frame);
 
 fetch('./live_trace.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
