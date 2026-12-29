@@ -63,7 +63,7 @@ uniform vec4 u_s2[16];
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
   float aspect = u_res.x / u_res.y;
-  float hMax = 5.0;
+  float hMax = 9.0;
   float h = uv.y * hMax;
 
   float dbz = -99.0, zdr = 0.0, rho = 0.0;
