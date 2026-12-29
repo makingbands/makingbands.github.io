@@ -90,6 +90,14 @@ pops a dropdown of matching column names (blue) and SQL keywords/aggregates
 (grey). `ArrowUp`/`ArrowDown` move, `Enter`/`Tab` inserts, `Escape` closes.
 Inside single quotes it stays quiet so string literals aren't disturbed.
 
+## Correlation insights
+
+After the table is loaded, the module computes Pearson correlations between
+every pair of numeric columns (≥3 non-null pairs, |r| ≥ 0.45). Matching pairs
+appear as clickable chips under the omnibox — `colA ↔ colB — Strong positive
+linear relationship (n=35) (r = 0.91)`. Clicking one loads its query into the
+omnibox and runs it (`SELECT colA, colB FROM table … ORDER BY colA DESC`).
+
 ## Programmatic API
 
 ```js

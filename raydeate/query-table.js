@@ -155,6 +155,52 @@ function renderRows(table, arrowTable, maxRows = 500) {
   tbody.appendChild(frag);
 }
 
+function pearsonJS(xs, ys) {
+  const n = xs.length;
+  if (n < 3) return null;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, dx = 0, dy = 0;
+  for (let i = 0; i < n; i++) {
+    const a = xs[i] - mx, b = ys[i] - my;
+    num += a * b; dx += a * a; dy += b * b;
+  }
+  if (dx === 0 || dy === 0) return null;
+  return num / Math.sqrt(dx * dy);
+}
+
+function buildInsights(columns, rows) {
+  const numeric = [];
+  for (const c of columns) {
+    const vals = rows.map((r) => r[c.name]).filter((v) => v !== null && v !== undefined);
+    if (vals.length >= 3 && vals.every((v) => typeof v === 'number')) numeric.push(c.name);
+  }
+  const out = [];
+  for (let i = 0; i < numeric.length; i++) {
+    for (let j = i + 1; j < numeric.length; j++) {
+      const a = numeric[i], b = numeric[j];
+      const xs = [], ys = [];
+      for (const r of rows) {
+        const x = r[a], y = r[b];
+        if (typeof x === 'number' && typeof y === 'number') { xs.push(x); ys.push(y); }
+      }
+      const rv = pearsonJS(xs, ys);
+      if (rv === null || !Number.isFinite(rv) || Math.abs(rv) < 0.45) continue;
+      const dir = rv < 0 ? 'inverse' : 'positive';
+      const word = Math.abs(rv) >= 0.75 ? 'Strong' : 'Moderate';
+      out.push({
+        r: rv,
+        title: `${a} \u2194 ${b}`,
+        summary: `${word} ${dir} linear relationship (n=${xs.length})`,
+        evidence: `r = ${rv.toFixed(2)}`,
+        sql: `SELECT ${a}, ${b} FROM table WHERE ${a} IS NOT NULL AND ${b} IS NOT NULL ORDER BY ${a} DESC`,
+      });
+    }
+  }
+  out.sort((p, q) => Math.abs(q.r) - Math.abs(p.r));
+  return out;
+}
+
 function attachAutocomplete(input, columns) {
   const box = document.createElement('div');
   box.className = 'qt-suggest';
@@ -288,6 +334,27 @@ export async function attachQueryTable(table) {
 
   form.append(input, runBtn, resetBtn);
   wrapper.append(form, meta, errorBox);
+
+  const insights = buildInsights(columns, rows);
+  if (insights.length) {
+    const iBox = document.createElement('div');
+    iBox.className = 'qt-insights';
+    iBox.style.cssText = 'margin:.4rem 0;display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;';
+    const head = document.createElement('div');
+    head.textContent = 'Correlations found in this table (click to load the query into the omnibox):';
+    head.style.color = '#6b7280';
+    iBox.appendChild(head);
+    insights.slice(0, 6).forEach((ins) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qt-insight';
+      b.textContent = ins.title + ' — ' + ins.summary + ' (' + ins.evidence + ')';
+      b.style.cssText = 'text-align:left;font:inherit;padding:.3rem .5rem;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;color:#1e3a8a;';
+      b.addEventListener('click', () => { input.value = ins.sql; input.focus(); run(input.value); });
+      iBox.appendChild(b);
+    });
+    wrapper.append(iBox);
+  }
   table.parentNode?.insertBefore(wrapper, table);
   attachAutocomplete(input, columns);
 
