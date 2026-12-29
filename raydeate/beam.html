@@ -26,6 +26,7 @@
   <label for="sel">month</label>
   <select id="sel"></select>
   <span id="live" style="font-family:ui-monospace,monospace;font-size:.8rem;color:#94a3b8"></span>
+  <span id="cyc" style="font-family:ui-monospace,monospace;font-size:.8rem;color:#4ade80"></span>
 </div>
 <canvas id="c"></canvas>
 <div class="readout" id="out"></div>
@@ -59,6 +60,7 @@ uniform float u_time;
 uniform int u_n;
 uniform vec4 u_s[16];
 uniform vec4 u_s2[16];
+uniform int u_act;
 
 void main(){
   vec2 uv = gl_FragCoord.xy / u_res;
@@ -136,6 +138,13 @@ void main(){
   outc = mix(outc, vec3(1.0, 0.42, 0.72), inside * 0.95);
   outc += vec3(1.0, 0.3, 0.6) * 0.35 * smoothstep(0.02, 0.0, length(qv - vec2(0.0, 0.03))) * (1.0 - inside);
 
+  // active tilt highlight (the sweep currently being scanned)
+  if (u_n > 0 && u_act >= 0 && u_act < u_n) {
+    float hA = u_s[u_act].x;
+    float band = smoothstep(0.06, 0.0, abs(h - hA));
+    outc += vec3(0.35, 1.0, 0.55) * band * 0.5;
+  }
+
   outColor = vec4(outc, 1.0);
 }`;
 
@@ -164,6 +173,8 @@ const uTime = gl.getUniformLocation(prog, 'u_time');
 const uN = gl.getUniformLocation(prog, 'u_n');
 const uS = gl.getUniformLocation(prog, 'u_s');
 const uS2 = gl.getUniformLocation(prog, 'u_s2');
+const uAct = gl.getUniformLocation(prog, 'u_act');
+const CYCLE_S = 276;  // VCP 212 volume scan 4.6 min; 12 tilts ≈ 23 s each
 const out = document.getElementById('out');
 let liveDbz = null;
 
@@ -195,7 +206,17 @@ function resize() {
 window.addEventListener('resize', resize);
 
 function frame(t) {
-  gl.uniform1f(uTime, t * 0.001);
+  const sec = t * 0.001;
+  gl.uniform1f(uTime, sec);
+  const d = DATA[Number(sel.value)];
+  const n = Math.min(16, d.pts.length);
+  const act = n ? Math.floor(((sec % CYCLE_S) / CYCLE_S) * n) : -1;
+  gl.uniform1i(uAct, act);
+  if (document.getElementById('cyc')) {
+    document.getElementById('cyc').textContent =
+      'cycle ' + CYCLE_S + ' s (VCP 212, 12 tilts ≈ ' + (CYCLE_S / Math.max(1, n)).toFixed(0) + ' s each) · ' +
+      'active tilt #' + (act + 1) + '/' + n;
+  }
   if (liveDbz !== null) {
     // live MRMS readout appended to the DOM (not fed into the shader)
     document.getElementById('live').textContent = 'live MRMS ' + liveDbz + ' dBZ';
