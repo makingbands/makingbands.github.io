@@ -29,7 +29,7 @@
 </div>
 <canvas id="c"></canvas>
 <div class="readout" id="out"></div>
-<div class="legend">▲ pink triangle = your apartment (the sampled point) — the column is at 47.6792, −122.2614. Beam width/brightness scales with column max dBZ per tilt; the white specular core sharpens as rhoHV→1; hue warms with positive ZDR (rain/ice vs pure liquid).</div>
+<div class="legend">🟡 yellow dot/mast = KATX antenna (48.1946, −122.4957 · 59.9 km NNW). ▲ pink triangle = your apartment (the sampled point) — the column is at 47.6792, −122.2614. Beam width/brightness scales with column max dBZ per tilt; the white specular core sharpens as rhoHV→1; hue warms with positive ZDR (rain/ice vs pure liquid).</div>
 <div class="foot">Source: NOAA/NWS NEXRAD Level II (KATX) via gcp-public-data-nexrad-l2. <a href="./index.html">← report index</a> · <a href="./waveform.html">waveform</a></div>
 
 <script>
@@ -114,6 +114,15 @@ void main(){
   // beam edges only where the beam actually has signal
   float rayAmp = 0.35 + 0.65 * amp;
   outc += vec3(0.25, 1.0, 0.65) * rayLine * 0.55 * rayAmp;
+
+  // KATX antenna marker (left edge = the radar, 59.9 km NNW of the point)
+  vec2 ant = vec2(xL + 0.02, 0.018);
+  float antD = length(Q - ant);
+  float antGlow = smoothstep(0.035, 0.0, antD);
+  outc += vec3(1.0, 0.85, 0.3) * antGlow;
+  // little mast
+  float mast = (abs(Q.x - ant.x) < 0.004 && Q.y > ant.y && Q.y < ant.y + 0.09) ? 1.0 : 0.0;
+  outc += vec3(1.0, 0.85, 0.3) * mast * 0.8;
 
   // apartment marker: triangle at the column base (the sampled point)
   vec2 aP = vec2(0.0, 0.055);
