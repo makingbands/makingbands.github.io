@@ -1,21 +1,21 @@
 {
-  "ts": "2026-12-30T16:59:21+00:00",
+  "ts": "2026-12-30T17:10:19+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-165835.grib2.gz",
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-170837.grib2.gz",
     "value": -99.0,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2026-12-30T16:58:00"
+    "valid_utc": "2026-12-30T17:08:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2026-12-30T16:58:00Z",
-      "2026-12-30T16:58:40Z"
+      "2026-12-30T17:08:40Z",
+      "2026-12-30T17:09:20Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 1.7562780656871224e-12
+    "flash_energy_max": 2.547418179177363e-11
   },
   "alerts": [
     {
