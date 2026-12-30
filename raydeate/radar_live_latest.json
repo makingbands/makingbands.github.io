@@ -1,21 +1,21 @@
 {
-  "ts": "2026-12-30T19:50:51+00:00",
+  "ts": "2026-12-30T20:01:52+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-194838.grib2.gz",
-    "value": 18.0,
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-200039.grib2.gz",
+    "value": 16.5,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2026-12-30T19:48:00"
+    "valid_utc": "2026-12-30T20:00:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2026-12-30T19:49:40Z",
-      "2026-12-30T19:50:20Z"
+      "2026-12-30T20:00:40Z",
+      "2026-12-30T20:01:20Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 6.835258054005422e-12
+    "flash_energy_max": 3.002839405082114e-13
   },
   "alerts": [
     {
@@ -25,61 +25,7 @@
       "headline": "Coastal Flood Advisory issued December 30 at 6:49AM PST until December 30 at 1:00PM PST by NWS Seattle WA"
     }
   ],
-  "metar": [
-    {
-      "station": "KAWO",
-      "time": "2026-12-30T19:00:00.000Z",
-      "temp_c": 5,
-      "dewp_c": 5,
-      "wind_dir": 0,
-      "wind_kt": 0,
-      "visibility": "10+",
-      "precip_1h_in": null,
-      "raw": "METAR KAWO 301856Z AUTO 00000KT 10SM CLR 05/05 A2920 RMK AO2 SLP895 T00500050 $"
-    },
-    {
-      "station": "KBFI",
-      "time": "2026-12-30T19:00:00.000Z",
-      "temp_c": 5,
-      "dewp_c": 3.3,
-      "wind_dir": 0,
-      "wind_kt": 0,
-      "visibility": "10+",
-      "precip_1h_in": null,
-      "raw": "METAR KBFI 301853Z 00000KT 10SM SCT105 BKN120 05/03 A2919 RMK AO2 SLP885 T00500033 $"
-    },
-    {
-      "station": "KPAE",
-      "time": "2026-12-30T19:00:00.000Z",
-      "temp_c": 5,
-      "dewp_c": 2.2,
-      "wind_dir": 150,
-      "wind_kt": 5,
-      "visibility": "10+",
-      "precip_1h_in": null,
-      "raw": "METAR KPAE 301853Z 15005KT 10SM CLR 05/02 A2919 RMK AO2 SLP887 T00500022"
-    },
-    {
-      "station": "KSEA",
-      "time": "2026-12-30T19:00:00.000Z",
-      "temp_c": 7.8,
-      "dewp_c": 1.1,
-      "wind_dir": 90,
-      "wind_kt": 10,
-      "visibility": "10+",
-      "precip_1h_in": null,
-      "raw": "METAR KSEA 301853Z 09010KT 10SM FEW003 SCT060 BKN110 BKN140 BKN170 08/01 A2918 RMK AO2 SLP888 VIRGA N ACSL DSNT SE T0078"
-    },
-    {
-      "station": "KTIW",
-      "time": "2026-12-30T19:00:00.000Z",
-      "temp_c": 6.1,
-      "dewp_c": 3.3,
-      "wind_dir": "VRB",
-      "wind_kt": 3,
-      "visibility": "10+",
-      "precip_1h_in": null,
-      "raw": "METAR KTIW 301853Z VRB03KT 10SM OVC090 06/03 A2918 RMK AO2 SLP881 T00610033"
-    }
-  ]
+  "metar": {
+    "error": "HTTPError: HTTP Error 504: Gateway Time-out"
+  }
 }
