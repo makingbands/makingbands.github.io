@@ -716,6 +716,11 @@ export async function attachQueryTable(table) {
   resetBtn.className = 'qt-omnibox-btn qt-omnibox-btn-secondary';
   resetBtn.textContent = 'Reset';
 
+  const csvBtn = document.createElement('button');
+  csvBtn.type = 'button';
+  csvBtn.className = 'qt-omnibox-btn qt-omnibox-btn-secondary';
+  csvBtn.textContent = 'CSV';
+
   const meta = document.createElement('div');
   meta.className = 'qt-omnibox-meta';
   meta.textContent = `${tableName} · ${rows.length} rows ready`;
@@ -724,7 +729,7 @@ export async function attachQueryTable(table) {
   errorBox.className = 'qt-omnibox-error';
   errorBox.hidden = true;
 
-  form.append(input, runBtn, resetBtn);
+  form.append(input, runBtn, resetBtn, csvBtn);
   wrapper.append(form, meta, errorBox);
 
   const insights = buildInsights(columns, rows);
@@ -750,12 +755,15 @@ export async function attachQueryTable(table) {
   table.parentNode?.insertBefore(wrapper, table);
   attachAutocomplete(input, columns);
 
+  let lastResult = null;
+
   const run = async (sql) => {
     errorBox.hidden = true;
     try {
       const start = performance.now();
       const result = await conn.query(rewriteSQL(sql, tableName));
       const ms = (performance.now() - start).toFixed(1);
+      lastResult = result;
       renderRowsDiv(table, result);
       if (table.dataset.chart === 'true') {
         const single = singlePlotEligible(result);
@@ -786,6 +794,27 @@ export async function attachQueryTable(table) {
     input.value = 'SELECT * FROM table';
     run(input.value);
   });
+  csvBtn.addEventListener('click', () => {
+    if (!lastResult) return;
+    const fields = lastResult.schema.fields.map((f) => f.name);
+    const esc = (v) => {
+      if (v === null || v === undefined) return '';
+      const s = String(v);
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    };
+    const lines = [fields.map(esc).join(',')];
+    for (let r = 0; r < lastResult.numRows; r++) {
+      const row = [];
+      for (let c = 0; c < fields.length; c++) row.push(esc(lastResult.getChildAt(c)?.get(r)));
+      lines.push(row.join(','));
+    }
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = tableName + '_result.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
   table.dataset.qtReady = 'true';
   return { tableName, run };
 }
@@ -793,6 +822,74 @@ export async function attachQueryTable(table) {
 export function initQueryTables(root = document) {
   const nodes = root.querySelectorAll('table[data-action="query-table"]');
   return Promise.all(Array.from(nodes).map(attachQueryTable));
+}
+
+function parseCSVText(text) {
+  const rows = [];
+  let row = [], cur = '', q = false;
+  const s = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (q) {
+      if (ch === '"') { if (s[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+      else cur += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cur); cur = ''; }
+    else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter((r) => r.length && r.some((c) => c.trim() !== ''));
+}
+
+async function attachDroppedFile(file) {
+  const name = (file.name || 'dropped').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_]+/g, '_').toLowerCase() || 'dropped';
+  let table;
+  if (/\.json$/i.test(file.name)) {
+    const data = JSON.parse(await file.text());
+    const arr = Array.isArray(data) ? data : [data];
+    const cols = [...new Set(arr.flatMap((o) => Object.keys(o)))];
+    table = document.createElement('table');
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    cols.forEach((c) => { const th = document.createElement('th'); th.dataset.column = c; th.textContent = c; hr.appendChild(th); });
+    thead.appendChild(hr); table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    arr.forEach((o) => {
+      const tr = document.createElement('tr');
+      cols.forEach((c) => { const td = document.createElement('td'); const v = o[c]; td.textContent = v === null || v === undefined ? '' : String(v); tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+  } else {
+    const rows = parseCSVText(await file.text());
+    if (!rows.length) return;
+    table = document.createElement('table');
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    rows[0].forEach((c) => { const th = document.createElement('th'); th.textContent = c; hr.appendChild(th); });
+    thead.appendChild(hr); table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    rows.slice(1).forEach((r) => {
+      const tr = document.createElement('tr');
+      r.forEach((c) => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+  }
+  table.dataset.action = 'query-table';
+  table.dataset.tableName = name;
+  document.body.appendChild(table);
+  await attachQueryTable(table);
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('dragover', (e) => e.preventDefault());
+  document.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const f = e.dataTransfer?.files?.[0];
+    if (f) attachDroppedFile(f).catch((err) => console.error('drop parse failed', err));
+  });
 }
 
 if (typeof window !== 'undefined') {
