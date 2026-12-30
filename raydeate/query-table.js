@@ -666,6 +666,151 @@ function renderBackgroundPanel(wrapper, columns, rows, input, form) {
   else setTimeout(run, 250);
 }
 
+function computeLombScargleJS(ts, ys, maxFreqs = 96) {
+  const n = ts.length;
+  if (n < 6) return null;
+  const t0 = ts[0];
+  const tt = ts.map((v) => v - t0);
+  const span = tt[n - 1] - tt[0];
+  if (span <= 1e-12) return null;
+
+  const diffs = [];
+  for (let i = 1; i < n; i++) { const d = tt[i] - tt[i - 1]; if (d > 1e-12) diffs.push(d); }
+  if (diffs.length < 2) return null;
+  diffs.sort((a, b) => a - b);
+  const medianStep = diffs[diffs.length >> 1];
+
+  const mean = ys.reduce((a, b) => a + b, 0) / n;
+  // linear detrend
+  let sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = 0; i < n; i++) { sx += tt[i]; sy += ys[i]; sxx += tt[i] * tt[i]; sxy += tt[i] * ys[i]; }
+  const den = n * sxx - sx * sx;
+  const slope = den ? (n * sxy - sx * sy) / den : 0;
+  const icept = (sy - slope * sx) / n;
+  const centred = ys.map((y, i) => (y - (slope * tt[i] + icept)));
+  let variance = 0;
+  for (let i = 0; i < n; i++) variance += centred[i] * centred[i];
+  variance /= n;
+  if (variance <= 1e-12) return null;
+
+  const fMin = 1 / span;
+  const fMax = Math.max(fMin * 2, 0.5 / medianStep);
+  const numFreqs = Math.min(maxFreqs, Math.max(24, n * 2));
+  const fStep = (fMax - fMin) / (numFreqs - 1);
+  const spectrum = [];
+  let peakIdx = 0;
+  for (let k = 0; k < numFreqs; k++) {
+    const freq = fMin + k * fStep;
+    const omega = 2 * Math.PI * freq;
+    let sS = 0, cC = 0;
+    for (let i = 0; i < n; i++) { const a = 2 * omega * tt[i]; sS += Math.sin(a); cC += Math.cos(a); }
+    const tau = Math.atan2(sS, cC) / (2 * omega);
+    let yc = 0, ys2 = 0, cc = 0, ss = 0;
+    for (let i = 0; i < n; i++) {
+      const ang = omega * (tt[i] - tau), c = Math.cos(ang), s = Math.sin(ang);
+      yc += centred[i] * c; ys2 += centred[i] * s; cc += c * c; ss += s * s;
+    }
+    const power = 0.5 * ((cc > 1e-12 ? (yc * yc) / cc : 0) + (ss > 1e-12 ? (ys2 * ys2) / ss : 0)) / variance;
+    const normPower = Math.max(0, Math.min(1, (2 * power) / n));
+    spectrum.push({ frequency: freq, period: 1 / freq, power, normPower });
+    if (power > spectrum[peakIdx].power) peakIdx = k;
+  }
+  const peak = spectrum[peakIdx];
+  return { spectrum, peak, n, span, medianStep };
+}
+
+function drawLombScargle(table, result) {
+  const fields = result.schema.fields;
+  const numCols = [];
+  for (let c = 0; c < fields.length; c++) {
+    let ok = false;
+    for (let r = 0; r < Math.min(result.numRows, 200); r++) if (typeof result.getChildAt(c)?.get(r) === 'number') { ok = true; break; }
+    if (ok) numCols.push(c);
+  }
+  if (numCols.length < 2 || result.numRows < 8) return;
+
+  // choose the axis: a numeric column that is monotonic (a time/sequence axis)
+  let axisCol = null;
+  for (const c of numCols) {
+    let monotonic = true, prev = -Infinity, count = 0;
+    for (let r = 0; r < result.numRows; r++) {
+      const v = result.getChildAt(c)?.get(r);
+      if (typeof v !== 'number') continue;
+      if (v < prev) monotonic = false;
+      prev = v; count++;
+    }
+    if (monotonic && count > 4) { axisCol = c; break; }
+  }
+  if (axisCol === null) return;
+
+  const ts = [], rowsForSignal = [];
+  for (let r = 0; r < result.numRows; r++) {
+    const v = result.getChildAt(axisCol)?.get(r);
+    if (typeof v === 'number') { ts.push(v); rowsForSignal.push(r); }
+  }
+  if (ts.length < 8) return;
+
+  const signals = numCols.filter((c) => c !== axisCol).slice(0, 2);
+  const reports = [];
+  for (const c of signals) {
+    const ys = [];
+    for (const r of rowsForSignal) {
+      const v = result.getChildAt(c)?.get(r);
+      ys.push(typeof v === 'number' ? v : 0);
+    }
+    const ls = computeLombScargleJS(ts, ys);
+    if (ls) reports.push({ name: fields[c].name, ...ls });
+  }
+  if (!reports.length) return;
+
+  const host = table.parentNode || document.body;
+  let canvas = host.querySelector('canvas.qt-lomb');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'qt-lomb';
+    canvas.style.cssText = 'display:block;width:100%;max-width:1100px;height:240px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:.6rem 0;';
+    const prev = host.querySelector('canvas.qt-spectrum') || host.querySelector('canvas.qt-chart') || table;
+    host.insertBefore(canvas, prev.nextSibling);
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 54, padR = 16, padT = 16, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  let maxP = 0;
+  reports.forEach((rep) => rep.spectrum.forEach((p) => { if (p.power > maxP) maxP = p.power; }));
+  if (!(maxP > 0)) return;
+  ctx.strokeStyle = '#e5e7eb'; ctx.fillStyle = '#6b7280'; ctx.font = '11px ui-monospace, monospace';
+  for (let i = 0; i <= 3; i++) {
+    const y = padT + plotH * (i / 3);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText((maxP * (1 - i / 3)).toFixed(1), 4, y + 4);
+  }
+  reports.forEach((rep, k) => {
+    ctx.beginPath();
+    rep.spectrum.forEach((p, i) => {
+      const x = padL + plotW * (i / (rep.spectrum.length - 1));
+      const y = padT + plotH * (1 - p.power / maxP);
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    });
+    ctx.strokeStyle = CHART_COLORS[k % CHART_COLORS.length]; ctx.lineWidth = 1.6; ctx.stroke();
+    // peak marker
+    const pi = rep.spectrum.indexOf(rep.peak);
+    const px = padL + plotW * (pi / (rep.spectrum.length - 1));
+    ctx.beginPath(); ctx.arc(px, padT + plotH * (1 - rep.peak.power / maxP), 3, 0, 6.3);
+    ctx.fillStyle = CHART_COLORS[k % CHART_COLORS.length]; ctx.fill();
+    ctx.fillStyle = '#374151';
+    ctx.fillText(rep.name + ' peak ' + (rep.peak.period).toPrecision(3) + ' units', padL + 8 + k * 220, padT + 14);
+  });
+  ctx.fillStyle = '#6b7280';
+  ctx.fillText('Lomb-Scargle periodogram (irregular sampling)', padL + 6, H - 10);
+}
+
 function renderRowsDiv(table, arrowTable) {
   const fields = arrowTable.schema.fields;
   const host = table.parentNode || document.body;
@@ -837,6 +982,7 @@ export async function attachQueryTable(table) {
         } else {
           drawChart(table, result);
           drawSpectrum(table, result);
+          drawLombScargle(table, result);
         }
       }
       meta.textContent = `${tableName} · ${result.numRows} rows · ${ms} ms`;
