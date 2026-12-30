@@ -1,86 +1,86 @@
 {
-  "generated": "2026-12-30T22:29:00+00:00",
+  "generated": "2026-12-30T22:40:58+00:00",
   "source": "Unidata THREDDS NEXRAD Level 2 (KATX)",
-  "volume": "nexrad/level2/KATX/20261230/Level2_KATX_20261230_2219.ar2v",
+  "volume": "nexrad/level2/KATX/20261230/Level2_KATX_20261230_2233.ar2v",
   "point": {
     "lat": 47.6790072,
     "lon": -122.2614779
   },
-  "n_sweeps": 19,
-  "colmax_dbz": 26.5,
+  "n_sweeps": 20,
+  "colmax_dbz": 30.0,
   "colmax_height_km": 0.91,
   "sweeps": [
     {
       "sweep": 0,
       "elev_deg": 0.4833984375,
       "gate_range_km": 59.95,
-      "height_msl_km": 0.96,
-      "dist_to_point_km": 0.26,
+      "height_msl_km": 0.91,
+      "dist_to_point_km": 0.24,
       "fields": {
-        "reflectivity": 12.56,
+        "reflectivity": -2.59,
         "velocity": null,
         "spectrum_width": null,
-        "differential_reflectivity": 0.77,
-        "cross_correlation_ratio": 0.96,
-        "differential_phase": 58.98
+        "differential_reflectivity": 0.42,
+        "cross_correlation_ratio": 0.94,
+        "differential_phase": 65.44
       },
       "max_fields": {
-        "reflectivity": 20.0,
+        "reflectivity": 3.0,
         "velocity": null,
         "spectrum_width": null,
-        "differential_reflectivity": 2.09,
-        "cross_correlation_ratio": 1.0,
-        "differential_phase": 70.17
+        "differential_reflectivity": 6.41,
+        "cross_correlation_ratio": 1.05,
+        "differential_phase": 130.11
       },
-      "rain_mm_h_marshall": 0.65
+      "rain_mm_h_marshall": 0.06
     },
     {
       "sweep": 1,
       "elev_deg": 0.4833984375,
       "gate_range_km": 59.95,
-      "height_msl_km": 0.96,
-      "dist_to_point_km": 0.23,
+      "height_msl_km": 0.91,
+      "dist_to_point_km": 0.22,
       "fields": {
-        "reflectivity": 15.37,
-        "velocity": -11.77,
-        "spectrum_width": 1.52,
+        "reflectivity": 0.64,
+        "velocity": -16.94,
+        "spectrum_width": 1.97,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
       "max_fields": {
-        "reflectivity": 24.5,
-        "velocity": -10.0,
-        "spectrum_width": 2.0,
+        "reflectivity": 5.5,
+        "velocity": -14.5,
+        "spectrum_width": 9.5,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
-      "rain_mm_h_marshall": 1.24
+      "rain_mm_h_marshall": 0.08
     },
     {
       "sweep": 2,
       "elev_deg": 0.87890625,
       "gate_range_km": 59.95,
-      "height_msl_km": 1.33,
-      "dist_to_point_km": 0.25,
+      "height_msl_km": 1.39,
+      "dist_to_point_km": 0.26,
       "fields": {
-        "reflectivity": 17.12,
+        "reflectivity": 14.21,
         "velocity": null,
         "spectrum_width": null,
-        "differential_reflectivity": 0.24,
-        "cross_correlation_ratio": 0.99,
-        "differential_phase": 59.28
+        "differential_reflectivity": 0.14,
+        "cross_correlation_ratio": 1.0,
+        "differential_phase": 57.69
       },
       "max_fields": {
-        "reflectivity": 23.0,
+        "reflectivity": 22.5,
         "velocity": null,
         "spectrum_width": null,
-        "differential_reflectivity": 0.88,
+        "differential_reflectivity": 0.69,
         "cross_correlation_ratio": 1.0,
-        "differential_phase": 64.53
+        "differential_phase": 61.35
       },
-      "rain_mm_h_marshall": 1.0
+      "rain_mm_h_marshall": 0.93
     },
     {
       "sweep": 3,
@@ -89,166 +89,166 @@
       "height_msl_km": 1.33,
       "dist_to_point_km": 0.25,
       "fields": {
-        "reflectivity": 19.63,
-        "velocity": -12.79,
-        "spectrum_width": 1.75,
+        "reflectivity": 17.44,
+        "velocity": -15.85,
+        "spectrum_width": 2.17,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
       "max_fields": {
-        "reflectivity": 23.5,
-        "velocity": -11.5,
-        "spectrum_width": 2.5,
+        "reflectivity": 24.5,
+        "velocity": -13.0,
+        "spectrum_width": 3.5,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
-      "rain_mm_h_marshall": 1.07
+      "rain_mm_h_marshall": 1.24
     },
     {
       "sweep": 4,
       "elev_deg": 1.2744140625,
       "gate_range_km": 59.95,
       "height_msl_km": 1.74,
-      "dist_to_point_km": 0.25,
+      "dist_to_point_km": 0.26,
       "fields": {
-        "reflectivity": 17.67,
+        "reflectivity": 20.08,
         "velocity": null,
         "spectrum_width": null,
         "differential_reflectivity": 0.2,
         "cross_correlation_ratio": 1.0,
-        "differential_phase": 60.23
+        "differential_phase": 59.44
       },
       "max_fields": {
-        "reflectivity": 24.0,
+        "reflectivity": 26.5,
         "velocity": null,
         "spectrum_width": null,
         "differential_reflectivity": 0.59,
         "cross_correlation_ratio": 1.0,
-        "differential_phase": 62.06
+        "differential_phase": 62.76
       },
-      "rain_mm_h_marshall": 1.15
+      "rain_mm_h_marshall": 1.65
     },
     {
       "sweep": 5,
       "elev_deg": 1.2744140625,
       "gate_range_km": 59.98,
-      "height_msl_km": 1.74,
-      "dist_to_point_km": 0.25,
+      "height_msl_km": 1.79,
+      "dist_to_point_km": 0.24,
       "fields": {
-        "reflectivity": 15.48,
-        "velocity": -14.64,
-        "spectrum_width": 2.48,
+        "reflectivity": 20.6,
+        "velocity": -17.72,
+        "spectrum_width": 1.98,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
       "max_fields": {
-        "reflectivity": 21.5,
-        "velocity": -13.0,
-        "spectrum_width": 4.0,
+        "reflectivity": 27.0,
+        "velocity": -16.0,
+        "spectrum_width": 3.0,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
-      "rain_mm_h_marshall": 0.8
+      "rain_mm_h_marshall": 1.78
     },
     {
       "sweep": 6,
       "elev_deg": 1.8017578125,
       "gate_range_km": 59.93,
       "height_msl_km": 2.29,
-      "dist_to_point_km": 0.49,
+      "dist_to_point_km": 0.5,
       "fields": {
-        "reflectivity": 14.35,
-        "velocity": -19.0,
-        "spectrum_width": 1.35,
-        "differential_reflectivity": 0.37,
+        "reflectivity": 21.08,
+        "velocity": -19.08,
+        "spectrum_width": 1.15,
+        "differential_reflectivity": 0.24,
         "cross_correlation_ratio": 1.0,
-        "differential_phase": 60.59
+        "differential_phase": 60.54
       },
       "max_fields": {
-        "reflectivity": 20.0,
-        "velocity": -17.5,
-        "spectrum_width": 2.5,
-        "differential_reflectivity": 0.66,
+        "reflectivity": 27.0,
+        "velocity": -18.5,
+        "spectrum_width": 1.5,
+        "differential_reflectivity": 0.81,
         "cross_correlation_ratio": 1.0,
-        "differential_phase": 62.76
+        "differential_phase": 63.11
       },
-      "rain_mm_h_marshall": 0.65
+      "rain_mm_h_marshall": 1.78
     },
     {
       "sweep": 7,
       "elev_deg": 2.4169921875,
       "gate_range_km": 60.0,
-      "height_msl_km": 2.89,
+      "height_msl_km": 2.94,
       "dist_to_point_km": 0.52,
       "fields": {
-        "reflectivity": 14.17,
-        "velocity": -18.79,
-        "spectrum_width": 1.17,
-        "differential_reflectivity": 0.4,
-        "cross_correlation_ratio": 0.99,
-        "differential_phase": 62.41
+        "reflectivity": 21.21,
+        "velocity": -17.92,
+        "spectrum_width": 0.67,
+        "differential_reflectivity": 0.08,
+        "cross_correlation_ratio": 1.0,
+        "differential_phase": 59.62
       },
       "max_fields": {
-        "reflectivity": 17.5,
-        "velocity": -18.0,
-        "spectrum_width": 1.5,
-        "differential_reflectivity": 0.84,
+        "reflectivity": 24.5,
+        "velocity": -17.5,
+        "spectrum_width": 1.0,
+        "differential_reflectivity": 0.41,
         "cross_correlation_ratio": 1.0,
-        "differential_phase": 66.64
+        "differential_phase": 61.0
       },
-      "rain_mm_h_marshall": 0.45
+      "rain_mm_h_marshall": 1.24
     },
     {
       "sweep": 8,
       "elev_deg": 3.076171875,
-      "gate_range_km": 60.12,
+      "gate_range_km": 60.07,
       "height_msl_km": 3.63,
       "dist_to_point_km": 0.51,
       "fields": {
-        "reflectivity": 7.36,
-        "velocity": -18.43,
-        "spectrum_width": 0.71,
-        "differential_reflectivity": -0.53,
+        "reflectivity": 10.15,
+        "velocity": -18.42,
+        "spectrum_width": 0.92,
+        "differential_reflectivity": -0.29,
         "cross_correlation_ratio": 0.98,
-        "differential_phase": 61.83
+        "differential_phase": 59.4
       },
       "max_fields": {
-        "reflectivity": 12.0,
-        "velocity": -17.5,
-        "spectrum_width": 1.5,
-        "differential_reflectivity": 0.16,
-        "cross_correlation_ratio": 1.03,
-        "differential_phase": 66.99
+        "reflectivity": 16.0,
+        "velocity": -18.0,
+        "spectrum_width": 1.0,
+        "differential_reflectivity": 0.97,
+        "cross_correlation_ratio": 1.0,
+        "differential_phase": 62.76
       },
-      "rain_mm_h_marshall": 0.21
+      "rain_mm_h_marshall": 0.36
     },
     {
       "sweep": 9,
       "elev_deg": 0.4833984375,
       "gate_range_km": 59.95,
       "height_msl_km": 0.91,
-      "dist_to_point_km": 0.24,
+      "dist_to_point_km": 0.26,
       "fields": {
-        "reflectivity": 19.5,
+        "reflectivity": 22.25,
         "velocity": null,
         "spectrum_width": null,
-        "differential_reflectivity": 0.58,
-        "cross_correlation_ratio": 0.98,
-        "differential_phase": 57.84
+        "differential_reflectivity": 0.96,
+        "cross_correlation_ratio": 0.95,
+        "differential_phase": 57.61
       },
       "max_fields": {
-        "reflectivity": 26.5,
+        "reflectivity": 30.0,
         "velocity": null,
         "spectrum_width": null,
-        "differential_reflectivity": 2.06,
-        "cross_correlation_ratio": 1.0,
-        "differential_phase": 64.53
+        "differential_reflectivity": 3.72,
+        "cross_correlation_ratio": 0.99,
+        "differential_phase": 72.99
       },
-      "rain_mm_h_marshall": 1.65
+      "rain_mm_h_marshall": 2.73
     },
     {
       "sweep": 10,
@@ -257,70 +257,70 @@
       "height_msl_km": 0.96,
       "dist_to_point_km": 0.23,
       "fields": {
-        "reflectivity": 16.19,
-        "velocity": -10.85,
-        "spectrum_width": 1.31,
+        "reflectivity": 19.46,
+        "velocity": -14.06,
+        "spectrum_width": 2.06,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
       "max_fields": {
-        "reflectivity": 22.0,
-        "velocity": -10.0,
-        "spectrum_width": 2.5,
+        "reflectivity": 28.5,
+        "velocity": -13.0,
+        "spectrum_width": 3.5,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
-      "rain_mm_h_marshall": 0.86
+      "rain_mm_h_marshall": 2.2
     },
     {
       "sweep": 11,
       "elev_deg": 3.9990234375,
       "gate_range_km": 60.12,
       "height_msl_km": 4.55,
-      "dist_to_point_km": 0.48,
+      "dist_to_point_km": 0.5,
       "fields": {
-        "reflectivity": -2.67,
-        "velocity": -20.0,
-        "spectrum_width": 0.67,
-        "differential_reflectivity": -1.1,
-        "cross_correlation_ratio": 0.87,
-        "differential_phase": 57.47
+        "reflectivity": 5.46,
+        "velocity": -21.14,
+        "spectrum_width": 0.82,
+        "differential_reflectivity": -0.34,
+        "cross_correlation_ratio": 0.97,
+        "differential_phase": 59.61
       },
       "max_fields": {
-        "reflectivity": -1.0,
-        "velocity": -19.0,
+        "reflectivity": 10.5,
+        "velocity": -20.5,
         "spectrum_width": 1.5,
-        "differential_reflectivity": 1.75,
-        "cross_correlation_ratio": 1.04,
-        "differential_phase": 64.53
+        "differential_reflectivity": 0.97,
+        "cross_correlation_ratio": 1.03,
+        "differential_phase": 70.87
       },
-      "rain_mm_h_marshall": 0.03
+      "rain_mm_h_marshall": 0.17
     },
     {
       "sweep": 12,
       "elev_deg": 5.09765625,
       "gate_range_km": 60.12,
       "height_msl_km": 5.7,
-      "dist_to_point_km": 0.5,
+      "dist_to_point_km": 0.51,
       "fields": {
-        "reflectivity": -1.5,
-        "velocity": -22.0,
-        "spectrum_width": 1.75,
-        "differential_reflectivity": null,
-        "cross_correlation_ratio": null,
-        "differential_phase": null
+        "reflectivity": 1.89,
+        "velocity": -20.86,
+        "spectrum_width": 0.5,
+        "differential_reflectivity": 0.19,
+        "cross_correlation_ratio": 0.97,
+        "differential_phase": 56.94
       },
       "max_fields": {
-        "reflectivity": -1.5,
-        "velocity": -21.5,
-        "spectrum_width": 2.5,
-        "differential_reflectivity": null,
-        "cross_correlation_ratio": null,
-        "differential_phase": null
+        "reflectivity": 5.5,
+        "velocity": -20.0,
+        "spectrum_width": 1.0,
+        "differential_reflectivity": 1.84,
+        "cross_correlation_ratio": 1.02,
+        "differential_phase": 68.05
       },
-      "rain_mm_h_marshall": 0.03
+      "rain_mm_h_marshall": 0.08
     },
     {
       "sweep": 13,
@@ -329,28 +329,29 @@
       "height_msl_km": 7.11,
       "dist_to_point_km": 0.5,
       "fields": {
-        "reflectivity": null,
-        "velocity": null,
-        "spectrum_width": null,
+        "reflectivity": -4.5,
+        "velocity": -27.0,
+        "spectrum_width": 2.5,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
       },
       "max_fields": {
-        "reflectivity": null,
-        "velocity": null,
-        "spectrum_width": null,
+        "reflectivity": -4.5,
+        "velocity": -27.0,
+        "spectrum_width": 2.5,
         "differential_reflectivity": null,
         "cross_correlation_ratio": null,
         "differential_phase": null
-      }
+      },
+      "rain_mm_h_marshall": 0.02
     },
     {
       "sweep": 14,
       "elev_deg": 7.998046875,
       "gate_range_km": 60.62,
-      "height_msl_km": 8.92,
-      "dist_to_point_km": 0.51,
+      "height_msl_km": 8.8,
+      "dist_to_point_km": 0.52,
       "fields": {
         "reflectivity": null,
         "velocity": null,
@@ -372,8 +373,8 @@
       "sweep": 15,
       "elev_deg": 10.01953125,
       "gate_range_km": 60.88,
-      "height_msl_km": 10.95,
-      "dist_to_point_km": 0.51,
+      "height_msl_km": 11.0,
+      "dist_to_point_km": 0.5,
       "fields": {
         "reflectivity": null,
         "velocity": null,
@@ -395,7 +396,7 @@
       "sweep": 16,
       "elev_deg": 11.9970703125,
       "gate_range_km": 61.38,
-      "height_msl_km": 13.12,
+      "height_msl_km": 13.1,
       "dist_to_point_km": 0.51,
       "fields": {
         "reflectivity": null,
@@ -418,8 +419,8 @@
       "sweep": 17,
       "elev_deg": 14.0185546875,
       "gate_range_km": 61.88,
-      "height_msl_km": 15.35,
-      "dist_to_point_km": 0.5,
+      "height_msl_km": 15.41,
+      "dist_to_point_km": 0.51,
       "fields": {
         "reflectivity": null,
         "velocity": null,
@@ -442,6 +443,29 @@
       "elev_deg": 16.69921875,
       "gate_range_km": 62.62,
       "height_msl_km": 18.45,
+      "dist_to_point_km": 0.52,
+      "fields": {
+        "reflectivity": null,
+        "velocity": null,
+        "spectrum_width": null,
+        "differential_reflectivity": null,
+        "cross_correlation_ratio": null,
+        "differential_phase": null
+      },
+      "max_fields": {
+        "reflectivity": null,
+        "velocity": null,
+        "spectrum_width": null,
+        "differential_reflectivity": null,
+        "cross_correlation_ratio": null,
+        "differential_phase": null
+      }
+    },
+    {
+      "sweep": 19,
+      "elev_deg": 19.51171875,
+      "gate_range_km": 63.75,
+      "height_msl_km": 21.7,
       "dist_to_point_km": 0.51,
       "fields": {
         "reflectivity": null,
