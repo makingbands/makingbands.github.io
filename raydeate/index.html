@@ -34,21 +34,27 @@
   .foot { color:var(--muted); font-size:.78rem; margin-top:1rem; }
   a { color:var(--accent); text-decoration:none; }
   a:hover { text-decoration:underline; }
+  .viewwrap { margin:0 0 1.1rem; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+              background:#03050b; max-width:820px; box-shadow:0 1px 2px rgba(15,23,42,.06); }
+  .viewframe { display:block; width:100%; height:430px; border:0; }
+  .viewcap { padding:.4rem .7rem; font-size:.75rem; color:#94a3b8; background:#0a1220;
+             border-top:1px solid #1e293b; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; }
+  .viewcap a { color:#7dd3fc; }
 </style>
 </head>
 <body>
-<div style="position:fixed;top:8px;right:8px;z-index:11;width:200px;">
-  <a href="beam.html" target="_blank" title="open full-size beam shader" style="display:block;text-align:right;font-size:.72rem;color:#1e3a8a;text-decoration:none;padding:0 2px 2px;">⤢ full size</a>
-  <iframe src="beam.html" title="column beam" style="width:200px;height:320px;border:1px solid #1e293b;border-radius:10px;background:#03050c;box-shadow:0 2px 10px rgba(0,0,0,.25);display:block;"></iframe>
-</div>
 <h1>raydeate — KATX radar reports</h1>
-<div class="sub">KATX column at 47.6790072, −122.2614779 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-30 13:26 UTC</div>
+<div class="sub">KATX column at 47.6790072, −122.2614779 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-30 14:31 UTC</div>
 <div class="cards">
   <div class="card"><b>35</b>phenomenon months</div>
   <div class="card"><b>31.5 dBZ</b>max column reflectivity</div>
   <div class="card"><b>15.44 dBZ</b>mean colmax</div>
   <div class="card"><b>2021-12</b>top month</div>
 </div>
+<section class="viewwrap">
+  <iframe src="map.html" title="anomaly view" class="viewframe"></iframe>
+  <div class="viewcap">live anomaly view — 342° heading · drag to look · <a href="map.html">open full size ↗</a></div>
+</section>
 <div class="chips"><button type="button" class="chip" data-sql="SELECT month, colmax_dbz, report FROM table ORDER BY month">All reports</button>
 <button type="button" class="chip" data-sql="SELECT month, report FROM table ORDER BY month">Report per sample (1 row)</button>
 <button type="button" class="chip" data-sql="SELECT month, colmax_dbz, height_km FROM table ORDER BY colmax_dbz DESC LIMIT 10">Top months</button>
