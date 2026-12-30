@@ -1,21 +1,21 @@
 {
-  "ts": "2026-12-30T15:37:01+00:00",
+  "ts": "2026-12-30T15:47:56+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-153442.grib2.gz",
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-154637.grib2.gz",
     "value": -99.0,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2026-12-30T15:34:00"
+    "valid_utc": "2026-12-30T15:46:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2026-12-30T15:35:40Z",
-      "2026-12-30T15:36:20Z"
+      "2026-12-30T15:46:40Z",
+      "2026-12-30T15:47:20Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 4.4092676558527e-12
+    "flash_energy_max": 1.2312801602951118e-12
   },
   "alerts": [
     {
@@ -28,14 +28,14 @@
   "metar": [
     {
       "station": "KAWO",
-      "time": "2026-12-30T15:33:00.000Z",
+      "time": "2026-12-30T15:43:00.000Z",
       "temp_c": 2,
       "dewp_c": 2,
       "wind_dir": 0,
       "wind_kt": 0,
-      "visibility": 0.5,
+      "visibility": null,
       "precip_1h_in": null,
-      "raw": "SPECI KAWO 301533Z AUTO 00000KT 1/2SM FG VV002 02/02 A2931 RMK AO2 FZRANO $"
+      "raw": "SPECI KAWO 301543Z AUTO 00000KT FEW002 02/02 A2930 RMK AO2 FZRANO $"
     },
     {
       "station": "KBFI",
@@ -61,14 +61,14 @@
     },
     {
       "station": "KSEA",
-      "time": "2026-12-30T15:00:00.000Z",
-      "temp_c": 5,
+      "time": "2026-12-30T15:36:00.000Z",
+      "temp_c": 6.1,
       "dewp_c": 2.2,
-      "wind_dir": 90,
-      "wind_kt": 8,
+      "wind_dir": 70,
+      "wind_kt": 6,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KSEA 301453Z 09008KT 10SM FEW200 05/02 A2929 RMK AO2 SLP925 T00500022 58013 $"
+      "raw": "SPECI KSEA 301536Z 07006KT 10SM FEW006 FEW140 SCT200 06/02 A2927 RMK AO2 ACSL DSNT SE T00610022 $"
     },
     {
       "station": "KTIW",
