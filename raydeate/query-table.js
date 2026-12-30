@@ -606,6 +606,66 @@ function drawSinglePlot(table, result) {
 
 const QT_ROW_H = 22;
 
+function buildBackgroundCandidates(columns, rows) {
+  const out = [];
+  const seen = new Set();
+  const push = (sql) => { const k = sql.replace(/\s+/g, ' ').trim(); if (!seen.has(k)) { seen.add(k); out.push(sql); } };
+  const numCols = [], catCols = [], nullCols = [];
+  for (const c of columns) {
+    const vals = rows.map((r) => r[c.name]).filter((v) => v !== null && v !== undefined);
+    if (!vals.length) { nullCols.push(c.name); continue; }
+    if (vals.every((v) => typeof v === 'number')) numCols.push(c.name);
+    else {
+      const d = new Set(vals.map(String)).size;
+      if (d >= 2 && d <= 25) catCols.push({ name: c.name, distinct: d });
+    }
+    if (vals.length < rows.length) nullCols.push(c.name);
+  }
+  // null / present filters
+  for (const c of nullCols.slice(0, 3)) {
+    push(`SELECT * FROM table WHERE ${c} IS NULL`);
+    push(`SELECT * FROM table WHERE ${c} IS NOT NULL`);
+  }
+  // categorical group aggregates
+  for (const c of catCols.slice(0, 3)) {
+    const n = numCols[0];
+    push(n
+      ? `SELECT ${c.name}, count(*) AS n, round(avg(${n}), 2) AS avg_${n} FROM table GROUP BY 1 ORDER BY n DESC`
+      : `SELECT ${c.name}, count(*) AS n FROM table GROUP BY 1 ORDER BY n DESC`);
+  }
+  // numeric summaries / top n
+  for (const c of numCols.slice(0, 3)) {
+    push(`SELECT min(${c}) AS min_${c}, max(${c}) AS max_${c}, round(avg(${c}), 2) AS avg_${c} FROM table`);
+    push(`SELECT * FROM table ORDER BY ${c} DESC LIMIT 5`);
+  }
+  return out.slice(0, 12);
+}
+
+function renderBackgroundPanel(wrapper, columns, rows, input, form) {
+  const run = () => {
+    const cands = buildBackgroundCandidates(columns, rows);
+    if (!cands.length) return;
+    const box = document.createElement('div');
+    box.className = 'qt-bgq';
+    box.style.cssText = 'margin:.35rem 0;display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;';
+    const head = document.createElement('div');
+    head.textContent = 'Background query builder — suggested queries:';
+    head.style.color = '#6b7280';
+    box.appendChild(head);
+    cands.forEach((sql) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = sql;
+      b.style.cssText = 'text-align:left;font:inherit;font-family:ui-monospace,monospace;padding:.25rem .45rem;border:1px solid #e5e7eb;border-radius:6px;background:#f8fafc;cursor:pointer;color:#1e3a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+      b.addEventListener('click', () => { input.value = sql; if (form) form.requestSubmit(); });
+      box.appendChild(b);
+    });
+    wrapper.appendChild(box);
+  };
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(run, { timeout: 2000 });
+  else setTimeout(run, 250);
+}
+
 function renderRowsDiv(table, arrowTable) {
   const fields = arrowTable.schema.fields;
   const host = table.parentNode || document.body;
@@ -815,6 +875,7 @@ export async function attachQueryTable(table) {
     a.click();
     URL.revokeObjectURL(a.href);
   });
+  renderBackgroundPanel(wrapper, columns, rows, input, form);
   table.dataset.qtReady = 'true';
   return { tableName, run };
 }
