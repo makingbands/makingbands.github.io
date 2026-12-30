@@ -189,7 +189,7 @@ function buildInsights(columns, rows) {
       const dir = rv < 0 ? 'inverse' : 'positive';
       const word = Math.abs(rv) >= 0.75 ? 'Strong' : 'Moderate';
       out.push({
-        r: rv,
+        r: rv, a, b,
         title: `${a} \u2194 ${b}`,
         summary: `${word} ${dir} linear relationship (n=${xs.length})`,
         evidence: `r = ${rv.toFixed(2)}`,
@@ -811,6 +811,60 @@ function drawLombScargle(table, result) {
   ctx.fillText('Lomb-Scargle periodogram (irregular sampling)', padL + 6, H - 10);
 }
 
+function drawScatterChart(table, rows, xName, yName) {
+  const pts = [];
+  for (const r of rows) {
+    const x = r[xName], y = r[yName];
+    if (typeof x === 'number' && typeof y === 'number') pts.push([x, y]);
+  }
+  if (pts.length < 2) return;
+  const host = table.parentNode || document.body;
+  let canvas = host.querySelector('canvas.qt-scatter');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'qt-scatter';
+    canvas.style.cssText = 'display:block;width:100%;max-width:1100px;height:300px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:.6rem 0;';
+    host.insertBefore(canvas, table.nextSibling);
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const r = canvas.getBoundingClientRect();
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = r.width, H = r.height;
+  ctx.clearRect(0, 0, W, H);
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (x1 === x0) { x1 += 1; x0 -= 1; }
+  if (y1 === y0) { y1 += 1; y0 -= 1; }
+  const padL = 54, padR = 16, padT = 16, padB = 38;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const px = (x) => padL + plotW * ((x - x0) / (x1 - x0));
+  const py = (y) => padT + plotH * (1 - (y - y0) / (y1 - y0));
+  ctx.strokeStyle = '#e5e7eb'; ctx.fillStyle = '#6b7280'; ctx.font = '11px ui-monospace, monospace';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + plotH * (i / 4);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText((y1 - (y1 - y0) * i / 4).toFixed(1), 4, y + 4);
+  }
+  for (let i = 0; i <= 4; i++) {
+    const x = padL + plotW * (i / 4);
+    ctx.fillText((x0 + (x1 - x0) * i / 4).toFixed(1), x - 12, H - padB + 16);
+  }
+  ctx.fillText(yName + ' vs ' + xName, padL + 4, padT + 12);
+  // least squares line
+  const n = pts.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxx = 0, sxy = 0;
+  for (let i = 0; i < n; i++) { sxx += (xs[i] - mx) ** 2; sxy += (xs[i] - mx) * (ys[i] - my); }
+  const slope = sxx ? sxy / sxx : 0;
+  const icept = my - slope * mx;
+  ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4, 4]); ctx.beginPath();
+  ctx.moveTo(px(x0), py(slope * x0 + icept)); ctx.lineTo(px(x1), py(slope * x1 + icept)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#2563eb';
+  for (const [a, b] of pts) { ctx.beginPath(); ctx.arc(px(a), py(b), 2.5, 0, 6.3); ctx.fill(); }
+}
+
 function renderRowsDiv(table, arrowTable) {
   const fields = arrowTable.schema.fields;
   const host = table.parentNode || document.body;
@@ -953,7 +1007,17 @@ export async function attachQueryTable(table) {
       b.textContent = ins.title + ' — ' + ins.summary + ' (' + ins.evidence + ')';
       b.style.cssText = 'text-align:left;font:inherit;padding:.3rem .5rem;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;color:#1e3a8a;';
       b.addEventListener('click', () => { input.value = ins.sql; input.focus(); run(input.value); });
-      iBox.appendChild(b);
+      const sb = document.createElement('button');
+      sb.type = 'button';
+      sb.className = 'qt-insight-scatter';
+      sb.textContent = '⤢ scatter';
+      sb.style.cssText = 'font:inherit;padding:.3rem .5rem;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;cursor:pointer;color:#1e3a8a;';
+      sb.addEventListener('click', () => drawScatterChart(table, rows, ins.a, ins.b));
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:.35rem;align-items:stretch;';
+      b.style.flex = '1';
+      row.appendChild(b); row.appendChild(sb);
+      iBox.appendChild(row);
     });
     wrapper.append(iBox);
   }
