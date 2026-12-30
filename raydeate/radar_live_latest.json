@@ -1,21 +1,21 @@
 {
-  "ts": "2026-12-30T18:49:36+00:00",
+  "ts": "2026-12-30T19:00:48+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-184840.grib2.gz",
-    "value": 2.0,
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-185836.grib2.gz",
+    "value": 8.5,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2026-12-30T18:48:00"
+    "valid_utc": "2026-12-30T18:58:00"
   },
   "glm": {
-    "files": 3,
+    "files": 1,
     "window_utc": [
-      "2026-12-30T18:48:20Z",
-      "2026-12-30T18:49:00Z"
+      "2026-12-30T19:00:00Z",
+      "2026-12-30T19:00:00Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 3.93126937253685e-12
+    "flash_energy_max": 2.363275590847036e-12
   },
   "alerts": [
     {
@@ -28,58 +28,58 @@
   "metar": [
     {
       "station": "KAWO",
-      "time": "2026-12-30T18:00:00.000Z",
-      "temp_c": 2.8,
-      "dewp_c": 2.8,
+      "time": "2026-12-30T19:00:00.000Z",
+      "temp_c": 5,
+      "dewp_c": 5,
       "wind_dir": 0,
       "wind_kt": 0,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KAWO 301756Z AUTO 00000KT 10SM CLR 03/03 A2923 RMK AO2 SLP904 T00280028 10067 20017 58030 $"
+      "raw": "METAR KAWO 301856Z AUTO 00000KT 10SM CLR 05/05 A2920 RMK AO2 SLP895 T00500050 $"
     },
     {
       "station": "KBFI",
-      "time": "2026-12-30T18:00:00.000Z",
-      "temp_c": 3.3,
-      "dewp_c": 2.2,
-      "wind_dir": 100,
-      "wind_kt": 3,
+      "time": "2026-12-30T19:00:00.000Z",
+      "temp_c": 5,
+      "dewp_c": 3.3,
+      "wind_dir": 0,
+      "wind_kt": 0,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KBFI 301753Z 10003KT 10SM CLR 03/02 A2921 RMK AO2 SLP893 T00330022 10050 20017 56029 $"
+      "raw": "METAR KBFI 301853Z 00000KT 10SM SCT105 BKN120 05/03 A2919 RMK AO2 SLP885 T00500033 $"
     },
     {
       "station": "KPAE",
-      "time": "2026-12-30T18:00:00.000Z",
-      "temp_c": 4.4,
+      "time": "2026-12-30T19:00:00.000Z",
+      "temp_c": 5,
       "dewp_c": 2.2,
-      "wind_dir": 100,
-      "wind_kt": 7,
+      "wind_dir": 150,
+      "wind_kt": 5,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KPAE 301753Z 10007KT 10SM CLR 04/02 A2920 RMK AO2 SLP892 T00440022 10056 20033 56034"
+      "raw": "METAR KPAE 301853Z 15005KT 10SM CLR 05/02 A2919 RMK AO2 SLP887 T00500022"
     },
     {
       "station": "KSEA",
-      "time": "2026-12-30T18:00:00.000Z",
-      "temp_c": 5,
-      "dewp_c": 2.2,
-      "wind_dir": 50,
-      "wind_kt": 4,
+      "time": "2026-12-30T19:00:00.000Z",
+      "temp_c": 7.8,
+      "dewp_c": 1.1,
+      "wind_dir": 90,
+      "wind_kt": 10,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KSEA 301753Z 05004KT 10SM FEW003 SCT080 SCT120 BKN150 BKN190 05/02 A2920 RMK AO2 SLP897 ACSL DSNT W-NW T00500022 1"
+      "raw": "METAR KSEA 301853Z 09010KT 10SM FEW003 SCT060 BKN110 BKN140 BKN170 08/01 A2918 RMK AO2 SLP888 VIRGA N ACSL DSNT SE T0078"
     },
     {
       "station": "KTIW",
-      "time": "2026-12-30T18:00:00.000Z",
-      "temp_c": 5.6,
+      "time": "2026-12-30T19:00:00.000Z",
+      "temp_c": 6.1,
       "dewp_c": 3.3,
-      "wind_dir": 10,
-      "wind_kt": 9,
+      "wind_dir": "VRB",
+      "wind_kt": 3,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KTIW 301753Z 01009KT 10SM BKN120 06/03 A2918 RMK AO2 PRESFR SLP881 T00560033 10056 20028 56033"
+      "raw": "METAR KTIW 301853Z VRB03KT 10SM OVC090 06/03 A2918 RMK AO2 SLP881 T00610033"
     }
   ]
 }
