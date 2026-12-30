@@ -4,28 +4,37 @@
 <meta charset="utf-8">
 <title>raydeate — KATX radar report index</title>
 <style>
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 1.2rem 1.6rem; color: #1c1e21; background:#fafbfc; }
-  h1 { font-size: 1.35rem; margin: 0 0 .2rem; }
-  .sub { color: #6b7280; font-size: .85rem; margin-bottom: .8rem; }
-  .cards { display:flex; gap:.8rem; flex-wrap:wrap; margin:.6rem 0 1rem; }
-  .card { background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:.5rem .9rem; font-size:.85rem; }
-  .card b { display:block; font-size:1.15rem; font-weight:600; }
-  .chips { display:flex; gap:.45rem; flex-wrap:wrap; margin:.2rem 0 .8rem; }
-  .chip { font-size:.8rem; padding:.3rem .65rem; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; color:#1e3a8a; }
-  .chip:hover { background:#eff6ff; }
-  .hint { color:#6b7280; font-size:.8rem; margin-bottom:.5rem; }
-  table { border-collapse: collapse; width:100%; font-size:.82rem; background:#fff; margin-top:.5rem; }
-  th, td { border:1px solid #e5e7eb; padding:.3rem .45rem; text-align:left; }
-  thead th { background:#f1f5f9; position:sticky; top:0; }
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --bg:#f6f8fb; --card:#ffffff; --accent:#1d4ed8; }
+  * { box-sizing: border-box; }
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin:0; padding:1.4rem 1.8rem 3rem; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased; }
+  h1 { font-size:1.5rem; letter-spacing:-.02em; margin:0 0 .25rem; font-weight:650; }
+  .sub { color:var(--muted); font-size:.85rem; margin-bottom:1rem; line-height:1.5; }
+  .cards { display:flex; gap:.75rem; flex-wrap:wrap; margin:.8rem 0 1.1rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.6rem 1rem; font-size:.8rem; color:var(--muted); box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .card b { display:block; font-size:1.25rem; color:var(--ink); font-weight:650; letter-spacing:-.01em; margin-bottom:.1rem; }
+  .chips { display:flex; gap:.4rem; flex-wrap:wrap; margin:.2rem 0 .9rem; }
+  .chip { font-size:.78rem; padding:.32rem .7rem; border:1px solid #cbd5e1; border-radius:999px; background:#fff; cursor:pointer; color:var(--accent); transition:background .15s, border-color .15s, transform .05s; }
+  .chip:hover { background:#eff6ff; border-color:#93c5fd; }
+  .chip:active { transform:translateY(1px); }
+  .hint { color:var(--muted); font-size:.8rem; margin-bottom:.6rem; }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  th, td { border-bottom:1px solid var(--line); padding:.3rem .5rem; text-align:left; }
+  thead th { background:#f1f5f9; position:sticky; top:0; font-weight:600; }
+  tbody tr:nth-child(even) { background:#fafbfd; }
   .qt-omnibox-bar { display:flex; gap:.4rem; }
-  .qt-omnibox-input { flex:1; font:inherit; font-size:.9rem; padding:.4rem .6rem; border:1px solid #cbd5e1; border-radius:6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .qt-omnibox-btn { font:inherit; font-size:.82rem; padding:.4rem .7rem; border-radius:6px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; }
-  .qt-omnibox-btn-primary { background:#2563eb; border-color:#2563eb; color:#fff; }
-  .qt-omnibox-meta { color:#6b7280; font-size:.78rem; margin:.35rem 0; }
-  .qt-omnibox-error { color:#b91c1c; font-size:.8rem; margin:.35rem 0; }
-  .foot { color:#6b7280; font-size:.78rem; margin-top:.9rem; }
-  a { color:#2563eb; }
-</style>
+  .qt-omnibox-input { flex:1; font:inherit; font-size:.9rem; padding:.5rem .7rem; border:1px solid #cbd5e1; border-radius:8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background:#fff; }
+  .qt-omnibox-input:focus { outline:2px solid #bfdbfe; border-color:#60a5fa; }
+  .qt-omnibox-btn { font:inherit; font-size:.8rem; padding:.45rem .75rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; cursor:pointer; color:var(--ink); }
+  .qt-omnibox-btn:hover { background:#f1f5f9; }
+  .qt-omnibox-btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .qt-omnibox-btn-primary:hover { background:#1e40af; }
+  .qt-omnibox-meta { color:var(--muted); font-size:.78rem; margin:.35rem 0; }
+  .qt-omnibox-error { color:#b91c1c; font-size:.8rem; margin:.35rem 0; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:.4rem .5rem; }
+  .qt-grid { border:1px solid var(--line) !important; border-radius:10px !important; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .foot { color:var(--muted); font-size:.78rem; margin-top:1rem; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+
 </head>
 <body>
 <div style="position:fixed;top:8px;right:8px;z-index:11;width:200px;">
@@ -33,7 +42,7 @@
   <iframe src="beam.html" title="column beam" style="width:200px;height:320px;border:1px solid #1e293b;border-radius:10px;background:#03050c;box-shadow:0 2px 10px rgba(0,0,0,.25);display:block;"></iframe>
 </div>
 <h1>raydeate — KATX radar reports</h1>
-<div class="sub">KATX column at 47.6791685, −122.2614427 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-29 15:54 UTC</div>
+<div class="sub">KATX column at 47.6791685, −122.2614427 (Seattle, Wallingford) · monthly samples · detection threshold ≥5 dBZ · generated 2026-12-30 01:18 UTC</div>
 <div class="cards">
   <div class="card"><b>35</b>phenomenon months</div>
   <div class="card"><b>31.5 dBZ</b>max column reflectivity</div>
