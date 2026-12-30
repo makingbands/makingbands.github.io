@@ -1,21 +1,21 @@
 {
-  "ts": "2026-12-30T14:36:40+00:00",
+  "ts": "2026-12-30T14:47:32+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-143441.grib2.gz",
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20261230-144642.grib2.gz",
     "value": -99.0,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2026-12-30T14:34:00"
+    "valid_utc": "2026-12-30T14:46:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2026-12-30T14:35:20Z",
-      "2026-12-30T14:36:00Z"
+      "2026-12-30T14:46:20Z",
+      "2026-12-30T14:47:00Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 1.8042778642674007e-12
+    "flash_energy_max": 3.4128377749721717e-13
   },
   "alerts": [
     {
@@ -28,14 +28,14 @@
   "metar": [
     {
       "station": "KAWO",
-      "time": "2026-12-30T14:20:00.000Z",
+      "time": "2026-12-30T14:42:00.000Z",
       "temp_c": 3,
       "dewp_c": 3,
-      "wind_dir": 70,
-      "wind_kt": 3,
-      "visibility": "10+",
+      "wind_dir": 0,
+      "wind_kt": 0,
+      "visibility": 1,
       "precip_1h_in": null,
-      "raw": "SPECI KAWO 301420Z AUTO 07003KT 10SM CLR 03/03 A2933 RMK AO2 $"
+      "raw": "SPECI KAWO 301442Z AUTO 00000KT 1SM BR CLR 03/03 A2932 RMK AO2 $"
     },
     {
       "station": "KBFI",
