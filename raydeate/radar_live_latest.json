@@ -1,34 +1,34 @@
 {
-  "ts": "2027-01-02T11:15:51+00:00",
+  "ts": "2027-01-02T11:28:19+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20270102-111437.grib2.gz",
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20270102-112639.grib2.gz",
     "value": -99.0,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2027-01-02T11:14:00"
+    "valid_utc": "2027-01-02T11:26:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2027-01-02T11:15:40Z",
-      "2027-01-02T11:16:20Z"
+      "2027-01-02T11:27:00Z",
+      "2027-01-02T11:27:40Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 8.502817048540445e-13
+    "flash_energy_max": 3.5942707143910013e-12
   },
   "alerts": [],
   "metar": [
     {
       "station": "KAWO",
-      "time": "2027-01-02T11:04:00.000Z",
+      "time": "2027-01-02T11:25:00.000Z",
       "temp_c": -2,
       "dewp_c": -2,
       "wind_dir": 0,
       "wind_kt": 0,
       "visibility": 0.5,
       "precip_1h_in": null,
-      "raw": "SPECI KAWO 021104Z AUTO 00000KT 1/2SM FZFG VV002 M02/M02 A2968 RMK AO2 FZRANO $"
+      "raw": "SPECI KAWO 021125Z AUTO 00000KT 1/2SM FZFG BKN001 M02/M02 A2969 RMK AO2 FZRANO $"
     },
     {
       "station": "KBFI",
