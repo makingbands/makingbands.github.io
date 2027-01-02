@@ -1,34 +1,34 @@
 {
-  "ts": "2027-01-02T11:56:48+00:00",
+  "ts": "2027-01-02T12:08:23+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20270102-115440.grib2.gz",
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20270102-120636.grib2.gz",
     "value": -99.0,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2027-01-02T11:54:00"
+    "valid_utc": "2027-01-02T12:06:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2027-01-02T11:55:40Z",
-      "2027-01-02T11:56:20Z"
+      "2027-01-02T12:07:20Z",
+      "2027-01-02T12:08:00Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 4.92283189039433e-13
+    "flash_energy_max": 3.5528372778481643e-13
   },
   "alerts": [],
   "metar": [
     {
       "station": "KAWO",
-      "time": "2027-01-02T11:51:00.000Z",
-      "temp_c": -2,
-      "dewp_c": -2,
+      "time": "2027-01-02T11:59:00.000Z",
+      "temp_c": -3,
+      "dewp_c": -3,
       "wind_dir": 0,
       "wind_kt": 0,
-      "visibility": 1.5,
+      "visibility": 0.5,
       "precip_1h_in": null,
-      "raw": "SPECI KAWO 021151Z AUTO 00000KT 1 1/2SM BR SCT001 M02/M02 A2968 RMK AO2 FZRANO $"
+      "raw": "SPECI KAWO 021159Z AUTO 00000KT 1/2SM FZFG VV002 M03/M03 A2969 RMK AO2 VIS 1/4V5 FZRANO $"
     },
     {
       "station": "KBFI",
@@ -65,14 +65,14 @@
     },
     {
       "station": "KTIW",
-      "time": "2027-01-02T11:00:00.000Z",
-      "temp_c": 3.9,
+      "time": "2027-01-02T12:00:00.000Z",
+      "temp_c": 4.4,
       "dewp_c": 3.3,
       "wind_dir": 0,
       "wind_kt": 0,
-      "visibility": 8,
+      "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KTIW 021053Z AUTO 00000KT 8SM OVC005 04/03 A2968 RMK AO2 CIG 003V008 SLP051 T00390033"
+      "raw": "METAR KTIW 021153Z AUTO 00000KT 10SM OVC007 04/03 A2968 RMK AO2 SLP053 T00440033 10044 20017 53006"
     }
   ]
 }
