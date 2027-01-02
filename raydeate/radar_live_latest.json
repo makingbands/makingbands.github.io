@@ -1,34 +1,34 @@
 {
-  "ts": "2027-01-02T15:16:44+00:00",
+  "ts": "2027-01-02T15:28:01+00:00",
   "mrms": {
     "product": "MergedReflectivityQCComposite_00.50",
-    "file": "MRMS_MergedReflectivityQCComposite_00.50_20270102-151437.grib2.gz",
+    "file": "MRMS_MergedReflectivityQCComposite_00.50_20270102-152639.grib2.gz",
     "value": -99.0,
     "unit": "dBZ (composite reflectivity; -99 = missing/no echo)",
-    "valid_utc": "2027-01-02T15:14:00"
+    "valid_utc": "2027-01-02T15:26:00"
   },
   "glm": {
     "files": 3,
     "window_utc": [
-      "2027-01-02T15:15:20Z",
-      "2027-01-02T15:16:00Z"
+      "2027-01-02T15:27:00Z",
+      "2027-01-02T15:27:40Z"
     ],
     "flashes_within_150km": 0,
     "nearest_km": null,
-    "flash_energy_max": 8.462817577790938e-13
+    "flash_energy_max": 2.662840651104781e-13
   },
   "alerts": [],
   "metar": [
     {
       "station": "KAWO",
-      "time": "2027-01-02T15:00:00.000Z",
-      "temp_c": -1.7,
-      "dewp_c": -1.7,
+      "time": "2027-01-02T15:18:00.000Z",
+      "temp_c": -2,
+      "dewp_c": -2,
       "wind_dir": 0,
       "wind_kt": 0,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KAWO 021456Z AUTO 00000KT 10SM FEW070 OVC110 M02/M02 A2971 RMK AO2 SLP069 T10171017 53010 FZRANO $"
+      "raw": "SPECI KAWO 021518Z AUTO 00000KT 10SM BKN023 OVC110 M02/M02 A2971 RMK AO2 FZRANO $"
     },
     {
       "station": "KBFI",
@@ -65,14 +65,14 @@
     },
     {
       "station": "KTIW",
-      "time": "2027-01-02T15:00:00.000Z",
-      "temp_c": 3.9,
-      "dewp_c": 3.3,
-      "wind_dir": 200,
-      "wind_kt": 5,
+      "time": "2027-01-02T15:14:00.000Z",
+      "temp_c": 3.3,
+      "dewp_c": 1.7,
+      "wind_dir": 190,
+      "wind_kt": 6,
       "visibility": "10+",
       "precip_1h_in": null,
-      "raw": "METAR KTIW 021453Z AUTO 20005KT 10SM BKN005 OVC011 04/03 A2970 RMK AO2 SLP061 T00390033 53008"
+      "raw": "SPECI KTIW 021514Z AUTO 19006KT 10SM SCT005 OVC012 03/02 A2970 RMK AO2 T00330017"
     }
   ]
 }
